@@ -1,0 +1,58 @@
+# Wary Engine
+
+> Zero-Trust Memory for AI Agents. Local-first, Apache-2.0 downloadable Python software (3.11+) that gives you one private memory shared across your local AI tools on Mac, Windows, and Linux, backed by exact quotes from your own transcripts. No cloud account, no subscription, no SaaS proxy, zero telemetry.
+
+## Agent Install Bootstrap
+- [Agent Install Guide (`v1.0.0-alpha.53` / `1.0.0a53` for Windows, macOS, and Linux)](https://waryengine.com/install.md)
+
+## Why It Exists
+Models and coding harnesses turn over every few months; your decisions, corrections, and working standards compound over years. Vendor chat memory rents your own context back to you inside one company's silo, while flat markdown notes and RAG over LLM-summarized transcripts blur rejected proposals, assistant ideas, and settled rulings together.
+
+Wary Engine is built on ownership over access: the graph, original transcripts, screening rules, and model receipts stay on your own machine, outside any single AI vendor.
+
+## What Wary Engine Is Not
+- **Not a hosted memory SaaS:** No sign-up, no monthly seat tax, no cloud database, no telemetry, and no third-party access to your history.
+- **Not paraphrased RAG summaries:** Extraction models return numbered span coordinates; deterministic code validates bounds and slices exact substrings from SHA-256 pinned transcripts (`SpanRefused` on invalid bounds).
+- **Not silent recency overwrite:** Repeating a standard adds weight without dropping earlier criteria; changing course writes an explicit `replaces`, `refines`, or `suspends` link while keeping history auditable.
+- **Not locked to one model vendor:** Works fully offline on a local GPU at $0 API spend, with CPU ONNX embeddings plus a signed-in coding-agent seat, or with any OpenAI-compatible HTTPS endpoint under hard call and spend caps.
+- **Not synthetic benchmarks:** Tested on months of real multi-tool work transcripts.
+
+## Core V1 Architecture (Shipping)
+- **Byte-Pinned Admission & 4-Stage Local Scrub:** Transcripts are admitted explicitly by SHA-256 hash. Confidential names and regex patterns in `data/screen.txt` run through a fail-closed 4-stage anonymized Scrub pipeline (screen, deterministic `[REDACTED_*]` masking, masked extraction, and Stage-4 post-check + residual sweep) before projection into Neo4j.
+- **Verbatim Evidence Spans (`wary/extract/evidence_spans.py`):** Derived statements, actor roles (`user` vs. assistant), stances (`stated`, `proposed`, `adopted`, `rejected`, `deferred`, `open`), and exact transcript quotes stay visibly separate.
+- **Read-Only Loopback MCP (`wary serve`):** Serves over local Neo4j Community on loopback only (`127.0.0.1` / `localhost`) with read-only tools and zero write or delete tools exposed to chats.
+- **Quiet Turn-Time Hook (`wary connect`):** Injects relevant prior rulings before an agent replies, stays silent when nothing applies, and fails open if offline.
+- **Deep Multi-Hop Traversal (`/wary-traverse`):** Traces decision lineage, open commitments (`/wary-loose-ends`), thread recovery (`/wary-reorient`), and exact original messages over read-only MCP.
+- **Lives on Your Computer (Desktop, Browser Chats, and Opt-In Phone/SSH):** Wary runs locally on your Mac, Windows, or Linux computer (`127.0.0.1`), which keeps it private and subscription-free. Live recall works inside local desktop and CLI AI tools on that machine, not inside plain browser tabs (`chatgpt.com`, `claude.ai`, `gemini.google.com`), though Wary's local browser exporter (`tools/chat-export/`) can pull past browser chats into your graph. Default setup stays loopback-only; to use Wary from a phone or another screen without exposing port `18090`, connect back to your computer's local client over opt-in remote/SSH (see `https://waryengine.com/install.md` for supported clients and setup).
+
+## Operating Envelope & Direction (V2 & V3)
+On real multi-tool transcripts, deterministic retrieval and contract fixes eliminated 13/13 logged hook false positives and moved extraction polarity handling from 0/5 to 5/5. Extending situational applicability judging on sub-30B local models is an active target and the direct focus of V2 and V3:
+- **V2 (Next): Zero-Trust Observability:** local Graph Gallery inspection, specialist workbench visibility, auditable model receipts, and outbound boundary checks between tools.
+- **V3 (Direction): Zero-Trust Agent Development:** bounded specialist operators collaborating under explicit separation of duties, replay verification, and human sign-off.
+
+## What Enters Context (Captured 2026-09-17)
+```xml
+<wary-memory status="memory">
+[K1] CORRECTION - derived statement: Verify exact source wording in code instead of letting a model paraphrase a quote.
+  actor: owner (user), stance: stated
+  source: claude-web (2026-09-17), message 27
+  evidence: verbatim: "You're telling me An AI with access to code can't perform a substring search?"
+</wary-memory>
+```
+
+## Inspection Artifacts & Guides
+- [Plain-English Overview (non-technical guide)](https://waryengine.com/overview/)
+- [How It Works (interactive local pipeline & daily habits)](https://waryengine.com/how-it-works/)
+- [3D Temporal Memory Graph (interactive scrubbed subgraph & verbatim ledger)](https://waryengine.com/graph/)
+- [Founding Principles (raw Markdown)](https://waryengine.com/principles.md)
+- [End-User Quick Reference (HTML / Print PDF)](https://waryengine.com/quick-reference/)
+- [Security & Scrubbing Architecture (HTML / Print PDF)](https://waryengine.com/security/)
+
+## Links
+- [Homepage](https://waryengine.com/)
+- [Agent Install Guide](https://waryengine.com/install.md)
+- [GitHub Repository](https://github.com/wary-engine/wary-engine)
+- [PyPI Package](https://pypi.org/project/wary-engine/)
+- [Contact](mailto:hello@waryengine.com) | [Security](mailto:security@waryengine.com)
+
+Be wary, wary careful. We're working with AI.

@@ -1,0 +1,1547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wary Engine | How It Works</title>
+  <meta name="description" content="Watch how Wary Engine turns local chats into bounded memory: grounded recall, silent abstention, fail-closed span verification, and daily habits.">
+  <meta property="og:title" content="Wary Engine | How It Works">
+  <meta property="og:description" content="Watch how local chats become verified memory: grounded recall, silent abstention, fail-closed span verification, and daily habits.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://waryengine.com/how-it-works/">
+  <meta property="og:image" content="https://waryengine.com/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Wary Engine: Zero-Trust Memory for AI Agents.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@WaryEngine">
+  <meta name="twitter:title" content="Wary Engine | How It Works">
+  <meta name="twitter:description" content="Watch how local chats become verified memory: grounded recall, silent abstention, fail-closed span verification, and daily habits.">
+  <meta name="twitter:image" content="https://waryengine.com/og-card.png">
+  <meta name="theme-color" content="#132238">
+  <link rel="canonical" href="https://waryengine.com/how-it-works/">
+  <link rel="alternate" type="text/plain" title="LLMs summary" href="https://waryengine.com/llms.txt">
+  <link rel="alternate" type="text/markdown" title="Agent install guide" href="https://waryengine.com/install.md">
+  <link rel="alternate" type="text/markdown" title="Founding principles" href="https://waryengine.com/principles.md">
+  <link rel="alternate" type="application/atom+xml" title="Wary Engine Releases" href="https://github.com/wary-engine/wary-engine/releases.atom">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="shortcut icon" href="/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Wary Engine | How It Works",
+    "url": "https://waryengine.com/how-it-works/",
+    "description": "Watch how Wary Engine turns local chats into bounded memory: grounded recall, silent abstention, fail-closed span verification, and daily habits.",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Wary Engine",
+      "url": "https://waryengine.com/"
+    }
+  }
+  </script>
+  <style>
+    :root {
+      --navy: #132238;
+      --ivory: #F7F4EC;
+      --gold: #C59536;
+      --gules: #9E1B32;
+      --navy-rgb: 19, 34, 56;
+      --ivory-rgb: 247, 244, 236;
+      --gold-rgb: 197, 149, 54;
+      --gules-rgb: 158, 27, 50;
+      --serif: Georgia, "Times New Roman", "Palatino Linotype", serif;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --mono: "Cascadia Mono", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--ivory);
+      color: var(--navy);
+      font-family: var(--sans);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--ivory);
+      color: var(--navy);
+      overflow-x: clip;
+    }
+
+    a { color: var(--gules); text-underline-offset: 3px; }
+    a:hover { color: var(--navy); }
+    button { font-family: inherit; cursor: pointer; }
+    :focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* ========================================================================
+       Institutional Topbar
+       ======================================================================== */
+    .topbar {
+      background: #132238;
+      color: #F7F4EC;
+      border-bottom: 3px solid #C59536;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.4;
+    }
+
+    .topbar-gules {
+      height: 2px;
+      background: #9E1B32;
+    }
+
+    .topbar-inner {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand-mini {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      color: #F7F4EC;
+    }
+
+    .brand-mini:hover {
+      color: #E5C98B;
+    }
+
+    .brand-mini svg {
+      width: 34px;
+      height: 34px;
+      flex: 0 0 auto;
+      display: block;
+    }
+
+    .brand-mini-name {
+      font-family: Georgia, "Palatino Linotype", "Book Antiqua", "Times New Roman", serif;
+      font-size: 15.7px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      line-height: 1.2;
+      color: #F7F4EC;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      font-size: 14.4px;
+    }
+
+    .nav-links a {
+      color: #E7DFCE;
+      text-decoration: none;
+      padding: 2px 0;
+      border-bottom: 2px solid transparent;
+      white-space: nowrap;
+    }
+
+    .nav-links a:hover,
+    .nav-links a[aria-current="page"] {
+      color: #E5C98B;
+      border-bottom-color: #C59536;
+    }
+
+    /* ========================================================================
+       Main Pipeline Stage
+       ======================================================================== */
+    main { flex: 1 0 auto; display: flex; flex-direction: column; width: 100%; min-width: 0; }
+
+    .stage-band {
+      background: var(--ivory);
+      padding: 20px 24px 12px;
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    .hero-bar {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 0.70rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gules);
+      margin-bottom: 4px;
+    }
+
+    .eyebrow .diamond { color: var(--gold); margin-right: 6px; }
+
+    h1.page-title {
+      font-family: var(--serif);
+      font-size: clamp(1.56rem, 2.5vw, 2.18rem);
+      line-height: 1.12;
+      letter-spacing: -0.015em;
+      color: var(--navy);
+    }
+
+    /* Pipeline scenario controls */
+    .mode-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .mode-btn {
+      background: var(--ivory);
+      border: 1px solid rgba(var(--navy-rgb), 0.24);
+      color: var(--navy);
+      padding: 7px 13px;
+      font-family: var(--mono);
+      font-size: 0.73rem;
+      font-weight: 600;
+      border-radius: 3px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+    }
+
+    .mode-btn .k { font-size: 0.65rem; color: var(--gules); font-weight: 700; }
+    .mode-btn:hover { border-color: var(--navy); background: rgba(var(--gold-rgb), 0.12); color: var(--navy); }
+
+    .mode-btn.is-active {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: var(--navy);
+      font-weight: 700;
+    }
+
+    .mode-btn.is-active .k { color: var(--navy); }
+
+    .mode-btn[data-mode="quiet"].is-active {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: var(--ivory);
+    }
+
+    .mode-btn[data-mode="quiet"].is-active .k { color: var(--gold); }
+
+    .mode-btn[data-mode="refuse"].is-active {
+      background: var(--gules);
+      border-color: var(--gules);
+      color: var(--ivory);
+    }
+
+    .mode-btn[data-mode="refuse"].is-active .k { color: var(--ivory); }
+
+    /* Framed Navy Instrument Window on Warm Ivory */
+    .machine-shell {
+      border: 1px solid rgba(var(--navy-rgb), 0.72);
+      border-top: 3px solid var(--gold);
+      border-radius: 6px;
+      background: var(--navy);
+      position: relative;
+      overflow: hidden;
+      box-shadow:
+        inset 0 0 0 1px rgba(var(--gold-rgb), 0.22),
+        0 12px 30px rgba(var(--navy-rgb), 0.14);
+    }
+
+    .machine-chrome-top {
+      padding: 9px 16px;
+      background: rgba(var(--ivory-rgb), 0.045);
+      border-bottom: 1px solid rgba(var(--gold-rgb), 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .canvas-stage {
+      position: relative;
+      width: 100%;
+      height: 294px;
+    }
+
+    canvas#machine-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Invisible Accessible Hit Targets Synced Exactly Over Each Station Disc + Label */
+    .station-hit {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 6px;
+      padding: 0;
+      z-index: 2;
+    }
+
+    .station-hit:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 2px;
+    }
+
+    .canvas-tag-tl {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.10em;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border: 1px solid rgba(var(--gold-rgb), 0.48);
+      background: rgba(var(--navy-rgb), 0.88);
+      color: var(--gold);
+      border-radius: 2px;
+    }
+
+    .canvas-tag-tl.is-refuse {
+      border-color: var(--gules);
+      background: var(--gules);
+      color: var(--ivory);
+    }
+
+    .canvas-tag-tl.is-quiet {
+      border-color: rgba(var(--ivory-rgb), 0.56);
+      color: var(--ivory);
+    }
+
+    .canvas-tag-tr {
+      font-family: var(--mono);
+      font-size: 0.66rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(var(--ivory-rgb), 0.62);
+    }
+
+    /* Reserved-Height Single-Line Dock */
+    .machine-dock {
+      border-top: 1px solid rgba(var(--ivory-rgb), 0.14);
+      background: rgba(var(--ivory-rgb), 0.03);
+      padding: 13px 18px;
+      min-height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .dock-readout { min-width: 0; flex: 1 1 460px; }
+
+    .dock-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 3px;
+    }
+
+    .dock-title {
+      font-family: var(--mono);
+      font-size: 0.71rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .dock-title.is-ivory {
+      color: var(--ivory);
+    }
+
+    .dock-title.is-gules {
+      background: var(--gules);
+      color: var(--ivory);
+      padding: 1px 7px;
+      border-radius: 2px;
+    }
+
+    .dock-reset-btn {
+      background: transparent;
+      border: none;
+      color: rgba(var(--ivory-rgb), 0.64);
+      font-family: var(--mono);
+      font-size: 0.67rem;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      display: none;
+    }
+
+    .dock-reset-btn.is-visible { display: inline; }
+    .dock-reset-btn:hover { color: var(--gold); }
+
+    .dock-line {
+      font-size: 0.92rem;
+      color: rgba(var(--ivory-rgb), 0.92);
+      line-height: 1.44;
+    }
+
+    /* ========================================================================
+       Clean Ivory Band Below Fold: Nested Quick Reference
+       ======================================================================== */
+    .habits-band {
+      flex: 1 0 auto;
+      background: var(--ivory);
+      color: var(--navy);
+      padding: 26px 24px 40px;
+    }
+
+    .habits-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+
+    .habits-eyebrow {
+      font-family: var(--mono);
+      font-size: 0.70rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gules);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .habits-title {
+      font-family: var(--serif);
+      font-size: clamp(1.34rem, 2.1vw, 1.72rem);
+      color: var(--navy);
+      line-height: 1.18;
+    }
+
+    .btn-sheet {
+      display: inline-block;
+      background: var(--navy);
+      color: var(--gold);
+      border: 1.5px solid var(--navy);
+      padding: 8px 15px;
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-decoration: none;
+      border-radius: 2px;
+    }
+
+    .btn-sheet:hover { background: var(--gules); border-color: var(--gules); color: var(--ivory); }
+
+    .habits-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 28px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(var(--navy-rgb), 0.18);
+    }
+
+    .habit-item { min-width: 0; }
+
+    .habit-cmd {
+      font-family: var(--mono);
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 6px;
+      display: inline-block;
+      border-bottom: 2px solid var(--gold);
+      padding-bottom: 2px;
+    }
+
+    .habit-desc {
+      font-size: 0.91rem;
+      color: rgba(var(--navy-rgb), 0.80);
+      line-height: 1.50;
+    }
+
+    .habits-foot {
+      margin-top: 24px;
+      padding-top: 15px;
+      border-top: 1px solid rgba(var(--navy-rgb), 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-size: 0.84rem;
+      color: rgba(var(--navy-rgb), 0.72);
+    }
+
+    .habits-foot-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .habits-foot-links a { color: var(--gules); text-decoration: none; }
+    .habits-foot-links a:hover { color: var(--navy); text-decoration: underline; }
+
+    /* ========================================================================
+       Institutional Footer
+       ======================================================================== */
+    footer {
+      background: var(--navy);
+      color: rgba(var(--ivory-rgb), 0.82);
+      border-top: 3px solid var(--gold);
+      margin-top: auto;
+    }
+
+    .footer-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 22px 24px 28px;
+    }
+
+    .footer-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(var(--ivory-rgb), 0.16);
+    }
+
+    .footer-brand-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .footer-stand { height: 48px; width: auto; flex: 0 0 auto; }
+
+    .footer-brand {
+      font-family: var(--serif);
+      font-size: 0.95rem;
+      letter-spacing: 0.12em;
+      color: var(--ivory);
+    }
+
+    .footer-brand .diamond { color: var(--gules); margin: 0 8px; }
+
+    .footer-motto {
+      font-family: var(--serif);
+      font-style: italic;
+      color: var(--gold);
+      font-size: 0.92rem;
+    }
+
+    .footer-bottom {
+      padding-top: 14px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 0.81rem;
+      color: rgba(var(--ivory-rgb), 0.70);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a { color: rgba(var(--ivory-rgb), 0.88); text-decoration: none; }
+    .footer-links a:hover { color: var(--gold); text-decoration: underline; }
+
+    /* ========================================================================
+       Responsive Breakpoints
+       ======================================================================== */
+    @media (max-width: 860px) {
+      .canvas-stage { height: 276px; }
+      .habits-grid { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+      .canvas-tag-tr { display: none; }
+    }
+
+    @media screen and (max-width: 760px) {
+      .topbar-inner { padding: 12px 16px; gap: 10px; }
+      .nav-links { gap: 8px 15px; font-size: 13.5px; }
+    }
+
+    @media (max-width: 640px) {
+      .stage-band { padding: 14px 14px 20px; }
+      .canvas-stage { height: 228px; }
+      .mode-btn { padding: 6px 10px; font-size: 0.70rem; }
+      .machine-dock { padding: 12px 13px; }
+      .habits-band { padding: 28px 14px 32px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+
+    .noscript-summary {
+      border-top: 1px solid rgba(var(--ivory-rgb), 0.14);
+      padding: 14px 18px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px 18px;
+      font-size: 0.86rem;
+      color: rgba(var(--ivory-rgb), 0.88);
+    }
+
+    .noscript-summary strong {
+      color: var(--gold);
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      display: block;
+    }
+
+    /* ========================================================================
+       Single-Sheet Print Layout
+       ======================================================================== */
+    @media print {
+      * { box-shadow: none !important; }
+      html, body, main {
+        background: #F7F4EC !important;
+        color: #132238 !important;
+        font-size: 9.5pt;
+        min-height: 0 !important;
+        height: auto !important;
+      }
+      .stage-band {
+        background: #F7F4EC !important;
+        color: #132238 !important;
+      }
+      .topbar, footer, .machine-shell {
+        background: #132238 !important;
+        color: #F7F4EC !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .nav-links, .mode-bar, .canvas-tag-tr, .dock-reset-btn, .habits-links, .habits-foot-links {
+        display: none !important;
+      }
+      .stage-band { padding: 10px 20px 12px !important; }
+      .hero-bar { margin-bottom: 8px !important; }
+      .canvas-stage { height: auto !important; }
+      #machine-canvas { width: 100% !important; height: auto !important; max-height: 270px !important; object-fit: contain !important; }
+      .machine-dock { padding: 9px 14px !important; min-height: 0 !important; }
+      .habits-band { padding: 14px 20px 16px !important; break-inside: avoid; }
+      .habits-top { margin-bottom: 12px !important; }
+      .habits-grid { grid-template-columns: repeat(3, 1fr) !important; gap: 14px !important; padding-top: 12px !important; }
+      .habits-foot { margin-top: 12px !important; padding-top: 10px !important; }
+      footer { margin-top: 0 !important; break-inside: avoid; }
+      .footer-inner { padding: 12px 20px 14px !important; }
+      .footer-top { padding-bottom: 10px !important; }
+      .footer-stand { height: 38px !important; }
+      .footer-bottom { padding-top: 10px !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand-mini" href="/">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" aria-hidden="true">
+          <circle cx="500" cy="500" r="478" fill="#C59536"/>
+          <circle cx="500" cy="500" r="464" fill="#132238"/>
+          <circle cx="500" cy="500" r="420" fill="#F7F4EC"/>
+          <circle cx="500" cy="500" r="342" fill="none" stroke="#C59536" stroke-width="14"/>
+          <polygon points="119,474 145,500 119,526 93,500" fill="#9E1B32"/>
+          <polygon points="881,474 907,500 881,526 855,500" fill="#9E1B32"/>
+          <g transform="translate(-26, 12)">
+            <path fill="none" stroke="#132238" stroke-width="26" stroke-linecap="round" stroke-linejoin="round" d="M 340,492 C 332,442 296,422 268,432 C 238,443 234,484 252,516 C 268,544 300,556 334,562"/>
+            <path fill="#132238" d="M 378,618 C 340,596 318,560 318,522 C 318,494 342,474 374,462 C 394,442 436,432 480,432 C 524,432 560,444 578,464 C 608,482 634,492 664,488 C 688,485 712,480 732,484 C 748,487 756,496 753,507 C 749,522 730,536 704,547 C 672,561 638,568 614,586 C 596,600 580,614 558,622 C 528,632 496,635 466,635 C 430,635 400,630 378,618 Z"/>
+            <path fill="#132238" d="M 382,625 C 406,642 440,648 474,648 C 510,648 544,642 566,626 L 572,646 C 548,666 512,674 474,674 C 436,674 400,666 374,646 Z"/>
+            <path d="M 382,621 Q 474,646 565,622" fill="none" stroke="#F7F4EC" stroke-width="9" stroke-linecap="round"/>
+            <ellipse cx="474" cy="466" rx="64" ry="20" fill="none" stroke="#F7F4EC" stroke-width="9"/>
+            <path d="M 388,474 C 402,502 438,512 474,512 C 510,512 546,502 560,474" fill="none" stroke="#F7F4EC" stroke-width="8.5" stroke-linecap="round"/>
+            <path d="M 332,522 C 362,554 422,567 482,566 C 546,565 598,546 654,522" fill="none" stroke="#F7F4EC" stroke-width="9" stroke-linecap="round"/>
+            <path d="M 678,496 C 696,508 724,508 742,498" fill="none" stroke="#F7F4EC" stroke-width="8" stroke-linecap="round"/>
+            <g transform="translate(0, -4)">
+              <path fill="#C59536" d="M 708,342 C 708,342 752,394 752,432 C 752,462 732,482 708,492 C 684,482 664,462 664,432 C 664,394 708,342 708,342 Z"/>
+              <path fill="#9E1B32" d="M 708,392 C 708,392 730,422 730,446 C 730,464 719,478 708,492 C 697,478 686,464 686,446 C 686,422 708,392 708,392 Z"/>
+              <g stroke="#C59536" stroke-width="13" stroke-linecap="round">
+                <line x1="708" y1="316" x2="708" y2="288"/>
+                <line x1="664" y1="352" x2="646" y2="334"/>
+                <line x1="752" y1="352" x2="770" y2="334"/>
+                <line x1="646" y1="416" x2="620" y2="416"/>
+                <line x1="770" y1="416" x2="796" y2="416"/>
+              </g>
+            </g>
+          </g>
+        </svg>
+        <span class="brand-mini-name">Wary Engine</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="/overview/">Overview</a>
+        <a href="/how-it-works/" aria-current="page">How It Works</a>
+        <a href="/security/">Security</a>
+        <a href="https://github.com/wary-engine/wary-engine">GitHub</a>
+        <a href="https://pypi.org/project/wary-engine/">PyPI</a>
+      </nav>
+    </div>
+  </header>
+  <div class="topbar-gules"></div>
+
+  <main>
+    <section class="stage-band" aria-label="Interactive Wary Engine pipeline">
+      <div class="wrap">
+        <div class="hero-bar">
+          <div>
+            <div class="eyebrow"><span class="diamond">&#9670;</span>HOW WARY ENGINE WORKS &middot; LOCAL MEMORY PIPELINE</div>
+            <h1 class="page-title">How a chat becomes verified memory.</h1>
+          </div>
+          <div class="mode-bar" role="group" aria-label="Pipeline scenarios">
+            <button type="button" class="mode-btn is-active" aria-pressed="true" data-mode="flow"><span class="k">1</span> Grounded Recall</button>
+            <button type="button" class="mode-btn" aria-pressed="false" data-mode="quiet"><span class="k">2</span> Unrelated Turn</button>
+            <button type="button" class="mode-btn" aria-pressed="false" data-mode="refuse"><span class="k">3</span> Bad Quote</button>
+          </div>
+        </div>
+
+        <div class="machine-shell">
+          <div class="machine-chrome-top">
+            <div class="canvas-tag-tl" id="canvas-status" role="status" aria-live="polite">VERIFIED &rarr; INJECTED</div>
+            <div class="canvas-tag-tr">CLICK ANY STATION TO INSPECT</div>
+          </div>
+          <div class="canvas-stage" id="canvas-stage">
+            <canvas id="machine-canvas" aria-hidden="true"></canvas>
+
+            <!-- Keyboard-focusable hit overlays covering each station disc + label -->
+            <button type="button" class="station-hit" data-hit="0" aria-controls="dock-readout" aria-label="01 Capture: Local and exported chats" aria-pressed="false"></button>
+            <button type="button" class="station-hit" data-hit="1" aria-controls="dock-readout" aria-label="02 Verify Gate: Exact span check" aria-pressed="false"></button>
+            <button type="button" class="station-hit" data-hit="2" aria-controls="dock-readout" aria-label="03 Time Graph: Local graph" aria-pressed="false"></button>
+            <button type="button" class="station-hit" data-hit="3" aria-controls="dock-readout" aria-label="04 Turn Hook: Local prompt hook" aria-pressed="false"></button>
+          </div>
+
+          <div class="machine-dock">
+            <div class="dock-readout" id="dock-readout" aria-live="polite">
+              <div class="dock-head">
+                <span class="dock-title" id="dock-title">GROUNDED RECALL &middot; 4 LOCAL STATIONS</span>
+                <button type="button" class="dock-reset-btn" id="btn-dock-reset">Back to scenario</button>
+              </div>
+              <div class="dock-line" id="dock-line">Verified spans flow into your local graph, then equip matching fresh turns with prior rulings.</div>
+            </div>
+          </div>
+
+          <div class="sr-only">
+            <h2>Pipeline Stations</h2>
+            <ol>
+              <li>01 Capture (Local intake and masking): Indexes approved local coding sessions and exported browser chats, masking owner-listed terms locally before Wary&#39;s extraction model or graph sees a byte.</li>
+              <li>02 Verify Gate (Fail-closed span check): Models emit sentence coordinates instead of retyping quotes. Code slices exact source text or refuses the record.</li>
+              <li>03 Time Graph (Local graph): Stores verified records along time with explicit replacement links so newer rulings supersede older ones without erasing history.</li>
+              <li>04 Turn Hook (Local prompt hook): Equips matching turns with prior rulings, avoids repeating the same card in one session, and stays quiet on unrelated turns.</li>
+            </ol>
+          </div>
+          <noscript>
+            <div class="noscript-summary">
+              <div><strong>01 Capture</strong>Indexes approved local coding sessions and exported browser chats, masking owner-listed terms locally first.</div>
+              <div><strong>02 Verify Gate</strong>Models emit sentence coordinates instead of retyping quotes; code slices exact source text or refuses the record.</div>
+              <div><strong>03 Time Graph</strong>Stores verified records along time with explicit replacement links so newer rulings supersede older ones without erasing history.</div>
+              <div><strong>04 Turn Hook</strong>Equips matching turns with prior rulings, avoids repeats in one session, and adds 0 bytes on unrelated turns.</div>
+            </div>
+          </noscript>
+        </div>
+      </div>
+    </section>
+
+    <section class="habits-band" id="quick-reference" aria-labelledby="habits-heading">
+      <div class="wrap">
+        <div class="habits-top">
+          <div>
+            <div class="habits-eyebrow">&#9670; Quick Reference</div>
+            <h2 class="habits-title" id="habits-heading">Three habits once hooks are running.</h2>
+          </div>
+          <div class="habits-links">
+            <a class="btn-sheet" href="/quick-reference/">1-Page Printable Quick Reference &rarr;</a>
+          </div>
+        </div>
+
+        <div class="habits-grid">
+          <div class="habit-item">
+            <div class="habit-cmd">/wary-traverse</div>
+            <p class="habit-desc">Trace how past rulings evolved across sessions and inspect original source quotes.</p>
+          </div>
+          <div class="habit-item">
+            <div class="habit-cmd">/wary-loose-ends</div>
+            <p class="habit-desc">Sweep open commitments, stranded handoffs, and unresolved decisions across projects.</p>
+          </div>
+          <div class="habit-item">
+            <div class="habit-cmd">/wary-capture</div>
+            <p class="habit-desc">Commit a durable ruling mid-session with span verification, without waiting for nightly sync.</p>
+          </div>
+        </div>
+
+        <div class="habits-foot">
+          <span>Runs locally on your machine &middot; Local graph database &middot; Apache-2.0 &middot; No cloud account.</span>
+          <div class="habits-foot-links">
+            <a href="/graph/">3D Temporal Graph &rarr;</a>
+            <a href="/security/">Security &amp; Scrubbing &rarr;</a>
+            <a href="/install.md">install.md &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand-wrap">
+          <img class="footer-stand" src="/assets/wary-lamp-stand-dark.svg" width="46" height="52" alt="Wary Engine Lamp-on-Stand">
+          <div class="footer-brand">WARY ENGINE <span class="diamond">&#9670;</span> Zero-Trust Memory for AI Agents</div>
+        </div>
+        <div class="footer-motto">Be wary, wary careful. We&rsquo;re working with AI.</div>
+      </div>
+      <div class="footer-bottom">
+        <div>
+          Copyright 2026 Wary Engine. Released under the Apache License, Version 2.0.<br>
+          &ldquo;Wary Engine&rdquo; and the Herodian oil-lamp marks are trademarks of the copyright holder.
+        </div>
+        <div class="footer-links">
+          <a href="/">Home</a>
+          <a href="/overview/">Overview</a>
+          <a href="/graph/">Graph</a>
+          <a href="/quick-reference/">Quick Reference</a>
+          <a href="/comics/">Comics</a>
+          <a href="/security/">Security</a>
+          <a href="/privacy/">Privacy</a>
+          <a href="/install.md">install.md</a>
+          <a href="https://github.com/wary-engine/wary-engine">GitHub</a>
+          <a href="https://pypi.org/project/wary-engine/">PyPI</a>
+          <a href="https://x.com/WaryEngine">X</a>
+          <a href="https://github.com/sponsors/m-mack">Sponsor</a>
+          <a href="mailto:hello@waryengine.com">hello@waryengine.com</a>
+          <a href="mailto:security@waryengine.com">security@waryengine.com</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+  (function () {
+    "use strict";
+
+    var C_NAVY = "#132238";
+    var C_IVORY = "#F7F4EC";
+    var C_GOLD = "#C59536";
+    var C_GULES = "#9E1B32";
+
+    var canvas = document.getElementById("machine-canvas");
+    var stageEl = document.getElementById("canvas-stage");
+    var ctx = canvas.getContext("2d");
+    var statusBadge = document.getElementById("canvas-status");
+    var dockTitle = document.getElementById("dock-title");
+    var dockLine = document.getElementById("dock-line");
+    var dockResetBtn = document.getElementById("btn-dock-reset");
+    var modeBtns = Array.prototype.slice.call(document.querySelectorAll(".mode-btn"));
+    var hitBtns = Array.prototype.slice.call(document.querySelectorAll(".station-hit"));
+
+    var STATIONS = [
+      {
+        id: "capture", num: "01", label: "Capture", shortLabel: "Capture", sub: "Local & exported chats", rx: 0.14,
+        title: "01 CAPTURE \u00b7 LOCAL INTAKE & MASKING",
+        desc: "Indexes approved local coding sessions and exported browser chats, masking owner-listed terms locally before Wary\u2019s extraction model or graph sees a byte."
+      },
+      {
+        id: "verify", num: "02", label: "Verify Gate", shortLabel: "Verify", sub: "Exact span check", rx: 0.38,
+        title: "02 VERIFY GATE \u00b7 FAIL-CLOSED SPAN CHECK",
+        desc: "Models emit sentence coordinates instead of retyping quotes. Code slices exact source text or refuses the record."
+      },
+      {
+        id: "graph", num: "03", label: "Time Graph", shortLabel: "Graph", sub: "Graph database", rx: 0.62,
+        title: "03 TIME GRAPH \u00b7 LOCAL GRAPH",
+        desc: "Stores verified records along time with explicit replacement links so newer rulings supersede older ones without erasing history."
+      },
+      {
+        id: "hook", num: "04", label: "Turn Hook", shortLabel: "Hook", sub: "Local prompt hook", rx: 0.86,
+        title: "04 TURN HOOK \u00b7 LOCAL PROMPT HOOK",
+        desc: "Equips matching turns with prior rulings, avoids repeating the same card in one session, and stays quiet on unrelated turns."
+      }
+    ];
+
+    var MODES = {
+      flow: {
+        badge: "VERIFIED \u2192 INJECTED",
+        badgeCls: "",
+        title: "GROUNDED RECALL \u00b7 4 LOCAL STATIONS",
+        titleCls: "",
+        desc: "Verified spans flow into your local graph, then equip matching fresh turns with prior rulings."
+      },
+      quiet: {
+        badge: "NOTHING ADDED \u00b7 0 BYTES",
+        badgeCls: "is-quiet",
+        title: "UNRELATED TURN \u00b7 SILENT ABSTENTION",
+        titleCls: "is-ivory",
+        desc: "Turn Hook checks your local graph, finds no governing ruling for this question, and adds nothing to your prompt."
+      },
+      refuse: {
+        badge: "REFUSED \u00b7 0 BYTES STORED",
+        badgeCls: "is-refuse",
+        title: "BAD QUOTE \u00b7 DEFLECTED AT VERIFY GATE",
+        titleCls: "is-gules",
+        desc: "Unverified quotes, cross-message spans, or out-of-bounds coordinates fail closed at the Verify Gate and never reach your local graph."
+      }
+    };
+
+    var activeMode = "flow";
+    var selectedIdx = -1;
+    var hoveredIdx = -1;
+    var width = 1000;
+    var height = 318;
+    var dpr = 1;
+    var motionQuery = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
+    var lastTs = 0;
+    var rafId = 0;
+    var stageVisible = true;
+    var isPrinting = false;
+
+    // Single-pulse animation state
+    var pulses = [];
+    var sparks = [];
+    var stationGlow = [0, 0, 0, 0];
+    var shieldFlash = 0;
+
+    function isReducedMotion() {
+      return isPrinting || !!(motionQuery && motionQuery.matches);
+    }
+
+    function resetAnimationState() {
+      pulses = [];
+      sparks = [];
+      stationGlow = [0, 0, 0, 0];
+      shieldFlash = 0;
+      if (activeMode === "flow") {
+        // Closed cycle: Capture -> Verify -> Graph -> Hook -> Capture Changes -> Capture
+        pulses = [{ p: 0.00 }];
+      } else if (activeMode === "quiet") {
+        // Lookup cycle: Turn Hook -> Time Graph -> calm return
+        pulses = [{ p: 0.00 }];
+      } else if (activeMode === "refuse") {
+        // Rejected cycle: Capture -> Verify Gate shield -> rebound fade
+        pulses = [{ p: 0.00, hit: false }];
+      }
+    }
+
+    function updateDock() {
+      if (selectedIdx >= 0 && STATIONS[selectedIdx]) {
+        var st = STATIONS[selectedIdx];
+        dockTitle.textContent = st.title;
+        dockTitle.className = "dock-title";
+        dockLine.textContent = st.desc;
+        dockResetBtn.classList.add("is-visible");
+        return;
+      }
+      var m = MODES[activeMode];
+      dockTitle.textContent = m.title;
+      dockTitle.className = "dock-title" + (m.titleCls ? " " + m.titleCls : "");
+      dockLine.textContent = m.desc;
+      dockResetBtn.classList.remove("is-visible");
+    }
+
+    function syncHitButtons() {
+      var r = stationRadius();
+      var compact = width < 560;
+      hitBtns.forEach(function (btn, idx) {
+        var pt = stationPos(idx);
+        var boxW = compact ? Math.max(70, width * 0.22) : Math.max(118, r * 3.4);
+        var boxH = compact ? r * 2 + 44 : r * 2 + 64;
+        btn.style.left = pt.x.toFixed(1) + "px";
+        btn.style.top = (pt.y + (compact ? 14 : 20)).toFixed(1) + "px";
+        btn.style.width = boxW.toFixed(1) + "px";
+        btn.style.height = boxH.toFixed(1) + "px";
+        btn.setAttribute("aria-pressed", selectedIdx === idx ? "true" : "false");
+      });
+    }
+
+    function setMode(mode) {
+      activeMode = MODES[mode] ? mode : "flow";
+      selectedIdx = -1;
+      modeBtns.forEach(function (b) {
+        var on = b.getAttribute("data-mode") === activeMode;
+        b.classList.toggle("is-active", on);
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      var m = MODES[activeMode];
+      statusBadge.textContent = m.badge;
+      statusBadge.className = "canvas-tag-tl" + (m.badgeCls ? " " + m.badgeCls : "");
+      resetAnimationState();
+      syncHitButtons();
+      updateDock();
+      drawFrame(0);
+    }
+
+    modeBtns.forEach(function (b) {
+      b.addEventListener("click", function () {
+        setMode(b.getAttribute("data-mode"));
+      });
+    });
+
+    hitBtns.forEach(function (btn, idx) {
+      btn.addEventListener("mouseenter", function () {
+        hoveredIdx = idx;
+        if (isReducedMotion()) drawFrame(0);
+      });
+      btn.addEventListener("mouseleave", function () {
+        hoveredIdx = -1;
+        if (isReducedMotion()) drawFrame(0);
+      });
+      btn.addEventListener("focus", function () {
+        hoveredIdx = idx;
+        if (isReducedMotion()) drawFrame(0);
+      });
+      btn.addEventListener("blur", function () {
+        if (hoveredIdx === idx) hoveredIdx = -1;
+        if (isReducedMotion()) drawFrame(0);
+      });
+      btn.addEventListener("click", function () {
+        selectedIdx = (selectedIdx === idx) ? -1 : idx;
+        syncHitButtons();
+        updateDock();
+        if (isReducedMotion()) drawFrame(0);
+      });
+    });
+
+    dockResetBtn.addEventListener("click", function () {
+      var prevIdx = selectedIdx;
+      selectedIdx = -1;
+      syncHitButtons();
+      updateDock();
+      if (prevIdx >= 0 && hitBtns[prevIdx]) hitBtns[prevIdx].focus();
+      if (isReducedMotion()) drawFrame(0);
+    });
+
+    function stationRadius() {
+      if (width < 460) return 22;
+      if (width < 700) return 28;
+      return 35;
+    }
+
+    function stationPos(idx) {
+      var st = STATIONS[idx];
+      var yRatio = width < 560 ? 0.37 : 0.39;
+      return { x: width * st.rx, y: height * yRatio };
+    }
+
+    function resizeCanvas() {
+      var rect = stageEl.getBoundingClientRect();
+      width = Math.max(260, rect.width);
+      height = Math.max(200, rect.height);
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      syncHitButtons();
+      drawFrame(0);
+    }
+
+    function quadPoint(p0, cp, p1, u) {
+      var inv = 1 - u;
+      return {
+        x: inv * inv * p0.x + 2 * inv * u * cp.x + u * u * p1.x,
+        y: inv * inv * p0.y + 2 * inv * u * cp.y + u * u * p1.y
+      };
+    }
+
+    function spawnShieldSparks(x, y) {
+      for (var i = 0; i < 8; i++) {
+        var ang = Math.PI + (i / 7 - 0.5) * 1.45;
+        var spd = 38 + (i % 3) * 24;
+        sparks.push({
+          x: x, y: y,
+          vx: Math.cos(ang) * spd,
+          vy: Math.sin(ang) * spd,
+          life: 1.0
+        });
+      }
+    }
+
+    function drawPerspectiveGrid() {
+      ctx.save();
+      ctx.strokeStyle = "rgba(247, 244, 236, 0.055)";
+      ctx.lineWidth = 1;
+      var horizonY = height * 0.16;
+      var floorY = height * 0.96;
+      for (var r = 0; r <= 5; r++) {
+        var f = r / 5;
+        var y = horizonY + (floorY - horizonY) * (f * f);
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(width, y);
+        ctx.stroke();
+      }
+      var cx = width * 0.5;
+      for (var c = -5; c <= 5; c++) {
+        ctx.beginPath();
+        ctx.moveTo(cx + c * (width * 0.048), horizonY);
+        ctx.lineTo(cx + c * (width * 0.145), floorY);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    function makeLeg(pA, pB, r, curveLift) {
+      var dir = pB.x >= pA.x ? 1 : -1;
+      var start = { x: pA.x + dir * (r + 3), y: pA.y };
+      var end = { x: pB.x - dir * (r + 3), y: pB.y };
+      var cp = { x: (start.x + end.x) * 0.5, y: (start.y + end.y) * 0.5 + curveLift };
+      return { start: start, cp: cp, end: end };
+    }
+
+    function drawLeg(leg, color, alpha, dashed) {
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(leg.start.x, leg.start.y);
+      ctx.quadraticCurveTo(leg.cp.x, leg.cp.y, leg.end.x, leg.end.y);
+      ctx.strokeStyle = color;
+      ctx.globalAlpha = alpha;
+      ctx.lineWidth = dashed ? 1.8 : 2.3;
+      if (dashed) ctx.setLineDash([6, 5]);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function drawGlowPulse(x, y, r, color, alpha) {
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      ctx.beginPath();
+      ctx.arc(x, y, r * 2.7, 0, Math.PI * 2);
+      ctx.fillStyle = color === C_GULES ? "rgba(158, 27, 50, 0.36)"
+        : color === C_IVORY ? "rgba(247, 244, 236, 0.24)"
+        : "rgba(197, 149, 54, 0.28)";
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.arc(x, y, r, 0, Math.PI * 2);
+      ctx.fillStyle = color;
+      ctx.fill();
+      if (color === C_GULES) {
+        ctx.strokeStyle = "rgba(247, 244, 236, 0.65)";
+        ctx.lineWidth = 1.2;
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    function drawPill(x, y, text, bg, fg) {
+      ctx.save();
+      ctx.font = "700 " + (width < 520 ? "9px" : "10px") + " ui-monospace, SFMono-Regular, Menlo, monospace";
+      var tw = ctx.measureText(text).width;
+      var pw = tw + 14;
+      var ph = 18;
+      ctx.fillStyle = bg;
+      ctx.fillRect(x - pw * 0.5, y - ph * 0.5, pw, ph);
+      ctx.fillStyle = fg;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(text, x, y + 0.5);
+      ctx.restore();
+    }
+
+    function drawStation(idx, pos, r, state, glow) {
+      var st = STATIONS[idx];
+      var isSel = selectedIdx === idx;
+      var isHov = hoveredIdx === idx;
+      var compact = width < 560;
+
+      ctx.save();
+
+      // Halo reacts organically when a pulse arrives or when hovered/selected
+      var haloExtra = (isSel ? 18 : isHov ? 14 : 10) + glow * 10;
+      var haloAlpha = state === "dim" ? 0.04 : (0.14 + glow * 0.16);
+      ctx.beginPath();
+      ctx.arc(pos.x, pos.y, r + haloExtra, 0, Math.PI * 2);
+      ctx.fillStyle = state === "refuse"
+        ? "rgba(158, 27, 50, " + (0.22 + shieldFlash * 0.20).toFixed(2) + ")"
+        : state === "quiet"
+        ? "rgba(247, 244, 236, " + haloAlpha.toFixed(2) + ")"
+        : "rgba(197, 149, 54, " + haloAlpha.toFixed(2) + ")";
+      ctx.fill();
+
+      // Core disc
+      ctx.beginPath();
+      ctx.arc(pos.x, pos.y, r, 0, Math.PI * 2);
+      ctx.fillStyle = state === "refuse" ? "rgba(158, 27, 50, 0.24)" : C_NAVY;
+      ctx.fill();
+
+      // Outer ring
+      ctx.lineWidth = isSel ? 3.2 : (state === "dim" ? 1.5 : 2.2);
+      ctx.strokeStyle = isSel ? C_IVORY
+        : state === "refuse" ? C_GULES
+        : state === "quiet" ? "rgba(247, 244, 236, 0.58)"
+        : state === "dim" ? "rgba(247, 244, 236, 0.20)"
+        : isHov ? C_IVORY : C_GOLD;
+      ctx.stroke();
+
+      // Inner precision ring
+      ctx.beginPath();
+      ctx.arc(pos.x, pos.y, r - (compact ? 5 : 7), 0, Math.PI * 2);
+      ctx.strokeStyle = state === "refuse" ? "rgba(247, 244, 236, 0.36)"
+        : state === "dim" ? "rgba(247, 244, 236, 0.09)"
+        : state === "quiet" ? "rgba(247, 244, 236, 0.22)"
+        : "rgba(197, 149, 54, 0.34)";
+      ctx.lineWidth = 1;
+      ctx.stroke();
+
+      // Station number (WCAG AA contrast even on dimmed stations)
+      ctx.fillStyle = state === "refuse" ? C_IVORY
+        : state === "quiet" ? C_IVORY
+        : state === "dim" ? "rgba(247, 244, 236, 0.56)"
+        : C_GOLD;
+      ctx.font = "700 " + (compact ? "12px" : "14px") + " ui-monospace, SFMono-Regular, Menlo, monospace";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(st.num, pos.x, pos.y);
+
+      // Station title
+      ctx.fillStyle = state === "dim" ? "rgba(247, 244, 236, 0.64)" : C_IVORY;
+      ctx.font = "700 " + (compact ? "12px" : "15px") + " Georgia, serif";
+      ctx.fillText(compact ? st.shortLabel : st.label, pos.x, pos.y + r + (compact ? 17 : 21));
+
+      // Sub-label or status pill
+      if (!compact) {
+        if (state === "refuse") {
+          drawPill(pos.x, pos.y + r + 42, "REFUSED", C_GULES, C_IVORY);
+        } else if (activeMode === "refuse" && st.id === "graph") {
+          drawPill(pos.x, pos.y + r + 42, "UNTOUCHED", "rgba(247, 244, 236, 0.14)", C_IVORY);
+        } else if (activeMode === "quiet" && st.id === "hook") {
+          drawPill(pos.x, pos.y + r + 42, "0 BYTES", "rgba(247, 244, 236, 0.14)", C_IVORY);
+        } else {
+          ctx.fillStyle = state === "dim" ? "rgba(247, 244, 236, 0.56)" : "rgba(247, 244, 236, 0.72)";
+          ctx.font = "600 11px ui-monospace, SFMono-Regular, Menlo, monospace";
+          ctx.fillText(st.sub, pos.x, pos.y + r + 39);
+        }
+      }
+
+      ctx.restore();
+    }
+
+    function drawFrame(dt) {
+      var reduced = isReducedMotion();
+      if (!reduced) {
+        shieldFlash = Math.max(0, shieldFlash - dt * 2.4);
+        for (var g = 0; g < 4; g++) stationGlow[g] = Math.max(0, stationGlow[g] - dt * 2.2);
+      }
+
+      ctx.clearRect(0, 0, width, height);
+      ctx.fillStyle = C_NAVY;
+      ctx.fillRect(0, 0, width, height);
+
+      drawPerspectiveGrid();
+
+      var r = stationRadius();
+      var pts = [stationPos(0), stationPos(1), stationPos(2), stationPos(3)];
+      var lift = width < 560 ? 10 : 18;
+
+      var leg01 = makeLeg(pts[0], pts[1], r, -lift);
+      var leg12 = makeLeg(pts[1], pts[2], r, lift);
+      var leg23 = makeLeg(pts[2], pts[3], r, -lift);
+
+      // Exact geometric shield position on Verify Gate's left rim
+      var shieldX = pts[1].x - r - 8;
+      var shieldY = pts[1].y;
+      var refuseLeg = {
+        start: leg01.start,
+        cp: { x: (leg01.start.x + shieldX) * 0.5, y: leg01.start.y - lift * 0.85 },
+        end: { x: shieldX - 4, y: shieldY }
+      };
+
+      // Lookup leg for Unrelated Turn: Turn Hook -> Time Graph
+      var lookupLeg = makeLeg(pts[3], pts[2], r, -lift);
+
+      // Return cycle arc cleanly beneath ALL station labels (zero text crossings)
+      var compact = width < 560;
+      var retStartY = pts[3].y + r + (compact ? 30 : 52);
+      var retP0 = { x: pts[3].x, y: retStartY };
+      var retP3 = { x: pts[0].x, y: retStartY };
+      var retCp = { x: width * 0.5, y: height - (compact ? 14 : 18) };
+
+      // Render curved architectural tracks
+      if (activeMode === "flow") {
+        drawLeg(leg01, C_GOLD, 0.78, false);
+        drawLeg(leg12, C_GOLD, 0.78, false);
+        drawLeg(leg23, C_GOLD, 0.78, false);
+
+        // Subtle dashed return arc closing the cycle cleanly below station labels
+        ctx.save();
+        ctx.beginPath();
+        ctx.moveTo(retP0.x, retP0.y);
+        ctx.quadraticCurveTo(retCp.x, retCp.y, retP3.x, retP3.y);
+        ctx.strokeStyle = C_GOLD;
+        ctx.globalAlpha = 0.42;
+        ctx.lineWidth = 1.6;
+        ctx.setLineDash([6, 6]);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.globalAlpha = 1;
+        ctx.fillStyle = "rgba(197, 149, 54, 0.76)";
+        ctx.font = "700 " + (compact ? "9px" : "10px") + " ui-monospace, SFMono-Regular, Menlo, monospace";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        var midRet = quadPoint(retP0, retCp, retP3, 0.5);
+        ctx.fillText("\u2190 CAPTURE CHANGES", midRet.x, midRet.y + (compact ? 12 : 14));
+        ctx.restore();
+      } else if (activeMode === "quiet") {
+        drawLeg(leg01, C_IVORY, 0.14, true);
+        drawLeg(leg12, C_IVORY, 0.14, true);
+        drawLeg(lookupLeg, C_IVORY, 0.56, true);
+      } else if (activeMode === "refuse") {
+        drawLeg(refuseLeg, C_GULES, 0.88, false);
+        drawLeg(leg12, C_IVORY, 0.14, true);
+        drawLeg(leg23, C_IVORY, 0.14, true);
+
+        // Curved Heraldic Gules shield at Verify Gate's left rim
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(pts[1].x, pts[1].y, r + 8, Math.PI * 0.72, Math.PI * 1.28);
+        ctx.strokeStyle = C_GULES;
+        ctx.lineWidth = 4 + shieldFlash * 2;
+        ctx.lineCap = "round";
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // Advance & render luminous signal pulse (1 single readable pulse per mode)
+      if (activeMode === "flow") {
+        var fp = pulses[0];
+        var prevP = fp.p;
+        if (!reduced) fp.p = (fp.p + dt * 0.24) % 1;
+        var p = reduced ? 0.34 : fp.p;
+
+        if (!reduced) {
+          if (prevP > fp.p) stationGlow[0] = 1;
+          if (prevP < 0.22 && fp.p >= 0.22) stationGlow[1] = 1;
+          if (prevP < 0.44 && fp.p >= 0.44) stationGlow[2] = 1;
+          if (prevP < 0.66 && fp.p >= 0.66) stationGlow[3] = 1;
+        }
+
+        var pos;
+        var pulseAlpha = 1;
+        var pulseR = 5.4;
+        if (p < 0.22) {
+          pos = quadPoint(leg01.start, leg01.cp, leg01.end, p / 0.22);
+        } else if (p < 0.44) {
+          pos = quadPoint(leg12.start, leg12.cp, leg12.end, (p - 0.22) / 0.22);
+        } else if (p < 0.66) {
+          pos = quadPoint(leg23.start, leg23.cp, leg23.end, (p - 0.44) / 0.22);
+        } else {
+          var ru = (p - 0.66) / 0.34;
+          pos = quadPoint(retP0, retCp, retP3, ru);
+          pulseAlpha = 0.80;
+          pulseR = 4.6;
+        }
+        drawGlowPulse(pos.x, pos.y, pulseR, C_GOLD, pulseAlpha);
+      } else if (activeMode === "quiet") {
+        var qp = pulses[0];
+        var prevQ = qp.p;
+        if (!reduced) qp.p = (qp.p + dt * 0.32) % 1;
+        var q = reduced ? 0.45 : qp.p;
+
+        if (!reduced) {
+          if (prevQ < 0.48 && qp.p >= 0.48) stationGlow[2] = 0.85;
+          if (prevQ > qp.p) stationGlow[3] = 0.75;
+        }
+
+        if (q < 0.5) {
+          // Outbound lookup: Turn Hook -> Time Graph
+          var posOut = quadPoint(lookupLeg.start, lookupLeg.cp, lookupLeg.end, q * 2);
+          drawGlowPulse(posOut.x, posOut.y, 4.8, C_IVORY, 0.92);
+        } else if (q < 0.92) {
+          // Calm return: 0 matches, fades softly back into Turn Hook
+          var backU = (q - 0.5) / 0.42;
+          var posBack = quadPoint(lookupLeg.end, lookupLeg.cp, lookupLeg.start, backU);
+          drawGlowPulse(posBack.x, posBack.y, 4.2, C_IVORY, Math.max(0, (1 - backU) * 0.74));
+        }
+      } else if (activeMode === "refuse") {
+        var rp = pulses[0];
+        if (!reduced) rp.p += dt * 0.44;
+        var v = reduced ? 0.52 : rp.p;
+
+        if (v < 0.56) {
+          // Rejected pulse approaching Verify Gate shield
+          var approachU = v / 0.56;
+          var posHit = quadPoint(refuseLeg.start, refuseLeg.cp, refuseLeg.end, approachU);
+          drawGlowPulse(posHit.x, posHit.y, 5.5, C_GULES, 1);
+        } else if (v < 0.82) {
+          // Impact at shield edge -> rebound and fade
+          if (!reduced && !rp.hit) {
+            rp.hit = true;
+            shieldFlash = 1.0;
+            spawnShieldSparks(shieldX, shieldY);
+          }
+          var bounceU = (v - 0.56) / 0.26;
+          var bx = shieldX - 4 - bounceU * 34;
+          var by = shieldY + bounceU * 14;
+          drawGlowPulse(bx, by, 4.4 * (1 - bounceU * 0.4), C_GULES, Math.max(0, 1 - bounceU));
+        } else if (v >= 1.05 && !reduced) {
+          rp.p = 0;
+          rp.hit = false;
+        }
+      }
+
+      // Render deflection sparks
+      for (var s = sparks.length - 1; s >= 0; s--) {
+        var sp = sparks[s];
+        if (!reduced) {
+          sp.x += sp.vx * dt;
+          sp.y += sp.vy * dt;
+          sp.life -= dt * 2.5;
+        }
+        if (sp.life <= 0) { sparks.splice(s, 1); continue; }
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, sp.life);
+        ctx.beginPath();
+        ctx.arc(sp.x, sp.y, 2.3, 0, Math.PI * 2);
+        ctx.fillStyle = C_GULES;
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // Render the 4 stations on top
+      for (var k = 0; k < 4; k++) {
+        var stState = "active";
+        if (activeMode === "quiet") {
+          stState = (k === 2 || k === 3) ? "quiet" : "dim";
+        } else if (activeMode === "refuse") {
+          stState = k === 0 ? "active" : k === 1 ? "refuse" : "dim";
+        }
+        drawStation(k, pts[k], r, stState, stationGlow[k]);
+      }
+    }
+
+    function loop(ts) {
+      if (!stageVisible || isReducedMotion()) {
+        rafId = 0;
+        lastTs = 0;
+        return;
+      }
+      if (!lastTs) lastTs = ts;
+      var dt = Math.min(0.05, (ts - lastTs) / 1000);
+      lastTs = ts;
+      drawFrame(dt);
+      rafId = requestAnimationFrame(loop);
+    }
+
+    function ensureLoop() {
+      if (!rafId && stageVisible && !isReducedMotion()) {
+        lastTs = 0;
+        rafId = requestAnimationFrame(loop);
+      }
+    }
+
+    if (typeof IntersectionObserver === "function") {
+      var io = new IntersectionObserver(function (entries) {
+        stageVisible = !!(entries[0] && entries[0].isIntersecting);
+        if (stageVisible) ensureLoop();
+      }, { threshold: 0.05 });
+      io.observe(stageEl);
+    }
+
+    if (typeof ResizeObserver === "function") {
+      var ro = new ResizeObserver(function () { resizeCanvas(); });
+      ro.observe(stageEl);
+    }
+    window.addEventListener("resize", resizeCanvas);
+
+    // Keyboard shortcuts 1-3 work anywhere outside text entry fields
+    document.addEventListener("keydown", function (e) {
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      var el = e.target;
+      if (el && el.closest && el.closest("input, textarea, select, [contenteditable]")) return;
+      var map = { "1": "flow", "2": "quiet", "3": "refuse" };
+      if (map[e.key]) setMode(map[e.key]);
+    });
+
+    if (motionQuery && motionQuery.addEventListener) {
+      motionQuery.addEventListener("change", function () {
+        if (isReducedMotion()) drawFrame(0);
+        else ensureLoop();
+      });
+    }
+
+    function trackBeacon(name) {
+      try {
+        if (location.protocol !== "https:" || typeof navigator.sendBeacon !== "function") return;
+        navigator.sendBeacon("/_e", JSON.stringify({ e: name, p: location.pathname || "/how-it-works/" }));
+      } catch (e) {}
+    }
+
+    document.addEventListener("click", function (ev) {
+      var a = ev.target && ev.target.closest ? ev.target.closest("a[href]") : null;
+      if (!a) return;
+      var h = a.getAttribute("href") || "";
+      if (h.indexOf("github.com/sponsors/") !== -1) trackBeacon("click_sponsor");
+      else if (h.indexOf("github.com/wary-engine") !== -1) trackBeacon("click_github");
+      else if (h.indexOf("pypi.org/project/wary-engine") !== -1) trackBeacon("click_pypi");
+      else if (h.indexOf("x.com/WaryEngine") !== -1) trackBeacon("click_x");
+      else if (h === "install.md" || h === "/install.md") trackBeacon("click_install_md");
+    });
+
+    var prePrintState = null;
+    window.addEventListener("beforeprint", function () {
+      trackBeacon("print_guide");
+      prePrintState = { mode: activeMode, sel: selectedIdx };
+      isPrinting = true;
+      setMode("flow");
+      resizeCanvas();
+    });
+    window.addEventListener("afterprint", function () {
+      isPrinting = false;
+      if (prePrintState) {
+        var restore = prePrintState;
+        prePrintState = null;
+        setMode(restore.mode);
+        if (restore.sel >= 0 && STATIONS[restore.sel]) {
+          selectedIdx = restore.sel;
+          syncHitButtons();
+          updateDock();
+        }
+      }
+      resizeCanvas();
+      ensureLoop();
+    });
+
+    var hashMode = (location.hash || "").replace(/^#/, "").toLowerCase();
+    setMode(MODES[hashMode] ? hashMode : "flow");
+    resizeCanvas();
+    ensureLoop();
+  })();
+  </script>
+</body>
+</html>

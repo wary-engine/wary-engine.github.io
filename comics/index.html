@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wary Engine | Comics (Without Wary / With Wary)</title>
+  <meta name="description" content="The Parrot promises. Wary produces. A recurring two-panel comic series contrasting familiar AI memory failures with local, quote-backed recall.">
+  <meta property="og:title" content="Wary Engine | Without Wary / With Wary Comics">
+  <meta property="og:description" content="The Parrot promises. Wary produces. Six two-panel strips showing why local, quote-backed AI memory beats starting over.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://waryengine.com/comics/">
+  <meta property="og:image" content="https://waryengine.com/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Wary Engine: Zero-Trust Memory for AI Agents.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@WaryEngine">
+  <meta name="twitter:title" content="Wary Engine | Without Wary / With Wary Comics">
+  <meta name="twitter:description" content="The Parrot promises. Wary produces. Two-panel strips contrasting familiar AI memory failures with local, quote-backed recall.">
+  <meta name="twitter:image" content="https://waryengine.com/og-card.png">
+  <link rel="canonical" href="https://waryengine.com/comics/">
+  <link rel="alternate" type="text/plain" title="LLMs summary" href="https://waryengine.com/llms.txt">
+  <link rel="alternate" type="text/markdown" title="Founding principles" href="https://waryengine.com/principles.md">
+  <link rel="alternate" type="application/atom+xml" title="Wary Engine Releases" href="https://github.com/wary-engine/wary-engine/releases.atom">
+  <meta name="theme-color" content="#132238">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": "Wary Engine Comics: Without Wary / With Wary",
+    "description": "A recurring two-panel comic series contrasting familiar AI memory failures with exact, quote-backed recall in Wary Engine.",
+    "url": "https://waryengine.com/comics/",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Wary Engine",
+      "url": "https://waryengine.com/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Wary Engine",
+      "url": "https://waryengine.com/"
+    }
+  }
+  </script>
+  <style>
+    :root {
+      --navy: #132238;
+      --navy-soft: #1d324f;
+      --ivory: #F7F4EC;
+      --ivory-card: #EFEAE0;
+      --ivory-border: #D9D1C1;
+      --gold: #C59536;
+      --gold-soft: #E5C98B;
+      --gules: #9E1B32;
+      --ink-body: #263549;
+      --ink-muted: #465366;
+      --serif: Georgia, "Palatino Linotype", "Book Antiqua", "Times New Roman", serif;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: "Cascadia Mono", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    html, body {
+      background: var(--ivory);
+      color: var(--navy);
+      font-family: var(--sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+
+    a {
+      color: var(--navy);
+      text-decoration-color: var(--gold);
+      text-underline-offset: 3px;
+    }
+
+    a:hover {
+      color: var(--gules);
+      text-decoration-color: var(--gules);
+    }
+
+    /* Top Institutional Bar */
+    .topbar {
+      background: #132238;
+      color: #F7F4EC;
+      border-bottom: 3px solid #C59536;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.4;
+    }
+
+    .topbar-gules {
+      height: 2px;
+      background: #9E1B32;
+    }
+
+    .topbar-inner {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand-mini {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      color: #F7F4EC;
+    }
+
+    .brand-mini:hover {
+      color: #E5C98B;
+    }
+
+    .brand-mini svg {
+      width: 34px;
+      height: 34px;
+      flex: 0 0 auto;
+      display: block;
+    }
+
+    .brand-mini-name {
+      font-family: Georgia, "Palatino Linotype", "Book Antiqua", "Times New Roman", serif;
+      font-size: 15.7px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      line-height: 1.2;
+      color: #F7F4EC;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      font-size: 14.4px;
+    }
+
+    .nav-links a {
+      color: #E7DFCE;
+      text-decoration: none;
+      padding: 2px 0;
+      border-bottom: 2px solid transparent;
+      white-space: nowrap;
+    }
+
+    .nav-links a:hover,
+    .nav-links a[aria-current="page"] {
+      color: #E5C98B;
+      border-bottom-color: #C59536;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Editorial Opening */
+    .intro-band {
+      padding: 38px 0 26px;
+    }
+
+    .eyebrow {
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gules);
+      margin-bottom: 8px;
+    }
+
+    .page-title {
+      font-family: var(--serif);
+      font-size: clamp(1.9rem, 4vw, 2.6rem);
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.15;
+      margin-bottom: 14px;
+    }
+
+    .gules-rule {
+      width: 72px;
+      height: 2px;
+      background: var(--gules);
+      border: 0;
+      margin-bottom: 16px;
+    }
+
+    .lead {
+      max-width: 700px;
+      font-size: 1.05rem;
+      color: var(--ink-body);
+      line-height: 1.62;
+    }
+
+    /* Quick Jump Index */
+    .jump-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 20px;
+    }
+
+    .jump-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      background: #FFFFFF;
+      border: 1px solid var(--ivory-border);
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--navy);
+      text-decoration: none;
+      transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+    }
+
+    .jump-pill:hover {
+      border-color: var(--gold);
+      background: var(--ivory-card);
+      color: var(--navy);
+    }
+
+    .jump-num {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--gules);
+      font-weight: 700;
+    }
+
+    /* Strip Stack */
+    .comics-list {
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+      padding: 12px 0 36px;
+    }
+
+    .comic-entry {
+      background: #FFFFFF;
+      border: 1px solid var(--ivory-border);
+      border-top: 3px solid var(--navy);
+      border-radius: 4px;
+      box-shadow: 0 6px 22px rgba(19, 34, 56, 0.06);
+      overflow: hidden;
+      scroll-margin-top: 24px;
+    }
+
+    .comic-head {
+      background: var(--ivory-card);
+      border-bottom: 1px solid var(--ivory-border);
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .comic-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .comic-num {
+      font-family: var(--serif);
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gules);
+    }
+
+    .comic-topic {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--navy);
+    }
+
+    .comic-anchor {
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+      text-decoration: none;
+      padding: 2px 7px;
+      border-radius: 3px;
+      border: 1px solid transparent;
+    }
+
+    .comic-anchor:hover {
+      color: var(--navy);
+      border-color: var(--gold);
+      background: #FFFFFF;
+    }
+
+    .comic-frame {
+      padding: 14px 16px 6px;
+      background: #FFFFFE;
+    }
+
+    .comic-frame img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border: 1px solid rgba(19, 34, 56, 0.08);
+    }
+
+    .comic-caption {
+      padding: 16px 20px 20px;
+      border-top: 1px solid var(--ivory-border);
+      background: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .comic-exchange {
+      font-family: var(--serif);
+      font-size: 1.05rem;
+      color: var(--navy);
+      line-height: 1.38;
+    }
+
+    .comic-exchange em {
+      color: var(--gules);
+      font-style: italic;
+      font-weight: 700;
+      margin-left: 6px;
+    }
+
+    .comic-mech {
+      font-size: 0.94rem;
+      color: var(--ink-body);
+      line-height: 1.56;
+      max-width: 780px;
+    }
+
+    .comic-mech code {
+      font-family: var(--mono);
+      font-size: 0.84em;
+      background: rgba(19, 34, 56, 0.07);
+      padding: 1px 5px;
+      border-radius: 2px;
+      color: var(--navy);
+    }
+
+    .comic-links {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-top: 2px;
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    /* Closing Folio Band */
+    .closing-band {
+      border-top: 1px solid var(--ivory-border);
+      padding: 28px 0 36px;
+    }
+
+    .folio-note {
+      background: var(--ivory-card);
+      border: 1px solid var(--ivory-border);
+      border-left: 3.5px solid var(--gold);
+      padding: 16px 20px;
+      font-size: 0.94rem;
+      color: var(--ink-body);
+      max-width: 760px;
+    }
+
+    .folio-note strong {
+      color: var(--navy);
+    }
+
+    .cta-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 20px;
+      font-size: 0.93rem;
+      font-weight: 600;
+      border-radius: 3px;
+      text-decoration: none;
+      border: 1.5px solid var(--navy);
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--navy);
+      color: var(--ivory);
+    }
+
+    .btn-primary:hover {
+      background: var(--navy-soft);
+      border-color: var(--gold);
+      color: var(--ivory);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--navy);
+      border-color: var(--navy);
+    }
+
+    .btn-secondary:hover {
+      background: var(--ivory-card);
+      border-color: var(--gules);
+      color: var(--gules);
+    }
+
+    .btn-quiet {
+      background: transparent;
+      color: var(--ink-muted);
+      border-color: var(--ivory-border);
+    }
+
+    .btn-quiet:hover {
+      border-color: var(--gold);
+      color: var(--navy);
+    }
+
+    /* Footer */
+    footer {
+      background: var(--navy);
+      color: #D7D0C2;
+      border-top: 3px solid var(--gold);
+      margin-top: 12px;
+    }
+
+    .footer-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 32px 24px 28px;
+    }
+
+    .footer-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding-bottom: 18px;
+      border-bottom: 1px solid rgba(247, 244, 236, 0.16);
+    }
+
+    .footer-brand-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .footer-stand {
+      height: 58px;
+      width: auto;
+      flex: 0 0 auto;
+    }
+
+    .footer-brand {
+      font-family: var(--serif);
+      font-size: 0.96rem;
+      letter-spacing: 0.12em;
+      color: var(--ivory);
+    }
+
+    .footer-brand .diamond {
+      color: var(--gules);
+      margin: 0 8px;
+    }
+
+    .footer-motto {
+      font-family: var(--serif);
+      font-style: italic;
+      color: var(--gold-soft);
+      font-size: 0.94rem;
+    }
+
+    .footer-bottom {
+      padding-top: 16px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 0.82rem;
+      color: #B4BECE;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: #E4D8C1;
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      color: var(--gold-soft);
+      text-decoration: underline;
+    }
+
+    @media screen and (max-width: 760px) {
+      .container {
+        padding: 0 16px;
+      }
+      .topbar-inner {
+        padding: 12px 16px;
+        gap: 10px;
+      }
+      .nav-links {
+        gap: 8px 15px;
+        font-size: 13.5px;
+      }
+      .intro-band {
+        padding-top: 26px;
+      }
+      .comic-head {
+        padding: 10px 14px;
+      }
+      .comic-frame {
+        padding: 10px 10px 4px;
+      }
+      .comic-caption {
+        padding: 14px 14px 16px;
+      }
+      .comic-exchange em {
+        display: block;
+        margin-left: 0;
+        margin-top: 2px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+
+    @media print {
+      @page { margin: 0.45in; }
+      body { background: #FFFFFF; font-size: 12.5px; }
+      .topbar, footer { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .jump-bar, .comic-frame, .cta-row { display: none !important; }
+      .intro-band { padding: 14px 0 10px; }
+      .page-title { font-size: 1.85rem; margin-bottom: 8px; }
+      .gules-rule { margin-bottom: 8px; }
+      .lead { font-size: 0.92rem; }
+      .comics-list { gap: 9px; padding: 6px 0 12px; }
+      .comic-entry { box-shadow: none; break-inside: avoid; }
+      .comic-head { padding: 6px 12px; }
+      .comic-caption { padding: 8px 12px 10px; border-top: 0; gap: 5px; }
+      .comic-exchange { font-size: 0.96rem; }
+      .comic-mech { font-size: 0.86rem; line-height: 1.44; }
+      .comic-links { font-size: 0.8rem; }
+      .closing-band { padding: 10px 0 12px; break-inside: avoid; }
+      .folio-note { padding: 10px 14px; font-size: 0.86rem; }
+      footer { margin-top: 8px; break-inside: avoid; }
+      .footer-inner { padding: 16px 18px; }
+      .footer-top { padding-bottom: 10px; }
+      .footer-stand { height: 42px; }
+      .footer-bottom { padding-top: 10px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand-mini" href="/">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" aria-hidden="true">
+          <circle cx="500" cy="500" r="478" fill="#C59536"/>
+          <circle cx="500" cy="500" r="464" fill="#132238"/>
+          <circle cx="500" cy="500" r="420" fill="#F7F4EC"/>
+          <circle cx="500" cy="500" r="342" fill="none" stroke="#C59536" stroke-width="14"/>
+          <polygon points="119,474 145,500 119,526 93,500" fill="#9E1B32"/>
+          <polygon points="881,474 907,500 881,526 855,500" fill="#9E1B32"/>
+          <g transform="translate(-26, 12)">
+            <path fill="none" stroke="#132238" stroke-width="26" stroke-linecap="round" stroke-linejoin="round" d="M 340,492 C 332,442 296,422 268,432 C 238,443 234,484 252,516 C 268,544 300,556 334,562"/>
+            <path fill="#132238" d="M 378,618 C 340,596 318,560 318,522 C 318,494 342,474 374,462 C 394,442 436,432 480,432 C 524,432 560,444 578,464 C 608,482 634,492 664,488 C 688,485 712,480 732,484 C 748,487 756,496 753,507 C 749,522 730,536 704,547 C 672,561 638,568 614,586 C 596,600 580,614 558,622 C 528,632 496,635 466,635 C 430,635 400,630 378,618 Z"/>
+            <path fill="#132238" d="M 382,625 C 406,642 440,648 474,648 C 510,648 544,642 566,626 L 572,646 C 548,666 512,674 474,674 C 436,674 400,666 374,646 Z"/>
+            <path d="M 382,621 Q 474,646 565,622" fill="none" stroke="#F7F4EC" stroke-width="9" stroke-linecap="round"/>
+            <ellipse cx="474" cy="466" rx="64" ry="20" fill="none" stroke="#F7F4EC" stroke-width="9"/>
+            <path d="M 388,474 C 402,502 438,512 474,512 C 510,512 546,502 560,474" fill="none" stroke="#F7F4EC" stroke-width="8.5" stroke-linecap="round"/>
+            <path d="M 332,522 C 362,554 422,567 482,566 C 546,565 598,546 654,522" fill="none" stroke="#F7F4EC" stroke-width="9" stroke-linecap="round"/>
+            <path d="M 678,496 C 696,508 724,508 742,498" fill="none" stroke="#F7F4EC" stroke-width="8" stroke-linecap="round"/>
+            <g transform="translate(0, -4)">
+              <path fill="#C59536" d="M 708,342 C 708,342 752,394 752,432 C 752,462 732,482 708,492 C 684,482 664,462 664,432 C 664,394 708,342 708,342 Z"/>
+              <path fill="#9E1B32" d="M 708,392 C 708,392 730,422 730,446 C 730,464 719,478 708,492 C 697,478 686,464 686,446 C 686,422 708,392 708,392 Z"/>
+              <g stroke="#C59536" stroke-width="13" stroke-linecap="round">
+                <line x1="708" y1="316" x2="708" y2="288"/>
+                <line x1="664" y1="352" x2="646" y2="334"/>
+                <line x1="752" y1="352" x2="770" y2="334"/>
+                <line x1="646" y1="416" x2="620" y2="416"/>
+                <line x1="770" y1="416" x2="796" y2="416"/>
+              </g>
+            </g>
+          </g>
+        </svg>
+        <span class="brand-mini-name">Wary Engine</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="/overview/">Overview</a>
+        <a href="/how-it-works/">How It Works</a>
+        <a href="/security/">Security</a>
+        <a href="https://github.com/wary-engine/wary-engine">GitHub</a>
+        <a href="https://pypi.org/project/wary-engine/">PyPI</a>
+      </nav>
+    </div>
+  </header>
+  <div class="topbar-gules"></div>
+
+  <main class="container">
+    <div class="intro-band">
+      <div class="eyebrow">Without Wary / With Wary</div>
+      <h1 class="page-title">The Parrot promises. Wary produces.</h1>
+      <hr class="gules-rule">
+      <p class="lead">
+        A recurring two-panel series contrasting familiar AI memory failures with local, quote-backed recall. The cartoons exaggerate for humor; the captions underneath name what Wary Engine enforces in code.
+      </p>
+
+      <nav class="jump-bar" aria-label="Jump to comic strip">
+        <a class="jump-pill" href="#count-42"><span class="jump-num">01</span> Count 42</a>
+        <a class="jump-pill" href="#cross-tool"><span class="jump-num">02</span> Cross-Tool</a>
+        <a class="jump-pill" href="#scrub"><span class="jump-num">03</span> Local Scrub</a>
+        <a class="jump-pill" href="#supersession"><span class="jump-num">04</span> Supersession</a>
+        <a class="jump-pill" href="#stay-quiet"><span class="jump-num">05</span> Stay Quiet</a>
+        <a class="jump-pill" href="#who-said-that"><span class="jump-num">06</span> Who Said That</a>
+      </nav>
+    </div>
+
+    <div class="comics-list">
+      <article class="comic-entry" id="count-42">
+        <div class="comic-head">
+          <div class="comic-meta">
+            <span class="comic-num">Strip 01</span>
+            <span class="comic-topic">Evidence-backed recall &amp; repetition</span>
+          </div>
+          <a class="comic-anchor" href="#count-42" aria-label="Permalink to Strip 01">#count-42</a>
+        </div>
+        <figure class="comic-frame">
+          <img
+            src="../assets/wary-strip-01-count-42.jpg"
+            width="1200"
+            height="675"
+            fetchpriority="high"
+            alt="Two-panel mid-century editorial comic strip on warm ivory cardstock titled HOW MANY TIMES HAVE I SAID THIS? Left panel, labeled WITHOUT WARY, shows a beaming colorful cartoon parrot perched on a wooden stand with wings spread beside a cluttered office desk and an overflowing wastebasket of crumpled papers, with a speech bubble reading My apologies! I'll remember next time! Right panel, labeled WITH WARY, shows the bare-headed Wary Engine hound in his cropped deep navy chore jacket and crimson neckerchief seated calmly at a wooden desk under a lit terracotta clay oil lamp with a gold and crimson flame, tallying marks in an open ledger with a pencil beside a tied stack of transcript slips. Centered caption underneath reads Let me count that: 42. above WARY ENGINE waryengine.com."
+          >
+        </figure>
+        <div class="comic-caption">
+          <div class="comic-exchange">&ldquo;How many times have I said this?&rdquo; <em>Let me count that: 42.</em></div>
+          <p class="comic-mech">
+            Wary Engine keeps one local memory across your AI tools, backed by exact quotes sliced from your own transcripts (free &amp; open source). Repeating a standard adds weight instead of fading into chat history.
+          </p>
+          <div class="comic-links">
+            <a href="/overview/">Plain-English Overview &rarr;</a>
+            <a href="/">Install Wary Engine &rarr;</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="comic-entry" id="cross-tool">
+        <div class="comic-head">
+          <div class="comic-meta">
+            <span class="comic-num">Strip 02</span>
+            <span class="comic-topic">Cross-tool continuity</span>
+          </div>
+          <a class="comic-anchor" href="#cross-tool" aria-label="Permalink to Strip 02">#cross-tool</a>
+        </div>
+        <figure class="comic-frame">
+          <img
+            src="../assets/wary-strip-02-cross-tool.jpg"
+            width="1200"
+            height="675"
+            loading="lazy"
+            alt="Two-panel mid-century editorial comic strip on warm ivory cardstock titled WE JUST WENT OVER THIS. Left panel, labeled WITHOUT WARY, shows a beaming colorful cartoon parrot perched on an open empty gray metal filing cabinet drawer with a cobweb inside, saying Could you give me some context? Right panel, labeled WITH WARY, shows the bare-headed Wary Engine hound in his cropped deep navy chore jacket and crimson neckerchief pulling a manila folder labeled CLAUDE from a neatly organized wooden filing cabinet topped with a lit terracotta clay oil lamp with a gold and crimson flame. Centered caption underneath reads Yesterday. In Claude. above WARY ENGINE waryengine.com."
+          >
+        </figure>
+        <div class="comic-caption">
+          <div class="comic-exchange">&ldquo;We just went over this.&rdquo; <em>Yesterday. In Claude.</em></div>
+          <p class="comic-mech">
+            One local memory store shares settled decisions across your local AI tools on Mac, Windows, and Linux, and imports past browser chats so switching tools does not reset your context.
+          </p>
+          <div class="comic-links">
+            <a href="/#where-it-runs">Where Wary Runs &rarr;</a>
+            <a href="/install.md">Install Guide &rarr;</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="comic-entry" id="scrub">
+        <div class="comic-head">
+          <div class="comic-meta">
+            <span class="comic-num">Strip 03</span>
+            <span class="comic-topic">Local fail-closed screening</span>
+          </div>
+          <a class="comic-anchor" href="#scrub" aria-label="Permalink to Strip 03">#scrub</a>
+        </div>
+        <figure class="comic-frame">
+          <img
+            src="../assets/wary-strip-03-scrub.jpg"
+            width="1200"
+            height="675"
+            loading="lazy"
+            alt="Two-panel mid-century editorial comic strip on warm ivory cardstock titled THAT WASN'T FOR SHARING. above panels labeled WITHOUT WARY and WITH WARY. On the left, a beaming cartoon parrot on a brass stand spreads its wings and says Oh. Too late! while a folded paper airplane sails out an open office window into clouds beside a cluttered desk. On the right, the bare-headed Wary Engine hound in his cropped deep navy chore jacket and crimson neckerchief sits deadpan at a warm wooden desk beside a tied bundle of papers and his lit terracotta clay oil lamp, resting both paws firmly over a red-wax-sealed cream envelope. Centered below in crimson italic serif: It hasn't left my desk. above WARY ENGINE waryengine.com."
+          >
+        </figure>
+        <div class="comic-caption">
+          <div class="comic-exchange">&ldquo;That wasn&rsquo;t for sharing.&rdquo; <em>It hasn&rsquo;t left my desk.</em></div>
+          <p class="comic-mech">
+            Before anything is admitted or sent for extraction, Wary screens raw transcripts and metadata locally against your own fail-closed rules in <code>screen.txt</code>, masking protected client names and matter codes in code.
+          </p>
+          <div class="comic-links">
+            <a href="/security/">Security &amp; Scrubbing Architecture &rarr;</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="comic-entry" id="supersession">
+        <div class="comic-head">
+          <div class="comic-meta">
+            <span class="comic-num">Strip 04</span>
+            <span class="comic-topic">Explicit supersession</span>
+          </div>
+          <a class="comic-anchor" href="#supersession" aria-label="Permalink to Strip 04">#supersession</a>
+        </div>
+        <figure class="comic-frame">
+          <img
+            src="../assets/wary-strip-04-supersession.jpg"
+            width="1200"
+            height="675"
+            loading="lazy"
+            alt="Two-panel mid-century editorial comic strip on warm ivory cardstock titled ARE WE STILL DOING THAT? Left panel, labeled WITHOUT WARY, shows a beaming colorful cartoon parrot holding up a yellowed cobwebbed sheet titled JULY beside a messy desk, saying Absolutely! Says so right here! Right panel, labeled WITH WARY, shows the bare-headed Wary Engine hound in his cropped deep navy chore jacket and crimson neckerchief seated at a wooden desk reading a crisp sheet titled OCTOBER beside a wooden inbox tray holding the JULY sheet stamped SUPERSEDED in red and a lit terracotta clay oil lamp with a gold and crimson flame. Centered caption underneath reads Not since October. above WARY ENGINE waryengine.com."
+          >
+        </figure>
+        <div class="comic-caption">
+          <div class="comic-exchange">&ldquo;Are we still doing that?&rdquo; <em>Not since October.</em></div>
+          <p class="comic-mech">
+            Changing course writes an explicit <code>replaces</code>, <code>refines</code>, or <code>suspends</code> link in code. What governs today surfaces cleanly while earlier records stay archived and auditable if you ask what used to apply.
+          </p>
+          <div class="comic-links">
+            <a href="/how-it-works/">How It Works &rarr;</a>
+            <a href="/principles.md">Founding Principles &rarr;</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="comic-entry" id="stay-quiet">
+        <div class="comic-head">
+          <div class="comic-meta">
+            <span class="comic-num">Strip 05</span>
+            <span class="comic-topic">Selective recall &amp; quiet abstention</span>
+          </div>
+          <a class="comic-anchor" href="#stay-quiet" aria-label="Permalink to Strip 05">#stay-quiet</a>
+        </div>
+        <figure class="comic-frame">
+          <img
+            src="../assets/wary-strip-05-stay-quiet.jpg"
+            width="1200"
+            height="675"
+            loading="lazy"
+            alt="Two-panel mid-century editorial comic strip on warm ivory cardstock titled HOW DO YOU SAY GOOD MORNING IN FRENCH? Left panel, labeled WITHOUT WARY, shows a beaming colorful cartoon parrot buried up to its chest in overflowing binders, folders, and sticky-noted dossiers across a messy desk, saying Based on everything I know about you... Right panel, labeled WITH WARY, shows the bare-headed Wary Engine hound in his cropped deep navy chore jacket and crimson neckerchief seated at a tidy wooden desk with a relaxed smile, sliding forward a single crisp blank slip of paper beside a closed bound ledger and a lit terracotta clay oil lamp with a gold and crimson flame. Centered caption underneath reads Bonjour. above WARY ENGINE waryengine.com."
+          >
+        </figure>
+        <div class="comic-caption">
+          <div class="comic-exchange">&ldquo;How do you say good morning in French?&rdquo; <em>Bonjour.</em></div>
+          <p class="comic-mech">
+            Before a fresh chat responds, Wary&rsquo;s turn hook checks whether prior rulings or project context bear on your question. When nothing in memory applies, the hook injects nothing and stays silent.
+          </p>
+          <div class="comic-links">
+            <a href="/quick-reference/">One-Page Quick Reference &rarr;</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="comic-entry" id="who-said-that">
+        <div class="comic-head">
+          <div class="comic-meta">
+            <span class="comic-num">Strip 06</span>
+            <span class="comic-topic">Speaker &amp; stance attribution</span>
+          </div>
+          <a class="comic-anchor" href="#who-said-that" aria-label="Permalink to Strip 06">#who-said-that</a>
+        </div>
+        <figure class="comic-frame">
+          <img
+            src="../assets/wary-strip-06-who-said-that.jpg"
+            width="1200"
+            height="675"
+            loading="lazy"
+            alt="Two-panel mid-century editorial comic strip on warm ivory cardstock titled DID WE AGREE TO THAT? Left panel, labeled WITHOUT WARY, shows a beaming colorful cartoon parrot on a wooden perch beside a cluttered desk proudly holding up an unsigned sheet titled AGREEMENT with an empty X signature line, saying Of course we did! Right panel, labeled WITH WARY, shows the bare-headed Wary Engine hound in his cropped deep navy chore jacket and crimson neckerchief seated deadpan at a wooden desk beside a lit terracotta clay oil lamp with a gold and crimson flame, holding up the same AGREEMENT sheet and pointing squarely at the empty X signature line. Centered caption underneath reads No. I suggested it. above WARY ENGINE waryengine.com."
+          >
+        </figure>
+        <div class="comic-caption">
+          <div class="comic-exchange">&ldquo;Did we agree to that?&rdquo; <em>No. I suggested it.</em></div>
+          <p class="comic-mech">
+            Wary separates speaker roles, stances, and verified transcript quotes in code so a model&rsquo;s brainstorm or unaccepted proposal never hardens into a decision you approved.
+          </p>
+          <div class="comic-links">
+            <a href="/overview/">Plain-English Overview &rarr;</a>
+            <a href="/principles.md">Founding Principles &rarr;</a>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <div class="closing-band">
+      <div class="folio-note">
+        <strong>More strips publish on schedule.</strong> New evergreen and seasonal entries debut on <a href="https://x.com/WaryEngine">@WaryEngine</a> and are archived here alongside the code mechanisms they illustrate.
+      </div>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="/">Homepage &amp; Install Instructions</a>
+        <a class="btn btn-secondary" href="/overview/">Plain-English Overview</a>
+        <a class="btn btn-quiet" href="https://x.com/WaryEngine">Follow @WaryEngine on X</a>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand-wrap">
+          <img class="footer-stand" src="../assets/wary-lamp-stand-dark.svg" width="50" height="58" alt="Wary Engine Lamp-on-Stand">
+          <div class="footer-brand">WARY ENGINE<span class="diamond">&#9670;</span>Zero-Trust Memory for AI Agents</div>
+        </div>
+        <div class="footer-motto">Be wary, wary careful. We&rsquo;re working with AI.</div>
+      </div>
+      <div class="footer-bottom">
+        <div>
+          Copyright 2026 Wary Engine. Released under the Apache License, Version 2.0.<br>
+          &ldquo;Wary Engine&rdquo; and the Herodian oil-lamp marks are trademarks of the copyright holder.
+        </div>
+        <div class="footer-links">
+          <a href="/">Home</a>
+          <a href="/overview/">Overview</a>
+          <a href="/how-it-works/">How It Works</a>
+          <a href="/graph/">Graph</a>
+          <a href="/quick-reference/">Quick Reference</a>
+          <a href="/security/">Security</a>
+          <a href="/privacy/">Privacy</a>
+          <a href="/install.md">install.md</a>
+          <a href="https://github.com/wary-engine/wary-engine">GitHub</a>
+          <a href="https://pypi.org/project/wary-engine/">PyPI</a>
+          <a href="https://x.com/WaryEngine">X</a>
+          <a href="https://github.com/sponsors/m-mack">Sponsor</a>
+          <a href="mailto:hello@waryengine.com">hello@waryengine.com</a>
+          <a href="mailto:security@waryengine.com">security@waryengine.com</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      document.addEventListener("click", function (ev) {
+        var a = ev.target && ev.target.closest ? ev.target.closest("a[href]") : null;
+        if (!a || location.protocol !== "https:" || typeof navigator.sendBeacon !== "function") return;
+        var h = a.getAttribute("href") || "";
+        var evName = h.indexOf("github.com/sponsors/") !== -1 ? "click_sponsor"
+          : h.indexOf("github.com/wary-engine") !== -1 ? "click_github"
+          : h.indexOf("pypi.org/project/wary-engine") !== -1 ? "click_pypi"
+          : h.indexOf("x.com/WaryEngine") !== -1 ? "click_x"
+          : (h === "/install.md" || h === "install.md") ? "click_install_md" : "";
+        if (evName) { try { navigator.sendBeacon("/_e", JSON.stringify({ e: evName, p: location.pathname || "/comics/" })); } catch (e) {} }
+      });
+    })();
+  </script>
+
+</body>
+</html>

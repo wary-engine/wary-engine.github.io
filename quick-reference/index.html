@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wary Engine | End-User Quick Reference</title>
+  <meta name="description" content="End-user quick reference for Wary Engine: how the local graph, privacy screen, read-only MCP recall, active skills, and BYOM options fit together.">
+  <meta property="og:title" content="Wary Engine | End-User Quick Reference">
+  <meta property="og:description" content="How Wary Engine works in practice: active skills, nightly capture, BYOM options, and privacy guardrails on one page.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://waryengine.com/quick-reference/">
+  <meta property="og:image" content="https://waryengine.com/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Wary Engine: Zero-Trust Memory for AI Agents.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@WaryEngine">
+  <meta name="twitter:title" content="Wary Engine | End-User Quick Reference">
+  <meta name="twitter:description" content="How Wary Engine works in practice: active skills, nightly capture, BYOM options, and privacy guardrails on one page.">
+  <meta name="twitter:image" content="https://waryengine.com/og-card.png">
+  <link rel="canonical" href="https://waryengine.com/quick-reference/">
+  <link rel="alternate" type="application/atom+xml" title="Wary Engine Releases" href="https://github.com/wary-engine/wary-engine/releases.atom">
+  <meta name="theme-color" content="#132238">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Wary Engine | End-User Quick Reference",
+    "description": "End-user quick reference for Wary Engine: how the local Neo4j graph, privacy screen, read-only MCP recall, active skills, and BYOM options fit together with zero cloud lock-in.",
+    "url": "https://waryengine.com/quick-reference/",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Wary Engine",
+      "url": "https://waryengine.com/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Wary Engine",
+      "url": "https://waryengine.com/"
+    }
+  }
+  </script>
+  <style>
+    :root {
+      --navy: #132238;
+      --navy-soft: #1d324f;
+      --ivory: #F7F4EC;
+      --ivory-card: #EFEAE0;
+      --ivory-border: #D7CEBC;
+      --gold: #C59536;
+      --gold-soft: #F2D38D;
+      --gules: #9E1B32;
+      --ink-body: #263549;
+      --ink-muted: #46556B;
+      --serif: Georgia, "Palatino Linotype", "Book Antiqua", "Times New Roman", serif;
+      --sans: "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+      --mono: "Cascadia Mono", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      background: #E8E1D3;
+      color: var(--navy);
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    /* Top Institutional Bar (Hidden in Print) */
+    .topbar {
+      background: #132238;
+      color: #F7F4EC;
+      border-bottom: 3px solid #C59536;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.4;
+    }
+
+    .topbar-gules {
+      height: 2px;
+      background: #9E1B32;
+    }
+
+    .topbar-inner {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand-mini {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      color: #F7F4EC;
+    }
+
+    .brand-mini:hover {
+      color: #E5C98B;
+    }
+
+    .brand-mini svg {
+      width: 34px;
+      height: 34px;
+      flex: 0 0 auto;
+      display: block;
+    }
+
+    .brand-mini-name {
+      font-family: Georgia, "Palatino Linotype", "Book Antiqua", "Times New Roman", serif;
+      font-size: 15.7px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      line-height: 1.2;
+      color: #F7F4EC;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      font-size: 14.4px;
+    }
+
+    .nav-links a {
+      color: #E7DFCE;
+      text-decoration: none;
+      padding: 2px 0;
+      border-bottom: 2px solid transparent;
+      white-space: nowrap;
+    }
+
+    .nav-links a:hover,
+    .nav-links a[aria-current="page"] {
+      color: #E5C98B;
+      border-bottom-color: #C59536;
+    }
+
+    @media screen and (max-width: 760px) {
+      .topbar-inner { padding: 12px 16px; gap: 10px; }
+      .nav-links { gap: 8px 15px; font-size: 13.5px; }
+    }
+
+    /* Web Utility Bar (Hidden in Print) */
+    .web-bar {
+      max-width: 980px;
+      margin: 16px auto 12px;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .web-bar-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .web-bar a {
+      color: var(--navy);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .web-bar a:hover {
+      color: var(--gules);
+    }
+
+    .print-btn {
+      background: var(--navy);
+      color: var(--ivory);
+      border: 1.5px solid var(--navy);
+      border-radius: 3px;
+      padding: 6px 14px;
+      font-family: var(--sans);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .print-btn:hover {
+      background: var(--navy-soft);
+      border-color: var(--gold);
+    }
+
+    /* Main Sheet */
+    .page {
+      max-width: 980px;
+      margin: 0 auto 36px;
+      background: var(--ivory);
+      border: 1px solid #CFC6B4;
+      box-shadow: 0 8px 28px rgba(19, 34, 56, 0.12);
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Collegiate Header Band */
+    .header {
+      background: var(--navy);
+      color: var(--ivory);
+      padding: 22px 38px 20px;
+      border-bottom: 3px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .gules-rule {
+      height: 2px;
+      background: var(--gules);
+      width: 100%;
+    }
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .title-block h1 {
+      font-family: var(--serif);
+      font-size: clamp(1.35rem, 2.8vw, 1.85rem);
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--ivory);
+      line-height: 1.08;
+    }
+
+    .title-block .subtitle {
+      font-size: 0.9rem;
+      color: #E4D8C1;
+      margin-top: 4px;
+      letter-spacing: 0.01em;
+    }
+
+    .header-right {
+      text-align: right;
+    }
+
+    .badge {
+      display: inline-block;
+      border: 1px solid var(--gold);
+      color: var(--gold-soft);
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 3px 11px;
+      border-radius: 999px;
+    }
+
+    .header-tagline {
+      font-size: 0.72rem;
+      color: #B8C3D4;
+      margin-top: 6px;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+    }
+
+    /* Editorial Body */
+    .content {
+      padding: 26px 38px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .lead {
+      font-size: 1.02rem;
+      color: var(--ink-body);
+      line-height: 1.56;
+    }
+
+    .lead strong {
+      font-family: var(--serif);
+      font-size: 1.08rem;
+      color: var(--navy);
+    }
+
+    .section-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.11em;
+      color: var(--gules);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-label .diamond {
+      font-size: 0.62rem;
+      line-height: 1;
+    }
+
+    .section-label::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--ivory-border);
+    }
+
+    /* 4-Stage Architecture Strip */
+    .arch-strip {
+      display: grid;
+      grid-template-columns: 1fr 24px 1fr 24px 1fr 24px 1fr;
+      align-items: start;
+      gap: 4px;
+    }
+
+    .stage-num {
+      font-family: var(--serif);
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #9A7222;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 3px;
+    }
+
+    .stage-title {
+      font-family: var(--serif);
+      font-size: 1.04rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 5px;
+      line-height: 1.22;
+    }
+
+    .stage p {
+      font-size: 0.89rem;
+      color: #364356;
+      line-height: 1.48;
+    }
+
+    .stage-arrow {
+      padding-top: 22px;
+      display: flex;
+      justify-content: center;
+    }
+
+    /* Central Anchor Sheet: Active Habits vs. Background Automation */
+    .usage-sheet {
+      background: #FFFFFE;
+      border: 1px solid #DDD4C3;
+      border-top: 3px solid var(--navy);
+      border-radius: 5px;
+      padding: 20px 24px 22px;
+    }
+
+    .sheet-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-bottom: 10px;
+      margin-bottom: 16px;
+      border-bottom: 1.5px solid var(--gold);
+    }
+
+    .sheet-header h2 {
+      font-family: var(--serif);
+      font-size: 1.24rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .sheet-header span {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: #776B5F;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    /* Hero Skill: /wary-traverse */
+    .hero-skill {
+      background: #F4F6FA;
+      border: 1px solid #CFD9E6;
+      border-left: 4px solid var(--navy);
+      border-radius: 4px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+    }
+
+    .hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+
+    .hero-left {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .hero-cmd {
+      font-family: var(--mono);
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--ivory);
+      background: var(--navy);
+      padding: 2px 9px;
+      border-radius: 3px;
+      white-space: nowrap;
+    }
+
+    .hero-title {
+      font-family: var(--serif);
+      font-size: 1.06rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .hero-kicker {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gules);
+      white-space: nowrap;
+    }
+
+    .hero-skill p {
+      font-size: 0.93rem;
+      color: var(--ink-body);
+      line-height: 1.5;
+    }
+
+    /* Four Supporting Active Habits */
+    .habits-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px 26px;
+      padding-bottom: 18px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid #EAE2D3;
+    }
+
+    .habit-item {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .habit-head {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .habit-cmd {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--navy);
+      background: #EEF2F7;
+      border: 1px solid #CFD9E6;
+      padding: 1.5px 7px;
+      border-radius: 3px;
+      white-space: nowrap;
+    }
+
+    .habit-role {
+      font-family: var(--serif);
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.25;
+    }
+
+    .habit-item p {
+      font-size: 0.9rem;
+      color: #364356;
+      line-height: 1.48;
+    }
+
+    /* Set-It-and-Forget-It Background Strip */
+    .bg-strip-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: #8A6B29;
+      margin-bottom: 10px;
+    }
+
+    .bg-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .bg-item {
+      font-size: 0.9rem;
+      color: #2B394D;
+      line-height: 1.48;
+      padding-left: 12px;
+      border-left: 2.5px solid var(--gold);
+    }
+
+    .bg-item strong {
+      color: var(--navy);
+    }
+
+    /* Bottom Two-Column Editorial Section */
+    .bottom-cols {
+      display: grid;
+      grid-template-columns: 1.03fr 0.97fr;
+      gap: 30px;
+    }
+
+    .col-block {
+      border-top: 2px solid var(--navy);
+      padding-top: 12px;
+    }
+
+    .col-block.gules {
+      border-top-color: var(--gules);
+    }
+
+    .col-block h3 {
+      font-family: var(--serif);
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+
+    .col-block.gules h3 {
+      color: #841529;
+    }
+
+    .col-intro {
+      font-size: 0.89rem;
+      color: var(--ink-muted);
+      line-height: 1.45;
+      margin-bottom: 10px;
+    }
+
+    .col-block ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .col-block li {
+      position: relative;
+      padding-left: 14px;
+      font-size: 0.9rem;
+      color: #313E52;
+      margin-bottom: 9px;
+      line-height: 1.48;
+    }
+
+    .col-block li:last-child {
+      margin-bottom: 0;
+    }
+
+    .col-block li::before {
+      content: "◆";
+      position: absolute;
+      left: 0;
+      top: 4px;
+      font-size: 0.55rem;
+      color: var(--gold);
+    }
+
+    .col-block.gules li::before {
+      color: var(--gules);
+    }
+
+    .col-block li strong {
+      color: var(--navy);
+    }
+
+    .mono {
+      font-family: var(--mono);
+      font-size: 0.84em;
+      color: var(--navy);
+      font-weight: 600;
+    }
+
+    /* Quiet Branded Footer */
+    .footer {
+      background: #ECE4D4;
+      border-top: 1.5px solid var(--gold);
+      padding: 13px 38px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-size: 0.82rem;
+      color: #465060;
+    }
+
+    .footer strong {
+      color: var(--navy);
+      font-family: var(--serif);
+      letter-spacing: 0.04em;
+    }
+
+    .footer .fsep {
+      color: var(--gules);
+      margin: 0 7px;
+      font-size: 0.62rem;
+      vertical-align: middle;
+    }
+
+    .footer-motto {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 0.9rem;
+      color: var(--navy);
+      letter-spacing: 0.02em;
+    }
+
+    @media (max-width: 780px) {
+      .header, .content, .footer {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+      .header-right {
+        text-align: left;
+      }
+      .arch-strip {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+      .stage-arrow {
+        display: none;
+      }
+      .habits-grid, .bg-grid, .bottom-cols {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Screen-Only Contextual Editorial Plate (Hidden in Print PDF) */
+    .web-companion {
+      max-width: 980px;
+      margin: 0 auto 40px;
+      padding: 0;
+    }
+
+    .web-companion figure {
+      background: #FFFFFE;
+      border: 1px solid #CFC6B4;
+      box-shadow: 0 6px 22px rgba(19, 34, 56, 0.09);
+      padding: 12px;
+    }
+
+    .web-companion img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Clean Single-Page US Letter Print Layout */
+    @media print {
+      @page {
+        size: letter portrait;
+        margin: 0;
+      }
+      .topbar, .topbar-gules, .web-bar, .web-companion {
+        display: none;
+      }
+      html, body {
+        width: 8.5in;
+        height: 11in;
+        overflow: hidden;
+        background: #F7F4EC;
+        font-size: 8.8pt;
+        line-height: 1.38;
+      }
+      .page {
+        width: 8.5in;
+        height: 11in;
+        max-width: none;
+        margin: 0;
+        border: 0;
+        box-shadow: none;
+      }
+      .header {
+        padding: 0.17in 0.46in 0.15in;
+      }
+      .title-block h1 { font-size: 18pt; }
+      .title-block .subtitle { font-size: 8.4pt; }
+      .badge { font-size: 7.9pt; padding: 2px 9px; }
+      .header-tagline { font-size: 6.8pt; }
+      .content {
+        flex: 1;
+        padding: 0.19in 0.46in 0.16in;
+        justify-content: space-between;
+        gap: 11px;
+      }
+      .lead { font-size: 9.7pt; line-height: 1.4; }
+      .lead strong { font-size: 10.3pt; }
+      .section-label { font-size: 7.5pt; margin-bottom: 7px; }
+      .stage-num { font-size: 7.5pt; }
+      .stage-title { font-size: 9.6pt; }
+      .stage p { font-size: 8.3pt; line-height: 1.34; }
+      .usage-sheet { padding: 12px 17px 13px; }
+      .sheet-header { padding-bottom: 6px; margin-bottom: 9px; }
+      .sheet-header h2 { font-size: 11pt; }
+      .sheet-header span { font-size: 7.3pt; }
+      .hero-skill { padding: 8px 12px; margin-bottom: 10px; }
+      .hero-cmd { font-size: 8.4pt; }
+      .hero-title { font-size: 9.7pt; }
+      .hero-kicker { font-size: 6.7pt; }
+      .hero-skill p { font-size: 8.4pt; line-height: 1.35; }
+      .habits-grid { gap: 9px 18px; padding-bottom: 10px; margin-bottom: 9px; }
+      .habit-cmd { font-size: 7.9pt; }
+      .habit-role { font-size: 9pt; }
+      .habit-item p { font-size: 8.2pt; line-height: 1.33; }
+      .bg-strip-label { font-size: 7pt; margin-bottom: 5px; }
+      .bg-item { font-size: 8.2pt; line-height: 1.34; }
+      .bottom-cols { gap: 22px; }
+      .col-block { padding-top: 8px; }
+      .col-block h3 { font-size: 9.8pt; margin-bottom: 5px; }
+      .col-intro { font-size: 8.2pt; margin-bottom: 5px; }
+      .col-block li { font-size: 8.3pt; margin-bottom: 5px; line-height: 1.33; }
+      .footer { padding: 0.085in 0.46in; font-size: 7.2pt; }
+      .footer-motto { font-size: 8pt; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand-mini" href="/">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" aria-hidden="true">
+          <circle cx="500" cy="500" r="478" fill="#C59536"/>
+          <circle cx="500" cy="500" r="464" fill="#132238"/>
+          <circle cx="500" cy="500" r="420" fill="#F7F4EC"/>
+          <circle cx="500" cy="500" r="342" fill="none" stroke="#C59536" stroke-width="14"/>
+          <polygon points="119,474 145,500 119,526 93,500" fill="#9E1B32"/>
+          <polygon points="881,474 907,500 881,526 855,500" fill="#9E1B32"/>
+          <g transform="translate(-26, 12)">
+            <path fill="none" stroke="#132238" stroke-width="26" stroke-linecap="round" stroke-linejoin="round" d="M 340,492 C 332,442 296,422 268,432 C 238,443 234,484 252,516 C 268,544 300,556 334,562"/>
+            <path fill="#132238" d="M 378,618 C 340,596 318,560 318,522 C 318,494 342,474 374,462 C 394,442 436,432 480,432 C 524,432 560,444 578,464 C 608,482 634,492 664,488 C 688,485 712,480 732,484 C 748,487 756,496 753,507 C 749,522 730,536 704,547 C 672,561 638,568 614,586 C 596,600 580,614 558,622 C 528,632 496,635 466,635 C 430,635 400,630 378,618 Z"/>
+            <path fill="#132238" d="M 382,625 C 406,642 440,648 474,648 C 510,648 544,642 566,626 L 572,646 C 548,666 512,674 474,674 C 436,674 400,666 374,646 Z"/>
+            <path d="M 382,621 Q 474,646 565,622" fill="none" stroke="#F7F4EC" stroke-width="9" stroke-linecap="round"/>
+            <ellipse cx="474" cy="466" rx="64" ry="20" fill="none" stroke="#F7F4EC" stroke-width="9"/>
+            <path d="M 388,474 C 402,502 438,512 474,512 C 510,512 546,502 560,474" fill="none" stroke="#F7F4EC" stroke-width="8.5" stroke-linecap="round"/>
+            <path d="M 332,522 C 362,554 422,567 482,566 C 546,565 598,546 654,522" fill="none" stroke="#F7F4EC" stroke-width="9" stroke-linecap="round"/>
+            <path d="M 678,496 C 696,508 724,508 742,498" fill="none" stroke="#F7F4EC" stroke-width="8" stroke-linecap="round"/>
+            <g transform="translate(0, -4)">
+              <path fill="#C59536" d="M 708,342 C 708,342 752,394 752,432 C 752,462 732,482 708,492 C 684,482 664,462 664,432 C 664,394 708,342 708,342 Z"/>
+              <path fill="#9E1B32" d="M 708,392 C 708,392 730,422 730,446 C 730,464 719,478 708,492 C 697,478 686,464 686,446 C 686,422 708,392 708,392 Z"/>
+              <g stroke="#C59536" stroke-width="13" stroke-linecap="round">
+                <line x1="708" y1="316" x2="708" y2="288"/>
+                <line x1="664" y1="352" x2="646" y2="334"/>
+                <line x1="752" y1="352" x2="770" y2="334"/>
+                <line x1="646" y1="416" x2="620" y2="416"/>
+                <line x1="770" y1="416" x2="796" y2="416"/>
+              </g>
+            </g>
+          </g>
+        </svg>
+        <span class="brand-mini-name">Wary Engine</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="/overview/">Overview</a>
+        <a href="/how-it-works/">How It Works</a>
+        <a href="/security/">Security</a>
+        <a href="https://github.com/wary-engine/wary-engine">GitHub</a>
+        <a href="https://pypi.org/project/wary-engine/">PyPI</a>
+      </nav>
+    </div>
+  </header>
+  <div class="topbar-gules"></div>
+
+  <div class="web-bar">
+    <div class="web-bar-links">
+      <a href="/how-it-works/">&larr; How It Works</a>
+      <a href="/security/">Security &amp; Scrubbing &rarr;</a>
+    </div>
+    <button class="print-btn" type="button" onclick="window.print()">Print / Save as PDF</button>
+  </div>
+
+  <div class="page">
+    <header class="header">
+      <div class="brand-left">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="54" height="54" role="img" aria-label="Wary Engine Lamp Seal">
+          <g id="seal-medallion">
+            <circle cx="500" cy="500" r="478" fill="#C59536"/>
+            <circle cx="500" cy="500" r="464" fill="#132238"/>
+            <circle cx="500" cy="500" r="420" fill="#F7F4EC"/>
+            <circle cx="500" cy="500" r="342" fill="none" stroke="#C59536" stroke-width="14"/>
+            <polygon points="119,474 145,500 119,526 93,500" fill="#9E1B32"/>
+            <polygon points="881,474 907,500 881,526 855,500" fill="#9E1B32"/>
+          </g>
+          <g id="lamp-and-flame" transform="translate(-26, 12)">
+            <g id="herodian-lamp">
+              <path fill="none" stroke="#132238" stroke-width="26" stroke-linecap="round" stroke-linejoin="round" d="M 340,492 C 332,442 296,422 268,432 C 238,443 234,484 252,516 C 268,544 300,556 334,562"/>
+              <path fill="#132238" d="M 378,618 C 340,596 318,560 318,522 C 318,494 342,474 374,462 C 394,442 436,432 480,432 C 524,432 560,444 578,464 C 608,482 634,492 664,488 C 688,485 712,480 732,484 C 748,487 756,496 753,507 C 749,522 730,536 704,547 C 672,561 638,568 614,586 C 596,600 580,614 558,622 C 528,632 496,635 466,635 C 430,635 400,630 378,618 Z"/>
+              <path fill="#132238" d="M 382,625 C 406,642 440,648 474,648 C 510,648 544,642 566,626 L 572,646 C 548,666 512,674 474,674 C 436,674 400,666 374,646 Z"/>
+              <path d="M 382,621 Q 474,646 565,622" fill="none" stroke="#F7F4EC" stroke-width="9" stroke-linecap="round"/>
+              <ellipse cx="474" cy="466" rx="64" ry="20" fill="none" stroke="#F7F4EC" stroke-width="9"/>
+              <path d="M 388,474 C 402,502 438,512 474,512 C 510,512 546,502 560,474" fill="none" stroke="#F7F4EC" stroke-width="8.5" stroke-linecap="round"/>
+              <path d="M 332,522 C 362,554 422,567 482,566 C 546,565 598,546 654,522" fill="none" stroke="#F7F4EC" stroke-width="9" stroke-linecap="round"/>
+              <path d="M 678,496 C 696,508 724,508 742,498" fill="none" stroke="#F7F4EC" stroke-width="8" stroke-linecap="round"/>
+            </g>
+            <g id="flame" transform="translate(0, -4)">
+              <path fill="#C59536" d="M 708,342 C 708,342 752,394 752,432 C 752,462 732,482 708,492 C 684,482 664,462 664,432 C 664,394 708,342 708,342 Z"/>
+              <path fill="#9E1B32" d="M 708,392 C 708,392 730,422 730,446 C 730,464 719,478 708,492 C 697,478 686,464 686,446 C 686,422 708,392 708,392 Z"/>
+              <g stroke="#C59536" stroke-width="13" stroke-linecap="round">
+                <line x1="708" y1="316" x2="708" y2="288"/>
+                <line x1="664" y1="352" x2="646" y2="334"/>
+                <line x1="752" y1="352" x2="770" y2="334"/>
+                <line x1="646" y1="416" x2="620" y2="416"/>
+                <line x1="770" y1="416" x2="796" y2="416"/>
+              </g>
+            </g>
+          </g>
+        </svg>
+        <div class="title-block">
+          <h1>WARY ENGINE</h1>
+          <div class="subtitle">End-User Quick Reference &bull; Verified Local Memory for AI Agents</div>
+        </div>
+      </div>
+      <div class="header-right">
+        <div class="badge">v1.0.0-alpha.53</div>
+        <div class="header-tagline">Private &bull; Local &bull; Verbatim Proof</div>
+      </div>
+    </header>
+    <div class="gules-rule"></div>
+
+    <main class="content">
+      <p class="lead">
+        <strong>One private memory shared across your AI tools.</strong>
+        Models turn over every few months, but your decisions, corrections, and standards compound over years. Wary stores verified memory locally so fresh chats across your AI tools inherit what you decided, backed by exact quotes from your own transcripts.
+      </p>
+
+      <section>
+        <div class="section-label"><span class="diamond">&#9670;</span>How the Platform Fits Together</div>
+        <div class="arch-strip">
+          <div class="stage">
+            <div class="stage-num">01 &bull; Inputs</div>
+            <div class="stage-title">Your Chats</div>
+            <p>Approved local coding sessions and exported browser chats (imported as history).</p>
+          </div>
+
+          <div class="stage-arrow" aria-hidden="true">
+            <svg width="13" height="14" viewBox="0 0 13 14"><path d="M1 7h9M7 3.5L10.5 7 7 10.5" fill="none" stroke="#C59536" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+
+          <div class="stage">
+            <div class="stage-num">02 &bull; Gatekeeper</div>
+            <div class="stage-title">Privacy Screen</div>
+            <p>Flags matter codes, restricted projects, and retention-bound chats before storage; code verifies exact quotes and separates your calls from AI ideas.</p>
+          </div>
+
+          <div class="stage-arrow" aria-hidden="true">
+            <svg width="13" height="14" viewBox="0 0 13 14"><path d="M1 7h9M7 3.5L10.5 7 7 10.5" fill="none" stroke="#C59536" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+
+          <div class="stage">
+            <div class="stage-num">03 &bull; Storage</div>
+            <div class="stage-title">Local Graph</div>
+            <p>Private Neo4j database on your laptop linking people, projects, tools, decisions, and principles as related nodes that track how rulings evolve.</p>
+          </div>
+
+          <div class="stage-arrow" aria-hidden="true">
+            <svg width="13" height="14" viewBox="0 0 13 14"><path d="M1 7h9M7 3.5L10.5 7 7 10.5" fill="none" stroke="#C59536" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+
+          <div class="stage">
+            <div class="stage-num">04 &bull; Delivery</div>
+            <div class="stage-title">Read-Only Recall</div>
+            <p>Runs on your computer for local harnesses (or mobile over SSH, not plain web tabs); hook injects quotes and read-only MCP traverses nodes.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="usage-sheet">
+        <div class="sheet-header">
+          <h2>How You Use Wary</h2>
+          <span>Active Habits vs. Background Automation</span>
+        </div>
+
+        <div class="hero-skill">
+          <div class="hero-top">
+            <div class="hero-left">
+              <span class="hero-cmd">/wary-traverse</span>
+              <span class="hero-title">Deep Graph Recall, Lineage &amp; Contextual Judgment</span>
+            </div>
+            <span class="hero-kicker">Heart of the Platform</span>
+          </div>
+          <p>The primary habit to internalize. Invoke whenever a question spans past projects, settled decisions, or unspoken constraints: traverses related nodes across sessions to trace how rulings evolved, weigh context before recommending a path, catch red lines, recover work handoffs, and verify exact original quotes over read-only MCP.</p>
+        </div>
+
+        <div class="habits-grid">
+          <div class="habit-item">
+            <div class="habit-head">
+              <span class="habit-cmd">/wary-loose-ends</span>
+              <span class="habit-role">Track open commitments</span>
+            </div>
+            <p>Looks across active projects and threads to surface unfinished commitments, stalled handoffs, and unresolved decisions so you can settle, defer, or dismiss them.</p>
+          </div>
+
+          <div class="habit-item">
+            <div class="habit-head">
+              <span class="habit-cmd">/wary-reorient</span>
+              <span class="habit-role">Recover a long thread</span>
+            </div>
+            <p>Reads back through a long, branching, or compacted conversation to recover dropped requirements, verify real outcomes, and restore direction.</p>
+          </div>
+
+          <div class="habit-item">
+            <div class="habit-head">
+              <span class="habit-cmd">/wary-case-study-flag</span>
+              <span class="habit-role">Flag a sharp moment</span>
+            </div>
+            <p>Use mid-chat when you make a key correction, catch an agent failure, or lock in a ruling so it is preserved as an evidence-linked record for review.</p>
+          </div>
+
+          <div class="habit-item">
+            <div class="habit-head">
+              <span class="habit-cmd">/wary-capture</span>
+              <span class="habit-role">Save this chat now</span>
+            </div>
+            <p>Optional immediate shortcut: captures a finished thread right away using fresh read-only subagents instead of waiting for nightly capture.</p>
+          </div>
+        </div>
+
+        <div class="bg-strip-label">Runs Quietly in the Background (Set Up Once &bull; Not Daily Chores)</div>
+        <div class="bg-grid">
+          <div class="bg-item">
+            <strong>Automatic Turn-Time Recall:</strong> A judged prompt hook quietly checks memory before your agent answers (prior rulings, project state, standing standards) and stays silent when nothing applies.
+          </div>
+          <div class="bg-item">
+            <strong>Nightly Capture &amp; Sync:</strong> Runs automatically each night under your approved cap, pulling new or updated coding sessions and exported web chats (ChatGPT, Claude, Gemini) into your graph with automatic backups and reconciliation.
+          </div>
+        </div>
+      </section>
+
+      <section class="bottom-cols">
+        <div class="col-block">
+          <h3>Bring Your Own Model (BYOM Options)</h3>
+          <p class="col-intro">Extraction and recall judging are qualified separately, so you can mix local, seat-based, and hosted models with zero code changes.</p>
+          <ul>
+            <li><strong>Local GPU workstation:</strong> Run quantized local chat models (Ollama, LM Studio, or llama.cpp) with local embeddings and CPU reranking on loopback for $0 API spend and zero external data egress.</li>
+            <li><strong>No-GPU laptop &amp; signed-in seat:</strong> Pair fast in-process CPU embeddings and reranking with your signed-in Claude or Codex subscription to power judged recall and capped nightly capture at $0 extra API cost, with no GPU or separate model server needed.</li>
+            <li><strong>Hosted API or custom endpoint:</strong> Connect any OpenAI-compatible HTTPS provider (OpenRouter, LiteLLM, or private remote models) with endpoint-scoped credentials and hard dollar and call caps.</li>
+          </ul>
+        </div>
+
+        <div class="col-block gules">
+          <h3>Four Privacy &amp; Trust Guardrails</h3>
+          <ul>
+            <li><strong>Local &amp; read-only:</strong> Recall serves on your own machine (localhost) with zero write or delete tools exposed to chats.</li>
+            <li><strong>Fail-closed retention screen:</strong> Work freely in AI tools permitted by your policies; local rules in <span class="mono">screen.txt</span> (client names, project codes like <span class="mono">MATTER-####</span>, and custom regexes) keep sensitive strings and verbatim transcripts out of long-term memory, failing closed until configured or explicitly opted out locally.</li>
+            <li><strong>Verbatim proof:</strong> Code slices exact transcript quotes mechanically and separates your calls from AI suggestions.</li>
+            <li><strong>OS credential vault:</strong> Your graph stays on your laptop; passwords and keys use Windows Credential Manager or macOS Keychain (with private local <span class="mono">.env</span> fallback when keyring is omitted).</li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div><strong>WARY ENGINE</strong><span class="fsep">&#9670;</span>Zero-Trust Memory for AI Agents</div>
+      <div class="footer-motto">Be wary, wary careful. We&rsquo;re working with AI.</div>
+    </footer>
+  </div>
+
+  <aside class="web-companion" aria-label="Editorial illustration">
+    <figure>
+      <img src="../assets/wary-campaign-pantry.jpg" width="1200" height="675" alt="AI does the cooking. Wary stocks the pantry and picks the ingredients." loading="lazy">
+    </figure>
+  </aside>
+
+  <script>
+    window.addEventListener("beforeprint", function () {
+      try {
+        if (location.protocol === "https:" && typeof navigator.sendBeacon === "function") {
+          navigator.sendBeacon("/_e", JSON.stringify({ e: "print_guide", p: "/quick-reference/" }));
+        }
+      } catch (e) {}
+    });
+  </script>
+
+</body>
+</html>
