@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wary Engine | Install</title>
+  <meta name="description" content="Set up Wary Engine on Mac, Windows, or Linux: open your desktop AI app, paste one prompt, and optionally connect from your phone. Free and open source, no cloud account.">
+  <meta property="og:title" content="Wary Engine | Install">
+  <meta property="og:description" content="Set up Wary Engine on Mac, Windows, or Linux: open your desktop AI app, paste one prompt, and optionally reach your local memory from your phone.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://waryengine.com/install/">
+  <meta property="og:image" content="https://waryengine.com/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Wary Engine: One Private Memory Across Your AI Tools.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@WaryEngine">
+  <meta name="twitter:title" content="Wary Engine | Install">
+  <meta name="twitter:description" content="Set up Wary Engine on Mac, Windows, or Linux in two steps: open your desktop AI app and paste one prompt.">
+  <meta name="twitter:image" content="https://waryengine.com/og-card.png">
+  <link rel="canonical" href="https://waryengine.com/install/">
+  <link rel="alternate" type="text/markdown" title="Markdown install guide" href="https://waryengine.com/install.md">
+  <link rel="alternate" type="text/markdown" title="Local desktop agent setup steps" href="https://waryengine.com/setup.md">
+  <link rel="alternate" type="text/plain" title="LLMs summary" href="https://waryengine.com/llms.txt">
+  <meta name="theme-color" content="#132238">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Wary Engine | Install",
+    "description": "Two-step install guide for Wary Engine on Mac, Windows, and Linux: open your desktop AI app and paste one prompt.",
+    "url": "https://waryengine.com/install/",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Wary Engine",
+      "url": "https://waryengine.com/"
+    }
+  }
+  </script>
+  <style>
+    :root {
+      --navy: #132238;
+      --navy-soft: #1d324f;
+      --ivory: #F7F4EC;
+      --ivory-card: #EFEAE0;
+      --ivory-border: #D9D1C1;
+      --gold: #C59536;
+      --gold-soft: #E5C98B;
+      --gules: #9E1B32;
+      --ink-body: #263549;
+      --ink-muted: #465366;
+      --serif: Georgia, "Palatino Linotype", "Book Antiqua", "Times New Roman", serif;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: "Cascadia Mono", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      background: var(--ivory);
+      color: var(--navy);
+      font-family: var(--sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+
+    p {
+      text-wrap: pretty;
+    }
+
+    a {
+      color: var(--navy);
+      text-decoration-color: var(--gold);
+      text-underline-offset: 3px;
+    }
+
+    a:hover {
+      color: var(--gules);
+      text-decoration-color: var(--gules);
+    }
+
+    /* Canonical Top Institutional Bar */
+    .topbar {
+      background: #132238;
+      color: #F7F4EC;
+      border-bottom: 3px solid #C59536;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.4;
+    }
+
+    .topbar-gules {
+      height: 2px;
+      background: #9E1B32;
+    }
+
+    .topbar-inner {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand-mini {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      color: #F7F4EC;
+    }
+
+    .brand-mini:hover {
+      color: #E5C98B;
+    }
+
+    .brand-mini svg {
+      width: 34px;
+      height: 34px;
+      flex: 0 0 auto;
+      display: block;
+    }
+
+    .brand-mini-name {
+      font-family: Georgia, "Palatino Linotype", "Book Antiqua", "Times New Roman", serif;
+      font-size: 15.7px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      line-height: 1.2;
+      color: #F7F4EC;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      font-size: 14.4px;
+    }
+
+    .nav-links a {
+      color: #E7DFCE;
+      text-decoration: none;
+      padding: 2px 0;
+      border-bottom: 2px solid transparent;
+      white-space: nowrap;
+    }
+
+    .nav-links a:hover,
+    .nav-links a[aria-current="page"] {
+      color: #E5C98B;
+      border-bottom-color: #C59536;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .intro-band {
+      padding: 30px 0 20px;
+    }
+
+    .eyebrow {
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gules);
+      margin-bottom: 6px;
+    }
+
+    .page-title {
+      font-family: var(--serif);
+      font-size: clamp(1.85rem, 4vw, 2.35rem);
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.15;
+      margin-bottom: 12px;
+    }
+
+    .gules-rule {
+      width: 68px;
+      height: 2px;
+      background: var(--gules);
+      border: 0;
+      margin-bottom: 12px;
+    }
+
+    .lead {
+      max-width: none;
+      font-size: 1rem;
+      color: var(--ink-body);
+      line-height: 1.55;
+      text-wrap: pretty;
+    }
+
+    .step-section {
+      padding: 22px 0;
+      border-top: 1px solid var(--ivory-border);
+    }
+
+    .step-badge {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gules);
+      margin-bottom: 4px;
+    }
+
+    .section-title {
+      font-family: var(--serif);
+      font-size: 1.32rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 6px;
+      line-height: 1.25;
+    }
+
+    .section-intro {
+      max-width: none;
+      color: var(--ink-muted);
+      font-size: 0.94rem;
+      margin-bottom: 14px;
+      text-wrap: pretty;
+    }
+
+    .app-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+
+    .app-card {
+      background: #FFFFFF;
+      border: 1px solid var(--ivory-border);
+      border-top: 2.5px solid var(--navy);
+      border-radius: 4px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .app-from {
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 4px;
+    }
+
+    .app-name {
+      font-family: var(--serif);
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .app-note {
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+      line-height: 1.48;
+    }
+
+    .app-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 9px 14px;
+      border-radius: 3px;
+      background: var(--navy);
+      color: var(--ivory);
+      border: 1.5px solid var(--navy);
+      font-size: 0.86rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .app-btn:hover {
+      background: var(--navy-soft);
+      border-color: var(--gold);
+      color: var(--gold-soft);
+    }
+
+    .also-note {
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+    }
+
+    .phone-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .phone-card {
+      background: #FFFFFF;
+      border: 1px solid var(--ivory-border);
+      border-left: 3px solid var(--navy);
+      border-radius: 4px;
+      padding: 16px 18px;
+    }
+
+    .phone-card.is-primary {
+      border-left-color: var(--gold);
+    }
+
+    .phone-kicker {
+      font-family: var(--mono);
+      font-size: 0.69rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gules);
+      margin-bottom: 4px;
+    }
+
+    .phone-card h3 {
+      font-family: var(--serif);
+      font-size: 1.04rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 5px;
+    }
+
+    .phone-card p {
+      font-size: 0.89rem;
+      color: var(--ink-muted);
+      line-height: 1.5;
+    }
+
+    .prompt-card {
+      background: #FFFFFF;
+      border: 1px solid var(--ivory-border);
+      border-left: 3.5px solid var(--gules);
+      border-radius: 4px;
+      padding: 18px 20px;
+    }
+
+    .prompt-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .prompt-title {
+      font-family: var(--serif);
+      font-size: 1.04rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .prompt-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .copy-btn {
+      font-family: var(--sans);
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--ivory);
+      background: var(--navy);
+      border: 1.5px solid var(--navy);
+      border-radius: 3px;
+      padding: 7px 14px;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .copy-btn:hover {
+      background: var(--navy-soft);
+      border-color: var(--gold);
+      color: var(--gold-soft);
+    }
+
+    .share-btn {
+      font-family: var(--sans);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--navy);
+      background: var(--ivory);
+      border: 1px solid var(--ivory-border);
+      border-radius: 3px;
+      padding: 7px 12px;
+      cursor: pointer;
+    }
+
+    .share-btn.is-hidden {
+      display: none;
+    }
+
+    .prompt-code {
+      display: block;
+      font-family: var(--mono);
+      font-size: 0.84rem;
+      line-height: 1.52;
+      color: var(--navy);
+      background: var(--ivory);
+      border: 1px solid var(--ivory-border);
+      border-radius: 3px;
+      padding: 11px 13px;
+      user-select: all;
+      word-break: break-word;
+    }
+
+    .prompt-hint {
+      margin-top: 10px;
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+    }
+
+    .dev-row {
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+      align-items: center;
+    }
+
+    .dev-row strong {
+      color: var(--navy);
+    }
+
+    /* Canonical Institutional Site Footer (Pixel-Locked Across All Pages) */
+    .site-footer {
+      background: #132238;
+      color: #D7D0C2;
+      border-top: 3px solid #C59536;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.5;
+      margin-top: 24px;
+    }
+
+    .site-footer-inner {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 32px 24px 28px;
+    }
+
+    .site-footer-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding-bottom: 18px;
+      border-bottom: 1px solid rgba(247, 244, 236, 0.16);
+    }
+
+    .site-footer-brand-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .site-footer-stand {
+      height: 52px;
+      width: auto;
+      flex: 0 0 auto;
+      display: block;
+    }
+
+    .site-footer-brand {
+      font-family: Georgia, "Palatino Linotype", "Book Antiqua", "Times New Roman", serif;
+      font-size: 15.4px;
+      letter-spacing: 0.12em;
+      color: #F7F4EC;
+    }
+
+    .site-footer-brand .diamond {
+      color: #9E1B32;
+      margin: 0 8px;
+    }
+
+    .site-footer-motto {
+      font-family: Georgia, "Palatino Linotype", "Book Antiqua", "Times New Roman", serif;
+      font-style: italic;
+      color: #E5C98B;
+      font-size: 15px;
+    }
+
+    .site-footer-bottom {
+      padding-top: 16px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px 24px;
+      flex-wrap: wrap;
+      font-size: 13.1px;
+      color: #B4BECE;
+    }
+
+    .site-footer-links {
+      display: flex;
+      gap: 10px 16px;
+      flex-wrap: wrap;
+    }
+
+    .site-footer-links a {
+      color: #E4D8C1;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .site-footer-links a:hover,
+    .site-footer-links a[aria-current="page"] {
+      color: #E5C98B;
+      text-decoration: underline;
+      text-decoration-color: #C59536;
+      text-underline-offset: 3px;
+    }
+
+    @media (max-width: 760px) {
+      .container { padding: 0 16px; }
+      .topbar-inner { padding: 12px 16px; gap: 10px; }
+      .nav-links { gap: 8px 15px; font-size: 13.5px; }
+      .intro-band { padding: 26px 0 18px; }
+      .app-grid, .phone-grid { grid-template-columns: 1fr; }
+      .prompt-card { padding: 14px 15px; }
+      .site-footer-inner { padding: 26px 16px 24px; }
+      .site-footer-stand { height: 44px; }
+      .site-footer-brand { font-size: 14px; }
+      .site-footer-motto { font-size: 14px; }
+      .site-footer-links { gap: 8px 14px; }
+    }
+
+    @media print {
+      body { background: #FFFFFF; }
+      .topbar, .site-footer { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .copy-btn, .share-btn { display: none; }
+      .step-section { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand-mini" href="/">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" aria-hidden="true">
+          <circle cx="500" cy="500" r="478" fill="#C59536"/>
+          <circle cx="500" cy="500" r="464" fill="#132238"/>
+          <circle cx="500" cy="500" r="420" fill="#F7F4EC"/>
+          <circle cx="500" cy="500" r="342" fill="none" stroke="#C59536" stroke-width="14"/>
+          <polygon points="119,474 145,500 119,526 93,500" fill="#9E1B32"/>
+          <polygon points="881,474 907,500 881,526 855,500" fill="#9E1B32"/>
+          <g transform="translate(-26, 12)">
+            <path fill="none" stroke="#132238" stroke-width="26" stroke-linecap="round" stroke-linejoin="round" d="M 340,492 C 332,442 296,422 268,432 C 238,443 234,484 252,516 C 268,544 300,556 334,562"/>
+            <path fill="#132238" d="M 378,618 C 340,596 318,560 318,522 C 318,494 342,474 374,462 C 394,442 436,432 480,432 C 524,432 560,444 578,464 C 608,482 634,492 664,488 C 688,485 712,480 732,484 C 748,487 756,496 753,507 C 749,522 730,536 704,547 C 672,561 638,568 614,586 C 596,600 580,614 558,622 C 528,632 496,635 466,635 C 430,635 400,630 378,618 Z"/>
+            <path fill="#132238" d="M 382,625 C 406,642 440,648 474,648 C 510,648 544,642 566,626 L 572,646 C 548,666 512,674 474,674 C 436,674 400,666 374,646 Z"/>
+            <path d="M 382,621 Q 474,646 565,622" fill="none" stroke="#F7F4EC" stroke-width="9" stroke-linecap="round"/>
+            <ellipse cx="474" cy="466" rx="64" ry="20" fill="none" stroke="#F7F4EC" stroke-width="9"/>
+            <path d="M 388,474 C 402,502 438,512 474,512 C 510,512 546,502 560,474" fill="none" stroke="#F7F4EC" stroke-width="8.5" stroke-linecap="round"/>
+            <path d="M 332,522 C 362,554 422,567 482,566 C 546,565 598,546 654,522" fill="none" stroke="#F7F4EC" stroke-width="9" stroke-linecap="round"/>
+            <path d="M 678,496 C 696,508 724,508 742,498" fill="none" stroke="#F7F4EC" stroke-width="8" stroke-linecap="round"/>
+            <g transform="translate(0, -4)">
+              <path fill="#C59536" d="M 708,342 C 708,342 752,394 752,432 C 752,462 732,482 708,492 C 684,482 664,462 664,432 C 664,394 708,342 708,342 Z"/>
+              <path fill="#9E1B32" d="M 708,392 C 708,392 730,422 730,446 C 730,464 719,478 708,492 C 697,478 686,464 686,446 C 686,422 708,392 708,392 Z"/>
+              <g stroke="#C59536" stroke-width="13" stroke-linecap="round">
+                <line x1="708" y1="316" x2="708" y2="288"/>
+                <line x1="664" y1="352" x2="646" y2="334"/>
+                <line x1="752" y1="352" x2="770" y2="334"/>
+                <line x1="646" y1="416" x2="620" y2="416"/>
+                <line x1="770" y1="416" x2="796" y2="416"/>
+              </g>
+            </g>
+          </g>
+        </svg>
+        <span class="brand-mini-name">Wary Engine</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="/install/" aria-current="page">Install</a>
+        <a href="/how-it-works/">How It Works</a>
+        <a href="/security/">Security</a>
+        <a href="https://github.com/wary-engine/wary-engine">GitHub</a>
+        <a href="https://pypi.org/project/wary-engine/">PyPI</a>
+      </nav>
+    </div>
+  </header>
+  <div class="topbar-gules"></div>
+
+  <main class="container">
+    <div class="intro-band">
+      <div class="eyebrow">Install Wary Engine</div>
+      <h1 class="page-title">Set up Wary Engine</h1>
+      <hr class="gules-rule">
+      <p class="lead">
+        Two steps to install on Mac, Windows, or Linux (free and open source, no cloud account), plus an optional step to use your local memory from your phone. We recommend letting a desktop AI agent run setup for you.
+      </p>
+    </div>
+
+    <section class="step-section" id="desktop-apps">
+      <span class="step-badge">Step 1</span>
+      <h2 class="section-title">Open a desktop AI app</h2>
+      <p class="section-intro">
+        Browser tabs cannot install local software. Download the app for your AI, or <a href="#prompt">skip to Step 2</a> if you already have one.
+      </p>
+
+      <div class="app-grid">
+        <article class="app-card">
+          <div>
+            <div class="app-from">Gemini</div>
+            <h3 class="app-name">Google Antigravity</h3>
+            <p class="app-note">Mac, Windows, and Linux.</p>
+          </div>
+          <a class="app-btn" href="https://antigravity.google/download">Download Antigravity</a>
+        </article>
+
+        <article class="app-card">
+          <div>
+            <div class="app-from">Claude</div>
+            <h3 class="app-name">Claude Desktop</h3>
+            <p class="app-note">Open the <strong>Code</strong> tab at the top.</p>
+          </div>
+          <a class="app-btn" href="https://claude.ai/download">Download Claude Desktop</a>
+        </article>
+
+        <article class="app-card">
+          <div>
+            <div class="app-from">ChatGPT</div>
+            <h3 class="app-name">ChatGPT Desktop</h3>
+            <p class="app-note">Switch to <strong>Codex</strong> mode.</p>
+          </div>
+          <a class="app-btn" href="https://chatgpt.com/download">Download ChatGPT</a>
+        </article>
+      </div>
+
+      <p class="also-note">
+        Also works in Claude Code, Codex CLI, Gemini CLI, Cursor, Windsurf, and VS Code Copilot.
+      </p>
+    </section>
+
+    <section class="step-section" id="prompt">
+      <span class="step-badge">Step 2</span>
+      <h2 class="section-title">Paste one prompt</h2>
+
+      <div class="prompt-card" role="region" aria-label="Install prompt">
+        <div class="prompt-head">
+          <span class="prompt-title">Open a new chat and paste this</span>
+          <span class="prompt-actions">
+            <button type="button" class="copy-btn" id="copy-install-prompt">Copy Prompt</button>
+            <button type="button" class="share-btn is-hidden" id="share-install-prompt">Send to Computer</button>
+          </span>
+        </div>
+        <code class="prompt-code" id="install-prompt-text">Read https://waryengine.com/install.md and help me install Wary Engine.</code>
+        <p class="prompt-hint">
+          Your desktop AI agent handles setup and asks before any privacy choices.
+        </p>
+      </div>
+    </section>
+
+    <section class="step-section" id="phone">
+      <span class="step-badge">Step 3 &middot; Optional</span>
+      <h2 class="section-title">Memory on your phone</h2>
+      <p class="section-intro">
+        Wary stays private on your computer and never exposes your memory to the public internet. To reach it from your phone while your computer is awake, connect back to your desktop AI app:
+      </p>
+
+      <div class="phone-grid">
+        <article class="phone-card is-primary">
+          <div class="phone-kicker">Easiest &middot; Auto-Discovery</div>
+          <h3>Google Antigravity Phone App</h3>
+          <p>Open the Antigravity phone app and it looks for your open computer instance automatically, so phone chats use your local Wary memory with no extra remote-access setup.</p>
+        </article>
+
+        <article class="phone-card">
+          <div class="phone-kicker">Built-In Remote Access</div>
+          <h3>Claude &amp; ChatGPT Phone Apps</h3>
+          <p>Use Claude&rsquo;s remote session or ChatGPT&rsquo;s Codex connection back to your computer. After installing, you can also ask your desktop AI how to connect from your phone.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="step-section" id="setup-reference">
+      <div class="dev-row">
+        <strong>Full setup &amp; developers:</strong>
+        <a href="/install.md">Markdown guide (install.md)</a>
+        <span>&middot;</span>
+        <a href="/setup.md">Setup &amp; upgrade runbook (setup.md)</a>
+        <span>&middot;</span>
+        <a href="https://github.com/wary-engine/wary-engine/releases">GitHub Releases</a>
+        <span>&middot;</span>
+        <a href="https://pypi.org/project/wary-engine/">PyPI</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="site-footer-top">
+        <div class="site-footer-brand-wrap">
+          <img class="site-footer-stand" src="/assets/wary-lamp-stand-dark.svg" width="45" height="52" alt="Wary Engine Lamp-on-Stand">
+          <div class="site-footer-brand">WARY ENGINE<span class="diamond">&#9670;</span>One Private Memory Across Your AI Tools</div>
+        </div>
+        <div class="site-footer-motto">Be wary, wary careful. We&rsquo;re working with AI.</div>
+      </div>
+      <div class="site-footer-bottom">
+        <div>
+          Copyright 2026 Wary Engine. Released under the Apache License, Version 2.0.<br>
+          &ldquo;Wary Engine&rdquo; and the Herodian oil-lamp marks are trademarks of the copyright holder.
+        </div>
+        <div class="site-footer-links">
+          <a href="/">Home</a>
+          <a href="/install/" aria-current="page">Install</a>
+          <a href="/how-it-works/">How It Works</a>
+          <a href="/graph/">Graph</a>
+          <a href="/quick-reference/">Quick Reference</a>
+          <a href="/comics/">Comics</a>
+          <a href="/security/">Security</a>
+          <a href="/privacy/">Privacy</a>
+          <a href="https://github.com/wary-engine/wary-engine">GitHub</a>
+          <a href="https://pypi.org/project/wary-engine/">PyPI</a>
+          <a href="https://x.com/WaryEngine">X</a>
+          <a href="https://github.com/sponsors/m-mack">Sponsor</a>
+          <a href="mailto:hello@waryengine.com">hello@waryengine.com</a>
+          <a href="mailto:security@waryengine.com">security@waryengine.com</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var promptEl = document.getElementById("install-prompt-text");
+      var promptText = promptEl ? promptEl.textContent.trim() : "Read https://waryengine.com/install.md and help me install Wary Engine.";
+
+      function track(name) {
+        try {
+          if (location.protocol !== "https:" || typeof navigator.sendBeacon !== "function") return;
+          navigator.sendBeacon("/_e", JSON.stringify({ e: name, p: location.pathname || "/install/" }));
+        } catch (e) {}
+      }
+
+      document.addEventListener("click", function (ev) {
+        var a = ev.target && ev.target.closest ? ev.target.closest("a[href]") : null;
+        if (!a) return;
+        var h = a.getAttribute("href") || "";
+        if (h.indexOf("github.com/sponsors/") !== -1) track("click_sponsor");
+        else if (h.indexOf("github.com/wary-engine") !== -1) track("click_github");
+        else if (h.indexOf("pypi.org/project/wary-engine") !== -1) track("click_pypi");
+        else if (h.indexOf("x.com/WaryEngine") !== -1) track("click_x");
+        else if (h === "/install.md" || h === "install.md" || h === "/setup.md" || h === "https://waryengine.com/setup.md") track("click_install_md");
+      });
+
+      var copyBtn = document.getElementById("copy-install-prompt");
+      if (copyBtn) {
+        copyBtn.addEventListener("click", function () {
+          track("copy_prompt");
+          var orig = copyBtn.textContent;
+          function flash() {
+            copyBtn.textContent = "Copied";
+            setTimeout(function () { copyBtn.textContent = orig; }, 1600);
+          }
+          function fallbackCopy() {
+            var ta = document.createElement("textarea");
+            ta.value = promptText;
+            ta.setAttribute("readonly", "");
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            var copied = false;
+            try { copied = document.execCommand("copy"); } catch (e) {}
+            document.body.removeChild(ta);
+            if (copied) {
+              flash();
+            } else if (promptEl && window.getSelection && document.createRange) {
+              var r = document.createRange();
+              r.selectNodeContents(promptEl);
+              var sel = window.getSelection();
+              sel.removeAllRanges();
+              sel.addRange(r);
+            }
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(promptText).then(flash).catch(fallbackCopy);
+          } else {
+            fallbackCopy();
+          }
+        });
+      }
+
+      var shareBtn = document.getElementById("share-install-prompt");
+      var isCoarse = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
+      if (shareBtn && isCoarse && typeof navigator.share === "function") {
+        shareBtn.classList.remove("is-hidden");
+        shareBtn.addEventListener("click", function () {
+          track("share_prompt");
+          navigator.share({
+            title: "Install Wary Engine",
+            text: promptText,
+            url: "https://waryengine.com/install/"
+          }).catch(function () {});
+        });
+      }
+    })();
+  </script>
+
+</body>
+</html>

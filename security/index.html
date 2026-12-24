@@ -1,0 +1,1275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wary Engine | Security &amp; Scrubbing Architecture</title>
+  <meta name="description" content="Security and Scrubbing Architecture for Wary Engine: 4-stage anonymized extraction pipeline, fail-closed retention screening, loopback-only read-only MCP, browser-tab isolation, and zero telemetry.">
+  <meta property="og:title" content="Wary Engine | Security &amp; Scrubbing Architecture">
+  <meta property="og:description" content="Code-enforced confidentiality, retention controls, 4-stage anonymized Scrub extraction, and local isolation on one page.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://waryengine.com/security/">
+  <meta property="og:image" content="https://waryengine.com/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Wary Engine: One Private Memory Across Your AI Tools.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@WaryEngine">
+  <meta name="twitter:title" content="Wary Engine | Security &amp; Scrubbing Architecture">
+  <meta name="twitter:description" content="Code-enforced confidentiality, retention controls, 4-stage anonymized Scrub extraction, and local isolation on one page.">
+  <meta name="twitter:image" content="https://waryengine.com/og-card.png">
+  <link rel="canonical" href="https://waryengine.com/security/">
+  <link rel="alternate" type="application/atom+xml" title="Wary Engine Releases" href="https://github.com/wary-engine/wary-engine/releases.atom">
+  <meta name="theme-color" content="#132238">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Wary Engine | Security & Scrubbing Architecture",
+    "description": "Code-enforced confidentiality, 4-stage anonymized Scrub extraction, deterministic local security controls, and data egress boundaries for Wary Engine.",
+    "url": "https://waryengine.com/security/",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Wary Engine",
+      "url": "https://waryengine.com/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Wary Engine",
+      "url": "https://waryengine.com/"
+    }
+  }
+  </script>
+  <style>
+    :root {
+      --navy: #132238;
+      --navy-soft: #1d324f;
+      --ivory: #F7F4EC;
+      --ivory-card: #FAF8F3;
+      --ivory-border: #D9D0BE;
+      --gold: #C59536;
+      --gold-soft: #F2D38D;
+      --gules: #9E1B32;
+      --ink-body: #313E52;
+      --ink-muted: #46556B;
+      --serif: Georgia, "Palatino Linotype", "Book Antiqua", "Times New Roman", serif;
+      --sans: "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+      --mono: "Cascadia Mono", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      background: #E8E1D3;
+      color: var(--navy);
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.48;
+      -webkit-font-smoothing: antialiased;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    p { text-wrap: pretty; }
+
+    /* Top Institutional Bar (Hidden in Print) */
+    .topbar {
+      background: #132238;
+      color: #F7F4EC;
+      border-bottom: 3px solid #C59536;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.4;
+    }
+
+    .topbar-gules {
+      height: 2px;
+      background: #9E1B32;
+    }
+
+    .topbar-inner {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand-mini {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      color: #F7F4EC;
+    }
+
+    .brand-mini:hover {
+      color: #E5C98B;
+    }
+
+    .brand-mini svg {
+      width: 34px;
+      height: 34px;
+      flex: 0 0 auto;
+      display: block;
+    }
+
+    .brand-mini-name {
+      font-family: Georgia, "Palatino Linotype", "Book Antiqua", "Times New Roman", serif;
+      font-size: 15.7px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      line-height: 1.2;
+      color: #F7F4EC;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      font-size: 14.4px;
+    }
+
+    .nav-links a {
+      color: #E7DFCE;
+      text-decoration: none;
+      padding: 2px 0;
+      border-bottom: 2px solid transparent;
+      white-space: nowrap;
+    }
+
+    .nav-links a:hover,
+    .nav-links a[aria-current="page"] {
+      color: #E5C98B;
+      border-bottom-color: #C59536;
+    }
+
+    @media screen and (max-width: 760px) {
+      .topbar-inner { padding: 12px 16px; gap: 10px; }
+      .nav-links { gap: 8px 15px; font-size: 13.5px; }
+    }
+
+    /* Web Utility Bar (Hidden in Print) */
+    .web-bar {
+      max-width: 980px;
+      margin: 16px auto 12px;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .web-bar-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .web-bar a {
+      color: var(--navy);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .web-bar a:hover {
+      color: var(--gules);
+    }
+
+    .print-btn {
+      background: var(--navy);
+      color: var(--ivory);
+      border: 1.5px solid var(--navy);
+      border-radius: 3px;
+      padding: 6px 14px;
+      font-family: var(--sans);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .print-btn:hover {
+      background: var(--navy-soft);
+      border-color: var(--gold);
+    }
+
+    /* Main Sheet */
+    .page {
+      max-width: 980px;
+      margin: 0 auto 36px;
+      display: flex;
+      flex-direction: column;
+      background: var(--ivory);
+      border: 1px solid #CFC6B4;
+      box-shadow: 0 8px 28px rgba(19, 34, 56, 0.12);
+    }
+
+    /* Distinct Light Architectural Dossier Top Accent & Masthead */
+    .top-bar {
+      height: 8px;
+      background: var(--navy);
+      width: 100%;
+      flex: 0 0 auto;
+    }
+
+    .gules-bar {
+      height: 3px;
+      background: var(--gules);
+      width: 100%;
+      flex: 0 0 auto;
+    }
+
+    .masthead {
+      padding: 24px 36px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      border-bottom: 1.5px solid #D5CBB7;
+      background: var(--ivory);
+      flex: 0 0 auto;
+    }
+
+    .mast-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .doc-kicker {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--gules);
+      margin-bottom: 3px;
+    }
+
+    .mast-left h1 {
+      font-family: var(--serif);
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.1;
+      letter-spacing: 0.015em;
+    }
+
+    .mast-sub {
+      font-size: 0.92rem;
+      color: #48566B;
+      margin-top: 3px;
+    }
+
+    .meta-box {
+      display: grid;
+      grid-template-columns: auto auto;
+      gap: 4px 14px;
+      background: #FFFFFE;
+      border: 1px solid var(--ivory-border);
+      border-left: 3.5px solid var(--gold);
+      border-radius: 3px;
+      padding: 9px 14px;
+      font-size: 0.78rem;
+      flex: 0 0 auto;
+    }
+
+    .meta-k {
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #776B5F;
+    }
+
+    .meta-v {
+      font-family: var(--mono);
+      font-weight: 600;
+      color: var(--navy);
+      text-align: right;
+    }
+
+    /* Main Body */
+    .content {
+      flex: 1;
+      padding: 24px 36px 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+      min-height: 0;
+    }
+
+    /* Concise Executive Thesis Line */
+    .thesis {
+      font-size: 1.02rem;
+      color: #243347;
+      line-height: 1.5;
+      padding-left: 14px;
+      border-left: 3.5px solid var(--navy);
+    }
+
+    .thesis strong {
+      color: var(--navy);
+    }
+
+    /* ZONE 1: Unified Scrub Pipeline-to-Outcomes Schematic Panel */
+    .schematic-panel {
+      background: #FFFFFE;
+      border: 1px solid var(--ivory-border);
+      border-radius: 5px;
+      padding: 20px 24px 18px;
+    }
+
+    .panel-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-bottom: 8px;
+      margin-bottom: 16px;
+      border-bottom: 1.5px solid var(--gold);
+    }
+
+    .panel-top h2 {
+      font-family: var(--serif);
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .panel-top span {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gules);
+    }
+
+    .flow-layout {
+      display: grid;
+      grid-template-columns: 1.28fr 28px 0.92fr;
+      align-items: center;
+      gap: 0;
+    }
+
+    .stages-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px 14px;
+    }
+
+    .stage-node {
+      background: var(--ivory-card);
+      border: 1px solid #E2D9C8;
+      border-top: 3px solid var(--navy);
+      border-radius: 4px;
+      padding: 11px 13px 12px;
+    }
+
+    .stage-node.gules {
+      border-top-color: var(--gules);
+    }
+
+    .stage-node.gold {
+      border-top-color: var(--gold);
+    }
+
+    .st-head {
+      display: flex;
+      align-items: baseline;
+      gap: 7px;
+      margin-bottom: 5px;
+    }
+
+    .st-num {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--gules);
+    }
+
+    .st-name {
+      font-family: var(--serif);
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .stage-node p {
+      font-size: 0.87rem;
+      color: #364356;
+      line-height: 1.44;
+    }
+
+    .bridge-arrow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .outcomes-col {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .outcomes-caption {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #776B5F;
+      margin-bottom: -4px;
+    }
+
+    .outcome-lane {
+      border-radius: 4px;
+      padding: 10px 13px;
+      font-size: 0.87rem;
+      line-height: 1.44;
+      color: #263549;
+      border: 1px solid #DFD6C5;
+      border-left-width: 4px;
+      background: #FFFFFE;
+    }
+
+    .outcome-lane.keep {
+      border-left-color: var(--navy);
+      background: #F4F6FA;
+    }
+
+    .outcome-lane.scrub {
+      border-left-color: var(--gold);
+      background: #FCF9F2;
+    }
+
+    .outcome-lane.drop {
+      border-left-color: var(--gules);
+      background: #FBF5F6;
+    }
+
+    .lane-tag {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .outcome-lane.keep .lane-tag { color: var(--navy); }
+    .outcome-lane.scrub .lane-tag { color: #8A6418; }
+    .outcome-lane.drop .lane-tag { color: #841529; }
+
+    .schematic-foot {
+      margin-top: 15px;
+      padding-top: 10px;
+      border-top: 1px solid #ECE5D8;
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+      line-height: 1.44;
+    }
+
+    .schematic-foot strong {
+      color: var(--navy);
+    }
+
+    /* ZONE 2: Control Table (Left) + Dark Oxford Navy Egress Sidebar (Right) */
+    .lower-grid {
+      display: grid;
+      grid-template-columns: 1.44fr 0.96fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .matrix-wrap {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .section-eyebrow {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.10em;
+      color: var(--gules);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-eyebrow::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: #D7CEBC;
+    }
+
+    .control-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #FFFFFE;
+      border: 1px solid var(--ivory-border);
+      border-radius: 4px;
+      overflow: hidden;
+      flex: 1;
+    }
+
+    .control-table th {
+      text-align: left;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ivory);
+      background: var(--navy);
+      padding: 8px 12px;
+    }
+
+    .control-table td {
+      padding: 10px 12px;
+      vertical-align: top;
+      border-bottom: 1px solid #ECE5D8;
+      font-size: 0.88rem;
+      line-height: 1.44;
+      color: var(--ink-body);
+    }
+
+    .control-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .control-table td.ctrl {
+      width: 32%;
+      font-family: var(--serif);
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--navy);
+      background: var(--ivory-card);
+      border-right: 1px solid #ECE5D8;
+    }
+
+    /* Dark Oxford Navy Contrast Sidebar */
+    .egress-sidebar {
+      background: var(--navy);
+      color: #EAE4D7;
+      border-top: 4px solid var(--gold);
+      border-radius: 4px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .egress-sidebar h3 {
+      font-family: var(--serif);
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--ivory);
+      padding-bottom: 7px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid rgba(197, 149, 54, 0.45);
+    }
+
+    .tier-block {
+      margin-bottom: 12px;
+    }
+
+    .tier-block:last-of-type {
+      margin-bottom: 0;
+    }
+
+    .tier-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #E8C374;
+      margin-bottom: 3px;
+    }
+
+    .tier-block p {
+      font-size: 0.88rem;
+      color: #DCE2EC;
+      line-height: 1.46;
+    }
+
+    .boundary-note {
+      padding-top: 11px;
+      border-top: 1px solid rgba(158, 27, 50, 0.75);
+      font-size: 0.84rem;
+      color: #C7D1E0;
+      line-height: 1.44;
+    }
+
+    .boundary-note strong {
+      color: var(--gold-soft);
+    }
+
+    .mono {
+      font-family: var(--mono);
+      font-size: 0.84em;
+      color: var(--navy);
+      font-weight: 600;
+    }
+
+    .egress-sidebar .mono {
+      color: var(--gold-soft);
+    }
+
+    /* Quiet Branded Footer */
+    .footer {
+      background: #ECE4D4;
+      border-top: 1.5px solid var(--gold);
+      padding: 14px 36px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 0.82rem;
+      color: #465060;
+      flex: 0 0 auto;
+    }
+
+    .footer strong {
+      color: var(--navy);
+      font-family: var(--serif);
+      letter-spacing: 0.03em;
+    }
+
+    .footer .fsep {
+      color: var(--gules);
+      margin: 0 6px;
+      font-size: 0.62rem;
+      vertical-align: middle;
+    }
+
+    .footer-motto {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 0.92rem;
+      color: var(--navy);
+      letter-spacing: 0.02em;
+    }
+
+    @media (max-width: 820px) {
+      .masthead, .content, .footer { padding-left: 20px; padding-right: 20px; }
+      .flow-layout { grid-template-columns: 1fr; gap: 16px; }
+      .bridge-arrow { transform: rotate(90deg); height: 22px; }
+      .stages-col, .lower-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Screen-Only Contextual Editorial Plate (Hidden in Print PDF) */
+    .web-companion {
+      max-width: 980px;
+      margin: 0 auto 22px;
+      padding: 0 12px;
+    }
+
+    .web-companion figure {
+      background: #FFFFFE;
+      border: 1px solid #CFC6B4;
+      box-shadow: 0 6px 22px rgba(19, 34, 56, 0.09);
+      padding: 12px;
+    }
+
+    .web-companion img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Screen-Only Continue Exploring Strip (Hidden in Print PDF) */
+    .web-next {
+      max-width: 980px;
+      margin: 0 auto 44px;
+      padding: 0 12px;
+    }
+
+    .web-next-inner {
+      background: var(--ivory);
+      border: 1px solid var(--ivory-border);
+      border-top: 3px solid var(--gold);
+      box-shadow: 0 6px 22px rgba(19, 34, 56, 0.08);
+      padding: 20px 22px 22px;
+    }
+
+    .next-eyebrow {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gules);
+      margin-bottom: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .next-eyebrow .diamond {
+      color: var(--gold);
+    }
+
+    .next-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .next-card {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: #FFFFFF;
+      border: 1px solid var(--ivory-border);
+      border-top: 2.5px solid var(--navy);
+      border-radius: 3px;
+      padding: 14px 16px;
+      text-decoration: none;
+      color: var(--navy);
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .next-card:hover {
+      border-color: var(--gold);
+      border-top-color: var(--gold);
+      box-shadow: 0 4px 14px rgba(19, 34, 56, 0.08);
+    }
+
+    .next-card-title {
+      font-family: var(--serif);
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      line-height: 1.25;
+    }
+
+    .next-arrow {
+      color: var(--gules);
+      font-family: var(--sans);
+      font-weight: 700;
+      flex: 0 0 auto;
+    }
+
+    .next-card-desc {
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+      line-height: 1.46;
+    }
+
+    @media (max-width: 780px) {
+      .web-next {
+        padding: 0 12px;
+      }
+      .web-next-inner {
+        padding: 16px;
+      }
+      .next-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media print {
+      @page { size: letter portrait; margin: 0; }
+      .topbar, .topbar-gules, .web-bar, .web-companion, .web-next { display: none; }
+      html, body {
+        width: 8.5in;
+        height: 11in;
+        overflow: hidden;
+        background: #F7F4EC;
+        font-size: 8.5pt;
+        line-height: 1.38;
+      }
+      .page {
+        width: 8.5in;
+        height: 11in;
+        max-width: none;
+        margin: 0;
+        border: 0;
+        box-shadow: none;
+      }
+      .top-bar { height: 7px; }
+      .gules-bar { height: 2.5px; }
+      .masthead { padding: 0.20in 0.46in 0.14in 0.46in; flex-wrap: nowrap; }
+      .mast-left { gap: 13px; }
+      .doc-kicker { font-size: 7.0pt; margin-bottom: 2px; }
+      .mast-left h1 { font-size: 16.5pt; }
+      .mast-sub { font-size: 8.2pt; margin-top: 2.5px; }
+      .meta-box { padding: 6.5px 11px; gap: 3px 10px; font-size: 7.2pt; }
+      .content {
+        flex: 1;
+        padding: 0.17in 0.46in 0.15in 0.46in;
+        justify-content: space-between;
+        gap: 13px;
+      }
+      .thesis { font-size: 9.2pt; line-height: 1.42; padding-left: 11px; border-left-width: 3px; }
+      .schematic-panel { padding: 13px 16px 12px 16px; }
+      .panel-top { padding-bottom: 6px; margin-bottom: 11px; }
+      .panel-top h2 { font-size: 10.8pt; }
+      .panel-top span { font-size: 7.1pt; }
+      .flow-layout { grid-template-columns: 1.28fr 22px 0.92fr; gap: 0; }
+      .stages-col { grid-template-columns: 1fr 1fr; gap: 9px 11px; }
+      .stage-node { padding: 7.5px 9.5px 8px 9.5px; border-top-width: 2.5px; }
+      .st-head { gap: 6px; margin-bottom: 3px; }
+      .st-num { font-size: 7.4pt; }
+      .st-name { font-size: 8.95pt; }
+      .stage-node p { font-size: 7.85pt; line-height: 1.34; }
+      .outcomes-col { gap: 9.5px; }
+      .outcomes-caption { font-size: 6.95pt; margin-bottom: -3px; }
+      .outcome-lane { padding: 8px 10px; font-size: 7.85pt; line-height: 1.35; border-left-width: 3.5px; }
+      .lane-tag { font-size: 7.0pt; margin-bottom: 1.5px; }
+      .schematic-foot { margin-top: 10px; padding-top: 7px; font-size: 7.75pt; line-height: 1.34; }
+      .lower-grid { grid-template-columns: 1.44fr 0.96fr; gap: 16px; }
+      .section-eyebrow { font-size: 7.3pt; margin-bottom: 6px; }
+      .control-table th { font-size: 6.9pt; padding: 5.5px 9px; }
+      .control-table td { padding: 7px 9px; font-size: 7.95pt; line-height: 1.34; }
+      .control-table td.ctrl { font-size: 8.3pt; }
+      .egress-sidebar { padding: 12px 14px; border-top-width: 3.5px; gap: 0; }
+      .egress-sidebar h3 { font-size: 9.9pt; padding-bottom: 5.5px; margin-bottom: 8px; }
+      .tier-block { margin-bottom: 8.5px; }
+      .tier-label { font-size: 7.0pt; margin-bottom: 2px; }
+      .tier-block p { font-size: 7.95pt; line-height: 1.36; }
+      .boundary-note { margin-top: 9px; padding-top: 8px; font-size: 7.7pt; line-height: 1.34; }
+      .mono { font-size: 7.5pt; }
+      .footer { padding: 0.085in 0.46in; font-size: 7.2pt; flex-wrap: nowrap; white-space: nowrap; }
+      .footer-motto { font-size: 8.1pt; }
+    }
+
+    /* Canonical Institutional Site Footer (Pixel-Locked Across All Pages) */
+    .site-footer {
+      background: #132238;
+      color: #D7D0C2;
+      border-top: 3px solid #C59536;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.5;
+      margin-top: 0;
+    }
+
+    .site-footer-inner {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 32px 24px 28px;
+    }
+
+    .site-footer-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding-bottom: 18px;
+      border-bottom: 1px solid rgba(247, 244, 236, 0.16);
+    }
+
+    .site-footer-brand-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .site-footer-stand {
+      height: 52px;
+      width: auto;
+      flex: 0 0 auto;
+      display: block;
+    }
+
+    .site-footer-brand {
+      font-family: Georgia, "Palatino Linotype", "Book Antiqua", "Times New Roman", serif;
+      font-size: 15.4px;
+      letter-spacing: 0.12em;
+      color: #F7F4EC;
+    }
+
+    .site-footer-brand .diamond {
+      color: #9E1B32;
+      margin: 0 8px;
+    }
+
+    .site-footer-motto {
+      font-family: Georgia, "Palatino Linotype", "Book Antiqua", "Times New Roman", serif;
+      font-style: italic;
+      color: #E5C98B;
+      font-size: 15px;
+    }
+
+    .site-footer-bottom {
+      padding-top: 16px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px 24px;
+      flex-wrap: wrap;
+      font-size: 13.1px;
+      color: #B4BECE;
+    }
+
+    .site-footer-links {
+      display: flex;
+      gap: 10px 16px;
+      flex-wrap: wrap;
+    }
+
+    .site-footer-links a {
+      color: #E4D8C1;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .site-footer-links a:hover,
+    .site-footer-links a[aria-current="page"] {
+      color: #E5C98B;
+      text-decoration: underline;
+      text-decoration-color: #C59536;
+      text-underline-offset: 3px;
+    }
+
+    @media screen and (max-width: 760px) {
+      .site-footer-inner { padding: 26px 16px 24px; }
+      .site-footer-stand { height: 44px; }
+      .site-footer-brand { font-size: 14px; }
+      .site-footer-motto { font-size: 14px; }
+      .site-footer-links { gap: 8px 14px; }
+    }
+    @media print { .site-footer { display: none !important; } }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand-mini" href="/">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" aria-hidden="true">
+          <circle cx="500" cy="500" r="478" fill="#C59536"/>
+          <circle cx="500" cy="500" r="464" fill="#132238"/>
+          <circle cx="500" cy="500" r="420" fill="#F7F4EC"/>
+          <circle cx="500" cy="500" r="342" fill="none" stroke="#C59536" stroke-width="14"/>
+          <polygon points="119,474 145,500 119,526 93,500" fill="#9E1B32"/>
+          <polygon points="881,474 907,500 881,526 855,500" fill="#9E1B32"/>
+          <g transform="translate(-26, 12)">
+            <path fill="none" stroke="#132238" stroke-width="26" stroke-linecap="round" stroke-linejoin="round" d="M 340,492 C 332,442 296,422 268,432 C 238,443 234,484 252,516 C 268,544 300,556 334,562"/>
+            <path fill="#132238" d="M 378,618 C 340,596 318,560 318,522 C 318,494 342,474 374,462 C 394,442 436,432 480,432 C 524,432 560,444 578,464 C 608,482 634,492 664,488 C 688,485 712,480 732,484 C 748,487 756,496 753,507 C 749,522 730,536 704,547 C 672,561 638,568 614,586 C 596,600 580,614 558,622 C 528,632 496,635 466,635 C 430,635 400,630 378,618 Z"/>
+            <path fill="#132238" d="M 382,625 C 406,642 440,648 474,648 C 510,648 544,642 566,626 L 572,646 C 548,666 512,674 474,674 C 436,674 400,666 374,646 Z"/>
+            <path d="M 382,621 Q 474,646 565,622" fill="none" stroke="#F7F4EC" stroke-width="9" stroke-linecap="round"/>
+            <ellipse cx="474" cy="466" rx="64" ry="20" fill="none" stroke="#F7F4EC" stroke-width="9"/>
+            <path d="M 388,474 C 402,502 438,512 474,512 C 510,512 546,502 560,474" fill="none" stroke="#F7F4EC" stroke-width="8.5" stroke-linecap="round"/>
+            <path d="M 332,522 C 362,554 422,567 482,566 C 546,565 598,546 654,522" fill="none" stroke="#F7F4EC" stroke-width="9" stroke-linecap="round"/>
+            <path d="M 678,496 C 696,508 724,508 742,498" fill="none" stroke="#F7F4EC" stroke-width="8" stroke-linecap="round"/>
+            <g transform="translate(0, -4)">
+              <path fill="#C59536" d="M 708,342 C 708,342 752,394 752,432 C 752,462 732,482 708,492 C 684,482 664,462 664,432 C 664,394 708,342 708,342 Z"/>
+              <path fill="#9E1B32" d="M 708,392 C 708,392 730,422 730,446 C 730,464 719,478 708,492 C 697,478 686,464 686,446 C 686,422 708,392 708,392 Z"/>
+              <g stroke="#C59536" stroke-width="13" stroke-linecap="round">
+                <line x1="708" y1="316" x2="708" y2="288"/>
+                <line x1="664" y1="352" x2="646" y2="334"/>
+                <line x1="752" y1="352" x2="770" y2="334"/>
+                <line x1="646" y1="416" x2="620" y2="416"/>
+                <line x1="770" y1="416" x2="796" y2="416"/>
+              </g>
+            </g>
+          </g>
+        </svg>
+        <span class="brand-mini-name">Wary Engine</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="/install/">Install</a>
+        <a href="/how-it-works/">How It Works</a>
+        <a href="/security/" aria-current="page">Security</a>
+        <a href="https://github.com/wary-engine/wary-engine">GitHub</a>
+        <a href="https://pypi.org/project/wary-engine/">PyPI</a>
+      </nav>
+    </div>
+  </header>
+  <div class="topbar-gules"></div>
+
+  <div class="web-bar">
+    <div class="web-bar-links">
+      <a href="/quick-reference/">Quick Reference &rarr;</a>
+    </div>
+    <button class="print-btn" type="button" onclick="window.print()">Print / Save as PDF</button>
+  </div>
+
+  <div class="page">
+    <div class="top-bar"></div>
+    <div class="gules-bar"></div>
+
+    <header class="masthead">
+      <div class="mast-left">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="52" height="52" role="img" aria-label="Wary Engine Lamp Seal">
+          <g id="seal-medallion">
+            <circle cx="500" cy="500" r="478" fill="#C59536"/>
+            <circle cx="500" cy="500" r="464" fill="#132238"/>
+            <circle cx="500" cy="500" r="420" fill="#F7F4EC"/>
+            <circle cx="500" cy="500" r="342" fill="none" stroke="#C59536" stroke-width="14"/>
+            <polygon points="119,474 145,500 119,526 93,500" fill="#9E1B32"/>
+            <polygon points="881,474 907,500 881,526 855,500" fill="#9E1B32"/>
+          </g>
+          <g id="lamp-and-flame" transform="translate(-26, 12)">
+            <g id="herodian-lamp">
+              <path fill="none" stroke="#132238" stroke-width="26" stroke-linecap="round" stroke-linejoin="round" d="M 340,492 C 332,442 296,422 268,432 C 238,443 234,484 252,516 C 268,544 300,556 334,562"/>
+              <path fill="#132238" d="M 378,618 C 340,596 318,560 318,522 C 318,494 342,474 374,462 C 394,442 436,432 480,432 C 524,432 560,444 578,464 C 608,482 634,492 664,488 C 688,485 712,480 732,484 C 748,487 756,496 753,507 C 749,522 730,536 704,547 C 672,561 638,568 614,586 C 596,600 580,614 558,622 C 528,632 496,635 466,635 C 430,635 400,630 378,618 Z"/>
+              <path fill="#132238" d="M 382,625 C 406,642 440,648 474,648 C 510,648 544,642 566,626 L 572,646 C 548,666 512,674 474,674 C 436,674 400,666 374,646 Z"/>
+              <path d="M 382,621 Q 474,646 565,622" fill="none" stroke="#F7F4EC" stroke-width="9" stroke-linecap="round"/>
+              <ellipse cx="474" cy="466" rx="64" ry="20" fill="none" stroke="#F7F4EC" stroke-width="9"/>
+              <path d="M 388,474 C 402,502 438,512 474,512 C 510,512 546,502 560,474" fill="none" stroke="#F7F4EC" stroke-width="8.5" stroke-linecap="round"/>
+              <path d="M 332,522 C 362,554 422,567 482,566 C 546,565 598,546 654,522" fill="none" stroke="#F7F4EC" stroke-width="9" stroke-linecap="round"/>
+              <path d="M 678,496 C 696,508 724,508 742,498" fill="none" stroke="#F7F4EC" stroke-width="8" stroke-linecap="round"/>
+            </g>
+            <g id="flame" transform="translate(0, -4)">
+              <path fill="#C59536" d="M 708,342 C 708,342 752,394 752,432 C 752,462 732,482 708,492 C 684,482 664,462 664,432 C 664,394 708,342 708,342 Z"/>
+              <path fill="#9E1B32" d="M 708,392 C 708,392 730,422 730,446 C 730,464 719,478 708,492 C 697,478 686,464 686,446 C 686,422 708,392 708,392 Z"/>
+              <g stroke="#C59536" stroke-width="13" stroke-linecap="round">
+                <line x1="708" y1="316" x2="708" y2="288"/>
+                <line x1="664" y1="352" x2="646" y2="334"/>
+                <line x1="752" y1="352" x2="770" y2="334"/>
+                <line x1="646" y1="416" x2="620" y2="416"/>
+                <line x1="770" y1="416" x2="796" y2="416"/>
+              </g>
+            </g>
+          </g>
+        </svg>
+        <div>
+          <div class="doc-kicker">Wary Engine &bull; IT, Legal &amp; Compliance Overview</div>
+          <h1>Security &amp; Scrubbing Architecture</h1>
+          <div class="mast-sub">Code-Enforced Confidentiality, Retention Controls &amp; Local Isolation</div>
+        </div>
+      </div>
+
+      <div class="meta-box">
+        <span class="meta-k">Release</span><span class="meta-v">v1.0.0-alpha.58</span>
+        <span class="meta-k">Enforcement</span><span class="meta-v">Deterministic Code</span>
+        <span class="meta-k">Telemetry</span><span class="meta-v">None (Disabled)</span>
+      </div>
+    </header>
+
+    <main class="content">
+      <p class="thesis">
+        <strong>Corporate AI memory without indefinite retention of client data.</strong>
+        Teams use policy-permitted AI platforms on confidential engagements where protective orders and retention rules forbid keeping client-identifying transcripts in permanent memory. Wary separates durable methods from sensitive identifiers in deterministic code before anything enters the local graph.
+      </p>
+
+      <!-- ZONE 1: UNIFIED SCRUB PIPELINE & OUTCOMES SCHEMATIC -->
+      <section class="schematic-panel">
+        <div class="panel-top">
+          <h2>How Scrub Protects Sensitive Conversations</h2>
+          <span>4-Stage Anonymized Extraction Pipeline</span>
+        </div>
+
+        <div class="flow-layout">
+          <div class="stages-col">
+            <div class="stage-node gules">
+              <div class="st-head"><span class="st-num">01</span><span class="st-name">Fail-Closed Screen</span></div>
+              <p>Scans raw transcripts, filenames, and metadata against owner-defined local <span class="mono">screen.txt</span> rules (e.g. <span class="mono">MATTER-####</span>, client names, custom regexes). Refuses to run until rules are configured or explicitly opted out.</p>
+            </div>
+
+            <div class="stage-node gold">
+              <div class="st-head"><span class="st-num">02</span><span class="st-name">Deterministic Masking</span></div>
+              <p>Replaces every matched identifier locally with session-consistent placeholders (<span class="mono">[REDACTED_ENTITY_1]</span>). Unmasked files never copy into extraction workspaces; untouched turns stay byte-identical.</p>
+            </div>
+
+            <div class="stage-node">
+              <div class="st-head"><span class="st-num">03</span><span class="st-name">Masked Extraction</span></div>
+              <p>Extraction models receive only the masked dialogue, capturing technical standards, workflow corrections, and reusable decisions without exposing restricted client identifiers.</p>
+            </div>
+
+            <div class="stage-node gules">
+              <div class="st-head"><span class="st-num">04</span><span class="st-name">Post-Check &amp; Sweep</span></div>
+              <p>An independent Stage-4 review and a deterministic residual-match sweep verify zero leaked terms before projection and record each item&rsquo;s scrub impact.</p>
+            </div>
+          </div>
+
+          <div class="bridge-arrow" aria-hidden="true">
+            <svg width="16" height="44" viewBox="0 0 16 44">
+              <path d="M2 22h10M8.5 16l5 6-5 6" fill="none" stroke="#C59536" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+
+          <div class="outcomes-col">
+            <div class="outcomes-caption">What Enters Neo4j</div>
+
+            <div class="outcome-lane keep">
+              <span class="lane-tag">KEEP VERBATIM</span>
+              Clean turns stating durable rules or technical lessons remain exact with verified source quotes.
+            </div>
+
+            <div class="outcome-lane scrub">
+              <span class="lane-tag">GENERICIZE &amp; MARK (SCRUBBED)</span>
+              Mixed method and matter records have placeholders stripped and are tagged non-verbatim.
+            </div>
+
+            <div class="outcome-lane drop">
+              <span class="lane-tag">DROP FACTS &amp; RAW TRANSCRIPT</span>
+              Client-only facts are dropped; raw flagged text is never stored and becomes one generic activity note.
+            </div>
+          </div>
+        </div>
+
+        <div class="schematic-foot">
+          <strong>Handling tool-output false positives:</strong> If a match occurs inside discarded non-dialogue tool traffic (e.g., a regex test file), an operator-pinned snapshot review can clear that exact hit across supported local clients while keeping dialogue screening fail-closed.
+        </div>
+      </section>
+
+      <!-- ZONE 2: CONTROL MATRIX (LEFT) + DARK NAVY DATA EGRESS SIDEBAR (RIGHT) -->
+      <section class="lower-grid">
+        <div class="matrix-wrap">
+          <div class="section-eyebrow">Deterministic Security Controls</div>
+          <table class="control-table">
+            <thead>
+              <tr>
+                <th>Control Surface</th>
+                <th>Code-Enforced Guarantee</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="ctrl">Read-Only Memory Reader</td>
+                <td>Binds to loopback (<span class="mono">127.0.0.1</span>) only, pins to a single graph group, and exposes zero write or delete tools so live chats cannot write to or poison memory.</td>
+              </tr>
+              <tr>
+                <td class="ctrl">Explicit Byte-Pinned Admission</td>
+                <td>Nothing ingests without owner approval. Admitted transcripts pin to SHA-256 hashes; unexpected edits fail closed.</td>
+              </tr>
+              <tr>
+                <td class="ctrl">Browser-Tab Isolation</td>
+                <td>The Chrome, Edge, and Brave exporter runs inside signed-in tabs with zero outbound calls; cookies never leave the browser, and local transfers use 256-bit Bearer auth.</td>
+              </tr>
+              <tr>
+                <td class="ctrl">Secrets &amp; Local Blocklist</td>
+                <td>Passwords and API keys live in Windows Credential Manager, macOS Keychain, or Linux OS Keychain (avoiding plaintext <span class="mono">.env</span>). <span class="mono">screen.txt</span> stays local and never syncs.</td>
+              </tr>
+              <tr>
+                <td class="ctrl">Zero Telemetry &amp; Auditability</td>
+                <td>Zero Wary telemetry (upstream library telemetry disabled). Every model call logs an append-only local SHA-256 receipt with <span class="mono">served_model</span> mismatch detection, and any admitted source can be withdrawn.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <aside class="egress-sidebar">
+          <div>
+            <h3>Data Egress &amp; Trust Boundary</h3>
+
+            <div class="tier-block">
+              <div class="tier-label">Tier 1 &bull; Local Only (Zero Egress)</div>
+              <p>Run Neo4j, local GPU models (with bulkhead admission control to avoid VRAM collisions), local embeddings, and CPU reranking on loopback (<span class="mono">127.0.0.1</span>). Zero Wary inference traffic leaves the workstation.</p>
+            </div>
+
+            <div class="tier-block">
+              <div class="tier-label">Tier 2 &bull; Enterprise Seat / BYOM</div>
+              <p>Combine local CPU embeddings and local Scrub redaction with your firm-approved Claude, Codex, or private enterprise HTTPS endpoint under hard dollar and call caps. Cloud summarization requires explicit opt-in.</p>
+            </div>
+
+            <div class="tier-block">
+              <div class="tier-label">What Reaches a Hosted Route</div>
+              <p>Only approved, screened dialogue leaves for extraction; paid recall sends search queries and candidate passages. Local mode enforces offline model flags and blocks proxy or redirect leaks.</p>
+            </div>
+          </div>
+
+          <div class="boundary-note">
+            <strong>Workstation Trust Boundary:</strong> Designed for trusted single-user workstations. Loopback listeners do not authenticate other local processes under the same OS user; never reverse-proxy the memory reader onto a shared network without independent authentication.
+          </div>
+        </aside>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div><strong>WARY ENGINE</strong><span class="fsep">&#9670;</span>One Private Memory Across Your AI Tools</div>
+      <div class="footer-motto">Be wary, wary careful. We&rsquo;re working with AI.</div>
+    </footer>
+  </div>
+
+  <aside class="web-companion" aria-label="Editorial illustration">
+    <figure>
+      <img src="../assets/wary-campaign-scrub-laundromat.jpg" width="1200" height="675" alt="Sensitive details wash out. Durable lessons stay." loading="lazy">
+    </figure>
+  </aside>
+
+  <div class="web-next">
+      <nav class="web-next-inner" aria-label="Continue exploring">
+        <div class="next-eyebrow"><span class="diamond" aria-hidden="true">&#9670;</span>Continue Exploring</div>
+        <div class="next-grid">
+          <a class="next-card" href="/quick-reference/">
+            <div class="next-card-title"><span>One-Page Quick Reference</span><span class="next-arrow" aria-hidden="true">&rarr;</span></div>
+            <p class="next-card-desc">Daily slash commands, background hooks, and local vs. BYOM model setups.</p>
+          </a>
+          <a class="next-card" href="/privacy/">
+            <div class="next-card-title"><span>Privacy &amp; Zero Telemetry</span><span class="next-arrow" aria-hidden="true">&rarr;</span></div>
+            <p class="next-card-desc">What the software never phones home and what this static site counts in aggregate.</p>
+          </a>
+          <a class="next-card" href="/install/">
+            <div class="next-card-title"><span>Install Wary Engine</span><span class="next-arrow" aria-hidden="true">&rarr;</span></div>
+            <p class="next-card-desc">Copy the one-sentence setup prompt for your desktop or browser AI.</p>
+          </a>
+        </div>
+      </nav>
+  </div>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="site-footer-top">
+        <div class="site-footer-brand-wrap">
+          <img class="site-footer-stand" src="/assets/wary-lamp-stand-dark.svg" width="45" height="52" alt="Wary Engine Lamp-on-Stand">
+          <div class="site-footer-brand">WARY ENGINE<span class="diamond">&#9670;</span>One Private Memory Across Your AI Tools</div>
+        </div>
+        <div class="site-footer-motto">Be wary, wary careful. We&rsquo;re working with AI.</div>
+      </div>
+      <div class="site-footer-bottom">
+        <div>
+          Copyright 2026 Wary Engine. Released under the Apache License, Version 2.0.<br>
+          &ldquo;Wary Engine&rdquo; and the Herodian oil-lamp marks are trademarks of the copyright holder.
+        </div>
+        <div class="site-footer-links">
+          <a href="/">Home</a>
+          <a href="/install/">Install</a>
+          <a href="/how-it-works/">How It Works</a>
+          <a href="/graph/">Graph</a>
+          <a href="/quick-reference/">Quick Reference</a>
+          <a href="/comics/">Comics</a>
+          <a href="/security/" aria-current="page">Security</a>
+          <a href="/privacy/">Privacy</a>
+          <a href="https://github.com/wary-engine/wary-engine">GitHub</a>
+          <a href="https://pypi.org/project/wary-engine/">PyPI</a>
+          <a href="https://x.com/WaryEngine">X</a>
+          <a href="https://github.com/sponsors/m-mack">Sponsor</a>
+          <a href="mailto:hello@waryengine.com">hello@waryengine.com</a>
+          <a href="mailto:security@waryengine.com">security@waryengine.com</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    window.addEventListener("beforeprint", function () {
+      try {
+        if (location.protocol === "https:" && typeof navigator.sendBeacon === "function") {
+          navigator.sendBeacon("/_e", JSON.stringify({ e: "print_guide", p: "/security/" }));
+        }
+      } catch (e) {}
+    });
+  </script>
+
+</body>
+</html>

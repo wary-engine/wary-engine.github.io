@@ -1,0 +1,2929 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wary Engine | 3D Temporal Memory Graph</title>
+  <meta name="description" content="Explore a scrubbed 3D temporal memory subgraph from Wary Engine. Scrub Z = valid_at, watch replaces and refines transitions, and inspect verbatim quotes.">
+  <meta property="og:title" content="Wary Engine | 3D Temporal Memory Graph">
+  <meta property="og:description" content="Watch decisions evolve across tools along time (Z = valid_at) without erasing history. Interactive read-only 3D observatory with exact verbatim quotes.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://waryengine.com/graph/">
+  <meta property="og:image" content="https://waryengine.com/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Wary Engine: One Private Memory Across Your AI Tools.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@WaryEngine">
+  <meta name="twitter:title" content="Wary Engine | 3D Temporal Memory Graph">
+  <meta name="twitter:description" content="Watch decisions evolve across tools along time (Z = valid_at) without erasing history.">
+  <meta name="twitter:image" content="https://waryengine.com/og-card.png">
+  <link rel="canonical" href="https://waryengine.com/graph/">
+  <link rel="alternate" type="text/plain" title="LLMs summary" href="https://waryengine.com/llms.txt">
+  <link rel="alternate" type="text/markdown" title="Agent install guide" href="https://waryengine.com/install.md">
+  <link rel="alternate" type="text/markdown" title="Founding principles" href="https://waryengine.com/principles.md">
+  <link rel="alternate" type="application/atom+xml" title="Wary Engine Releases" href="https://github.com/wary-engine/wary-engine/releases.atom">
+  <meta name="theme-color" content="#132238">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Wary Engine 3D Temporal Memory Graph",
+    "url": "https://waryengine.com/graph/",
+    "description": "Interactive read-only 3D temporal memory observatory showing how Wary Engine preserves explicit replaces and refines transitions and verbatim transcript quotes along Z = valid_at.",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Wary Engine",
+      "url": "https://waryengine.com/"
+    }
+  }
+  </script>
+  <style>
+    :root {
+      --navy: #132238;
+      --ivory: #F7F4EC;
+      --gold: #C59536;
+      --gules: #9E1B32;
+      --navy-rgb: 19, 34, 56;
+      --ivory-rgb: 247, 244, 236;
+      --gold-rgb: 197, 149, 54;
+      --gules-rgb: 158, 27, 50;
+      --serif: Georgia, "Palatino Linotype", "Book Antiqua", "Times New Roman", serif;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: "Cascadia Mono", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      background: var(--ivory);
+      color: var(--navy);
+      font-family: var(--sans);
+      line-height: 1.54;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+
+    body {
+      background: var(--ivory);
+      color: var(--navy);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    p {
+      text-wrap: pretty;
+    }
+
+    a {
+      color: var(--gules);
+      text-decoration-color: rgba(var(--gules-rgb), 0.45);
+      text-underline-offset: 3px;
+    }
+
+    a:hover {
+      color: var(--navy);
+      text-decoration-color: var(--navy);
+    }
+
+    button {
+      font: inherit;
+      cursor: pointer;
+    }
+
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible,
+    summary:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 2px;
+    }
+
+    /* ========================================================================
+       Institutional Topbar
+       ======================================================================== */
+    .topbar {
+      background: #132238;
+      color: #F7F4EC;
+      border-bottom: 3px solid #C59536;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.4;
+      position: relative;
+      z-index: 30;
+    }
+
+    .topbar-gules {
+      height: 2px;
+      background: #9E1B32;
+    }
+
+    .topbar-inner {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand-mini {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      color: #F7F4EC;
+    }
+
+    .brand-mini:hover {
+      color: #E5C98B;
+    }
+
+    .brand-mini svg {
+      width: 34px;
+      height: 34px;
+      flex: 0 0 auto;
+      display: block;
+    }
+
+    .brand-mini-name {
+      font-family: Georgia, "Palatino Linotype", "Book Antiqua", "Times New Roman", serif;
+      font-size: 15.7px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      line-height: 1.2;
+      color: #F7F4EC;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      font-size: 14.4px;
+    }
+
+    .nav-links a {
+      color: #E7DFCE;
+      text-decoration: none;
+      padding: 2px 0;
+      border-bottom: 2px solid transparent;
+      white-space: nowrap;
+    }
+
+    .nav-links a:hover,
+    .nav-links a[aria-current="page"] {
+      color: #E5C98B;
+      border-bottom-color: #C59536;
+    }
+
+    /* ========================================================================
+       Observatory Layout
+       ======================================================================== */
+    .wrap {
+      max-width: 1320px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    main {
+      flex: 1 0 auto;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .obs-band {
+      background: var(--ivory);
+      padding-bottom: 10px;
+    }
+
+    .reading-band {
+      flex: 1 0 auto;
+      background: var(--ivory);
+      color: var(--navy);
+      padding: 24px 0 38px;
+    }
+
+    .obs-header {
+      padding: 18px 0 12px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .obs-header-copy {
+      max-width: 820px;
+      min-width: 0;
+    }
+
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 0.70rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gules);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 4px;
+    }
+
+    .eyebrow .diamond {
+      color: var(--gold);
+      font-size: 0.72rem;
+    }
+
+    .obs-title {
+      font-family: var(--serif);
+      font-size: clamp(1.48rem, 2.35vw, 1.98rem);
+      font-weight: 700;
+      line-height: 1.14;
+      color: var(--navy);
+      letter-spacing: -0.01em;
+      margin-bottom: 5px;
+    }
+
+    .obs-sub {
+      font-size: 0.91rem;
+      color: rgba(var(--navy-rgb), 0.80);
+      max-width: none;
+    }
+
+    .obs-sub code {
+      font-family: var(--mono);
+      font-size: 0.85em;
+      color: var(--navy);
+      background: rgba(var(--navy-rgb), 0.07);
+      padding: 1px 5px;
+      border-radius: 2px;
+    }
+
+    /* Interactive Observatory Workbench Frame */
+    .obs-frame {
+      background: var(--ivory);
+      border: 1px solid rgba(var(--navy-rgb), 0.22);
+      border-top: 3px solid var(--gold);
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: 0 12px 32px rgba(var(--navy-rgb), 0.09);
+    }
+
+    /* Timeline & Camera Control Bar */
+    .obs-controls {
+      padding: 10px 16px;
+      background: rgba(var(--navy-rgb), 0.035);
+      border-bottom: 1px solid rgba(var(--navy-rgb), 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .time-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1 1 380px;
+      min-width: 0;
+    }
+
+    .transport-btns {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex: 0 0 auto;
+    }
+
+    .ctrl-btn {
+      background: var(--ivory);
+      border: 1px solid rgba(var(--navy-rgb), 0.24);
+      color: var(--navy);
+      padding: 5px 10px;
+      font-family: var(--mono);
+      font-size: 0.73rem;
+      border-radius: 3px;
+      transition: border-color 0.16s ease, background 0.16s ease, color 0.16s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+
+    .ctrl-btn:hover:not(:disabled) {
+      border-color: var(--navy);
+      color: var(--gules);
+      background: rgba(var(--gold-rgb), 0.12);
+    }
+
+    .ctrl-btn:disabled {
+      opacity: 0.38;
+      cursor: default;
+    }
+
+    .ctrl-btn.is-active {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: var(--navy);
+      font-weight: 700;
+    }
+
+    .ctrl-btn.is-play {
+      min-width: 78px;
+      justify-content: center;
+      border-color: var(--gold);
+      background: rgba(var(--gold-rgb), 0.14);
+      color: var(--navy);
+      font-weight: 700;
+    }
+
+    .ctrl-btn.is-play:hover:not(:disabled) {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: var(--navy);
+    }
+
+    .ctrl-btn.is-play.is-playing {
+      background: var(--gules);
+      border-color: var(--gules);
+      color: var(--ivory);
+    }
+
+    .scrubber-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1 1 180px;
+      min-width: 0;
+    }
+
+    .scrubber-label {
+      font-family: var(--mono);
+      font-size: 0.69rem;
+      font-weight: 600;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: rgba(var(--navy-rgb), 0.65);
+      white-space: nowrap;
+    }
+
+    .time-slider {
+      flex: 1 1 110px;
+      min-width: 70px;
+      accent-color: var(--navy);
+      height: 5px;
+      cursor: pointer;
+    }
+
+    .date-pill {
+      font-family: var(--mono);
+      font-size: 0.77rem;
+      font-weight: 700;
+      color: var(--navy);
+      background: rgba(var(--gold-rgb), 0.18);
+      border: 1px solid var(--gold);
+      padding: 4px 10px;
+      border-radius: 3px;
+      white-space: nowrap;
+      flex: 0 0 auto;
+    }
+
+    .view-group {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .legend {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--mono);
+      font-size: 0.69rem;
+      color: rgba(var(--navy-rgb), 0.78);
+      flex-wrap: wrap;
+    }
+
+    .leg {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+
+    .leg-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .leg-dot.sup {
+      background: rgba(var(--gules-rgb), 0.14);
+      border: 1.5px dashed var(--gules);
+    }
+
+    .leg-line {
+      width: 14px;
+      height: 2.5px;
+      display: inline-block;
+    }
+
+    .leg-line.rep { background: var(--gules); }
+    .leg-line.ref { background: var(--gold); }
+
+    .view-presets {
+      display: inline-flex;
+      gap: 4px;
+    }
+
+    /* Main Split: Framed Navy 3D Instrument Window + Warm Ivory Provenance Inspector */
+    .obs-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 410px;
+      min-height: 460px;
+      height: clamp(460px, calc(100vh - 255px), 600px);
+    }
+
+    .stage-well {
+      padding: 13px;
+      background: rgba(var(--navy-rgb), 0.03);
+      border-right: 1px solid rgba(var(--navy-rgb), 0.14);
+      display: flex;
+      min-width: 0;
+      min-height: 0;
+    }
+
+    .stage-window {
+      flex: 1 1 auto;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      min-height: 0;
+      background: var(--navy);
+      border: 1px solid rgba(var(--navy-rgb), 0.70);
+      border-radius: 5px;
+      overflow: hidden;
+      box-shadow:
+        inset 0 0 0 1px rgba(var(--gold-rgb), 0.22),
+        0 6px 18px rgba(var(--navy-rgb), 0.16);
+    }
+
+    .stage-chrome-top {
+      padding: 8px 13px;
+      background: rgba(var(--ivory-rgb), 0.045);
+      border-bottom: 1px solid rgba(var(--gold-rgb), 0.24);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex: 0 0 auto;
+      font-family: var(--mono);
+      font-size: 0.67rem;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: rgba(var(--ivory-rgb), 0.68);
+    }
+
+    .stage-count {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(var(--navy-rgb), 0.85);
+      border: 1px solid rgba(var(--gold-rgb), 0.45);
+      padding: 2px 8px;
+      border-radius: 2px;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .stage-count .chrome-diamond {
+      color: var(--gules);
+      font-size: 0.64rem;
+    }
+
+    .stage-col {
+      position: relative;
+      flex: 1 1 auto;
+      min-width: 0;
+      min-height: 0;
+      background:
+        radial-gradient(ellipse at 48% 50%, rgba(var(--gold-rgb), 0.07) 0%, rgba(var(--navy-rgb), 0.98) 84%),
+        var(--navy);
+      overflow: hidden;
+    }
+
+    #graph-3d-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: grab;
+      touch-action: pan-y;
+    }
+
+    #graph-3d-canvas.is-dragging { cursor: grabbing; }
+    #graph-3d-canvas.is-hovering { cursor: pointer; }
+
+    .stage-chrome-foot {
+      padding: 6px 13px;
+      background: rgba(var(--ivory-rgb), 0.03);
+      border-top: 1px solid rgba(var(--ivory-rgb), 0.11);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex: 0 0 auto;
+      font-family: var(--mono);
+      font-size: 0.66rem;
+      color: rgba(var(--ivory-rgb), 0.66);
+    }
+
+    .stage-mode-tag {
+      font-size: 0.62rem;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: rgba(var(--gold-rgb), 0.74);
+      white-space: nowrap;
+    }
+
+    /* Right Panel: Verbatim Provenance Inspector */
+    .inspector {
+      display: flex;
+      flex-direction: column;
+      background: var(--ivory);
+      color: var(--navy);
+      min-width: 0;
+      min-height: 0;
+    }
+
+    .inspector-body {
+      padding: 15px 16px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      overflow-y: auto;
+      flex: 1 1 auto;
+      color-scheme: light;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(var(--navy-rgb), 0.26) transparent;
+    }
+
+    .inspector-body::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .inspector-body::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .inspector-body::-webkit-scrollbar-thumb {
+      background: rgba(var(--navy-rgb), 0.24);
+      border-radius: 3px;
+    }
+
+    .inspector-body::-webkit-scrollbar-thumb:hover {
+      background: rgba(var(--navy-rgb), 0.44);
+    }
+
+    .ni-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .ni-kind {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--navy);
+      background: rgba(var(--gold-rgb), 0.18);
+      border: 1px solid var(--gold);
+      padding: 2px 8px;
+    }
+
+    .ni-status {
+      font-family: var(--mono);
+      font-size: 0.67rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--navy);
+      background: rgba(var(--navy-rgb), 0.06);
+      border: 1px solid rgba(var(--navy-rgb), 0.28);
+      padding: 2px 8px;
+      border-radius: 2px;
+    }
+
+    .ni-status.is-superseded {
+      background: var(--gules);
+      border-color: var(--gules);
+      color: var(--ivory);
+    }
+
+    .ni-title {
+      font-family: var(--serif);
+      font-size: 1.15rem;
+      font-weight: 700;
+      line-height: 1.22;
+      color: var(--navy);
+    }
+
+    .ni-meta-line {
+      font-family: var(--mono);
+      font-size: 0.70rem;
+      line-height: 1.45;
+      color: rgba(var(--navy-rgb), 0.68);
+      margin-top: -4px;
+    }
+
+    .ni-meta-line .ni-ep {
+      color: var(--gules);
+      font-weight: 700;
+    }
+
+    .ni-quote-box {
+      background: rgba(var(--gold-rgb), 0.09);
+      border: 1px solid rgba(var(--navy-rgb), 0.14);
+      border-left: 3px solid var(--gold);
+      padding: 10px 12px;
+    }
+
+    .ni-quote-lbl {
+      font-family: var(--mono);
+      font-size: 0.63rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--gules);
+      margin-bottom: 3px;
+    }
+
+    .ni-quote-text {
+      font-size: 0.89rem;
+      line-height: 1.46;
+      color: var(--navy);
+    }
+
+    .ni-lineage {
+      border-top: 1px solid rgba(var(--navy-rgb), 0.12);
+      padding-top: 8px;
+    }
+
+    .ni-lineage-lbl {
+      font-family: var(--mono);
+      font-size: 0.63rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: rgba(var(--navy-rgb), 0.58);
+      margin-bottom: 5px;
+    }
+
+    .lineage-links {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .chain-timeline {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+    }
+
+    .tl-step {
+      position: relative;
+      display: grid;
+      grid-template-columns: 16px 46px minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 7px;
+      width: 100%;
+      padding: 5px 8px 5px 4px;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 2px;
+      color: rgba(var(--navy-rgb), 0.82);
+      font-family: var(--mono);
+      font-size: 0.67rem;
+      line-height: 1.25;
+      text-align: left;
+      transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+    }
+
+    .tl-step::before,
+    .tl-step::after {
+      content: "";
+      position: absolute;
+      left: 11px;
+      width: 1.5px;
+      background: rgba(var(--gold-rgb), 0.62);
+      pointer-events: none;
+    }
+
+    .tl-step::before { top: 0; bottom: 50%; }
+    .tl-step::after { top: 50%; bottom: 0; }
+    .tl-step:first-child::before { display: none; }
+    .tl-step:last-child::after { display: none; }
+    .tl-step.is-rep-out::after { background: var(--gules); width: 2px; left: 10.75px; }
+    .tl-step.is-rep-in::before { background: var(--gules); width: 2px; left: 10.75px; }
+
+    .tl-step:hover {
+      background: rgba(var(--navy-rgb), 0.045);
+      color: var(--navy);
+    }
+
+    .tl-step.is-current {
+      background: rgba(var(--gold-rgb), 0.16);
+      border-color: rgba(var(--gold-rgb), 0.70);
+      color: var(--navy);
+    }
+
+    .tl-dot {
+      position: relative;
+      z-index: 1;
+      width: 9px;
+      height: 9px;
+      margin: 0 auto;
+      border-radius: 50%;
+      background: var(--ivory);
+      border: 1.5px solid var(--gold);
+    }
+
+    .tl-step.is-current .tl-dot {
+      background: var(--gules);
+      border-color: var(--gold);
+      box-shadow: 0 0 0 2px rgba(var(--gold-rgb), 0.34);
+    }
+
+    .tl-step.is-sup .tl-dot {
+      background: rgba(var(--gules-rgb), 0.14);
+      border: 1.5px dashed var(--gules);
+    }
+
+    .tl-date {
+      color: rgba(var(--navy-rgb), 0.62);
+      font-size: 0.64rem;
+      white-space: nowrap;
+    }
+
+    .tl-step.is-current .tl-date {
+      color: var(--gules);
+      font-weight: 700;
+    }
+
+    .tl-step.is-sup .tl-date,
+    .tl-step.is-sup .tl-label {
+      color: rgba(var(--navy-rgb), 0.48);
+    }
+
+    .tl-step.is-sup .tl-label {
+      text-decoration: line-through;
+      text-decoration-color: rgba(var(--gules-rgb), 0.78);
+    }
+
+    .tl-label {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .tl-step.is-current .tl-label {
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .tl-tag {
+      font-size: 0.57rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 1px 5px;
+      border-radius: 2px;
+      background: var(--gules);
+      color: var(--ivory);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .chain-crumb {
+      background: rgba(var(--navy-rgb), 0.04);
+      border: 1px solid rgba(var(--navy-rgb), 0.22);
+      color: var(--navy);
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      padding: 3px 7px;
+      border-radius: 2px;
+      transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+    }
+
+    .chain-crumb:hover {
+      border-color: var(--gold);
+      background: rgba(var(--gold-rgb), 0.14);
+      color: var(--navy);
+    }
+
+    .chain-crumb.is-sup {
+      border-style: dashed;
+      border-color: var(--gules);
+      color: rgba(var(--navy-rgb), 0.62);
+    }
+
+    .inspector-foot {
+      padding: 9px 16px;
+      background: rgba(var(--navy-rgb), 0.035);
+      border-top: 1px solid rgba(var(--navy-rgb), 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex: 0 0 auto;
+    }
+
+    .step-counter {
+      font-family: var(--mono);
+      font-size: 0.70rem;
+      color: rgba(var(--navy-rgb), 0.65);
+    }
+
+    /* ========================================================================
+       Below-The-Fold: Print/No-JS Verbatim Ledger + 3-Pillar Note + Exit Bar
+       ======================================================================== */
+    .ledger-section {
+      display: none;
+    }
+
+    .ledger-card {
+      background: var(--ivory);
+      border: 1px solid rgba(var(--navy-rgb), 0.18);
+    }
+
+    .ledger-heading {
+      padding: 10px 14px;
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--navy);
+      background: rgba(var(--gold-rgb), 0.14);
+    }
+
+    .ledger-table-wrap {
+      overflow-x: auto;
+      border-top: 1px solid rgba(var(--navy-rgb), 0.14);
+    }
+
+    .ledger-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.83rem;
+    }
+
+    .ledger-table th {
+      text-align: left;
+      padding: 9px 14px;
+      font-family: var(--mono);
+      font-size: 0.67rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(var(--navy-rgb), 0.72);
+      background: rgba(var(--navy-rgb), 0.06);
+      border-bottom: 1px solid rgba(var(--navy-rgb), 0.14);
+    }
+
+    .ledger-table td.col-quote {
+      white-space: pre-wrap;
+    }
+
+    .ledger-table td {
+      padding: 9px 14px;
+      border-bottom: 1px solid rgba(var(--navy-rgb), 0.12);
+      vertical-align: top;
+      color: rgba(var(--navy-rgb), 0.86);
+    }
+
+    .ledger-table tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .ledger-table td.col-date {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      color: var(--navy);
+      white-space: nowrap;
+    }
+
+    .ledger-table td.col-title {
+      color: var(--navy);
+      font-weight: 600;
+      min-width: 185px;
+    }
+
+    .ledger-submeta {
+      font-family: var(--mono);
+      font-size: 0.67rem;
+      color: rgba(var(--navy-rgb), 0.64);
+      font-weight: 400;
+    }
+
+    .ledger-submeta.is-sup {
+      color: var(--ivory);
+      background: var(--gules);
+      padding: 1px 5px;
+      border-radius: 2px;
+      display: inline-block;
+      margin-top: 3px;
+    }
+
+    .ledger-table td.col-edge {
+      font-family: var(--mono);
+      font-size: 0.71rem;
+      white-space: nowrap;
+    }
+
+    .edge-rep {
+      display: inline-block;
+      background: var(--gules);
+      color: var(--ivory);
+      padding: 2px 6px;
+      border-radius: 2px;
+    }
+
+    .edge-ref {
+      color: var(--navy);
+      font-weight: 600;
+    }
+
+    /* Three Reading Pillars on Warm Ivory */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 28px;
+    }
+
+    .pillar-card {
+      border-top: 2px solid var(--gold);
+      padding-top: 14px;
+    }
+
+    .pillar-kicker {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--gules);
+      margin-bottom: 6px;
+    }
+
+    .pillar-card h3 {
+      font-family: var(--serif);
+      font-size: 1.07rem;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .pillar-card p {
+      font-size: 0.89rem;
+      color: rgba(var(--navy-rgb), 0.82);
+    }
+
+    .pillar-card code {
+      font-family: var(--mono);
+      font-size: 0.84em;
+      color: var(--navy);
+      background: rgba(var(--navy-rgb), 0.07);
+      padding: 1px 5px;
+      border-radius: 2px;
+    }
+
+    .pillar-card a {
+      color: var(--gules);
+      text-decoration: underline;
+    }
+
+    .pillar-card a:hover {
+      color: var(--navy);
+    }
+
+    /* Conversion Exit Band */
+    .exit-bar {
+      color: var(--navy);
+      border-top: 1px solid rgba(var(--navy-rgb), 0.16);
+      padding-top: 24px;
+      margin-top: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .exit-copy {
+      min-width: 0;
+      flex: 1 1 320px;
+    }
+
+    .exit-eyebrow {
+      font-family: var(--mono);
+      font-size: 0.70rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--gules);
+      margin-bottom: 4px;
+    }
+
+    .exit-title {
+      font-family: var(--serif);
+      font-size: 1.32rem;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.25;
+      margin-bottom: 3px;
+    }
+
+    .exit-sub {
+      font-size: 0.88rem;
+      color: rgba(var(--navy-rgb), 0.78);
+    }
+
+    .exit-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background: var(--navy);
+      color: var(--ivory);
+      border: 1.5px solid var(--navy);
+      padding: 10px 18px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-decoration: none;
+      border-radius: 2px;
+      transition: background 0.16s ease, border-color 0.16s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--gules);
+      border-color: var(--gules);
+      color: var(--ivory);
+    }
+
+    .btn-outline {
+      display: inline-block;
+      background: transparent;
+      color: var(--navy);
+      border: 1.5px solid rgba(var(--navy-rgb), 0.34);
+      padding: 10px 16px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-decoration: none;
+      border-radius: 2px;
+      transition: border-color 0.16s ease, color 0.16s ease;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--navy);
+      color: var(--gules);
+    }
+
+    /* Bottom Engagement Strip: Continue Exploring */
+    .next-band {
+      margin-top: 26px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(var(--navy-rgb), 0.16);
+    }
+
+    .next-eyebrow {
+      font-family: var(--mono);
+      font-size: 0.69rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gules);
+      margin-bottom: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .next-eyebrow .diamond {
+      color: var(--gold);
+    }
+
+    .next-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .next-card {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: rgba(var(--navy-rgb), 0.028);
+      border: 1px solid rgba(var(--navy-rgb), 0.18);
+      border-top: 2.5px solid var(--navy);
+      border-radius: 4px;
+      padding: 15px 17px;
+      text-decoration: none;
+      color: var(--navy);
+      transition: border-color 0.16s ease, background 0.16s ease;
+    }
+
+    .next-card:hover {
+      border-color: var(--gold);
+      border-top-color: var(--gold);
+      background: rgba(var(--gold-rgb), 0.08);
+      color: var(--navy);
+    }
+
+    .next-card-title {
+      font-family: var(--serif);
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      line-height: 1.25;
+    }
+
+    .next-arrow {
+      color: var(--gules);
+      font-family: var(--sans);
+      font-weight: 700;
+      flex: 0 0 auto;
+    }
+
+    .next-card-desc {
+      font-size: 0.86rem;
+      color: rgba(var(--navy-rgb), 0.78);
+      line-height: 1.46;
+    }
+
+    @media screen and (max-width: 820px) {
+      .next-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    /* ========================================================================
+       Institutional Footer
+       ======================================================================== */
+    footer {
+      background: var(--navy);
+      color: rgba(var(--ivory-rgb), 0.82);
+      border-top: 3px solid var(--gold);
+      margin-top: auto;
+    }
+
+    .footer-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 24px 24px 30px;
+    }
+
+    .footer-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding-bottom: 16px;
+      border-bottom: 1px solid rgba(var(--ivory-rgb), 0.16);
+    }
+
+    .footer-brand-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .footer-stand {
+      height: 48px;
+      width: auto;
+      flex: 0 0 auto;
+    }
+
+    .footer-brand {
+      font-family: var(--serif);
+      font-size: 0.96rem;
+      letter-spacing: 0.12em;
+      color: var(--ivory);
+    }
+
+    .footer-brand .diamond {
+      color: var(--gules);
+      margin: 0 8px;
+    }
+
+    .footer-motto {
+      font-family: var(--serif);
+      font-style: italic;
+      color: var(--gold);
+      font-size: 0.94rem;
+    }
+
+    .footer-bottom {
+      padding-top: 15px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 0.81rem;
+      color: rgba(var(--ivory-rgb), 0.70);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: rgba(var(--ivory-rgb), 0.88);
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      color: var(--gold);
+      text-decoration: underline;
+    }
+
+    /* ========================================================================
+       Responsive Breakpoints
+       ======================================================================== */
+    @media screen and (max-width: 980px) {
+      .obs-split {
+        grid-template-columns: minmax(0, 1fr);
+        height: auto;
+        min-height: 0;
+      }
+
+      .stage-well {
+        border-right: 0;
+        border-bottom: 1px solid rgba(var(--navy-rgb), 0.14);
+      }
+
+      .stage-col {
+        height: 360px;
+      }
+
+      .inspector-body {
+        overflow-y: visible;
+      }
+
+      .pillars-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media screen and (max-width: 760px) {
+      .topbar-inner {
+        padding: 12px 16px;
+        gap: 10px;
+      }
+
+      .nav-links {
+        gap: 8px 15px;
+        font-size: 13.5px;
+      }
+    }
+
+    @media screen and (max-width: 640px) {
+      .wrap {
+        padding: 0 14px;
+      }
+
+      .obs-header {
+        padding: 12px 0 10px;
+      }
+
+      .obs-controls {
+        padding: 8px 12px;
+        gap: 8px;
+      }
+
+      .time-group {
+        display: contents;
+      }
+
+      .transport-btns {
+        order: 1;
+      }
+
+      .ctrl-btn.is-play {
+        min-width: 66px;
+        padding: 5px 8px;
+      }
+
+      .view-group {
+        order: 2;
+        margin-left: auto;
+      }
+
+      .legend {
+        display: none;
+      }
+
+      .scrubber-wrap {
+        order: 3;
+        flex: 1 1 100%;
+        width: 100%;
+      }
+
+      .date-pill {
+        font-size: 0.71rem;
+        padding: 4px 8px;
+      }
+
+      .scrubber-label {
+        display: none;
+      }
+
+      .stage-well {
+        padding: 10px;
+      }
+
+      .stage-col {
+        height: 315px;
+      }
+
+      .stage-chrome-top {
+        padding: 7px 10px;
+      }
+
+      .stage-chrome-foot {
+        padding: 5px 10px;
+        font-size: 0.62rem;
+      }
+
+      #stage-axis-readout,
+      .stage-mode-tag {
+        display: none;
+      }
+
+      .inspector-body {
+        padding: 14px 14px 12px;
+      }
+
+      .reading-band {
+        padding: 26px 0 30px;
+      }
+
+      .pillars-grid {
+        gap: 20px;
+      }
+
+      .exit-bar {
+        padding-top: 20px;
+        margin-top: 22px;
+      }
+
+      .exit-actions {
+        width: 100%;
+      }
+
+      .btn-primary, .btn-outline {
+        flex: 1 1 auto;
+        text-align: center;
+      }
+    }
+
+    /* ========================================================================
+       Print Layout
+       ======================================================================== */
+    @media print {
+      * { box-shadow: none !important; filter: none !important; }
+      html, body, main, .obs-band, .reading-band {
+        background: #F7F4EC !important;
+        background-image: none !important;
+        color: #132238 !important;
+        border: 0 !important;
+        padding: 0 !important;
+        font-size: 10pt;
+        line-height: 1.38;
+        min-height: 0 !important;
+        height: auto !important;
+      }
+      .topbar, footer {
+        background: #132238 !important;
+        color: #F7F4EC !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      footer {
+        margin-top: 0 !important;
+      }
+      .nav-links, .obs-frame, .exit-actions, .next-band {
+        display: none !important;
+      }
+      .obs-header {
+        padding: 10px 0 8px !important;
+      }
+      .obs-title, .pillar-card h3, .exit-title {
+        color: #132238 !important;
+      }
+      .eyebrow, .pillar-kicker {
+        color: #9E1B32 !important;
+      }
+      .obs-sub, .pillar-card p, .exit-sub {
+        color: rgba(19, 34, 56, 0.85) !important;
+      }
+      .obs-sub code, .pillar-card code {
+        background: transparent !important;
+        color: #132238 !important;
+        padding: 0 !important;
+      }
+      .pillar-card a {
+        color: #9E1B32 !important;
+        text-decoration: underline !important;
+      }
+      .ledger-section {
+        display: block !important;
+        padding: 4px 0 12px !important;
+      }
+      .ledger-card {
+        display: block !important;
+        background: #F7F4EC !important;
+        border: 1px solid rgba(19, 34, 56, 0.24) !important;
+      }
+      .ledger-heading {
+        color: #132238 !important;
+        background: rgba(197, 149, 54, 0.14) !important;
+        padding: 7px 12px !important;
+      }
+      .ledger-table-wrap {
+        display: block !important;
+      }
+      .ledger-table {
+        font-size: 8.1pt !important;
+      }
+      .ledger-table tr {
+        break-inside: avoid;
+      }
+      .ledger-table th {
+        background: rgba(19, 34, 56, 0.08) !important;
+        color: #132238 !important;
+        padding: 5px 9px !important;
+      }
+      .ledger-table td {
+        color: rgba(19, 34, 56, 0.90) !important;
+        border-color: rgba(19, 34, 56, 0.16) !important;
+        padding: 4.5px 9px !important;
+      }
+      .ledger-table td.col-date, .ledger-table td.col-title {
+        color: #132238 !important;
+      }
+      .ledger-submeta {
+        color: rgba(19, 34, 56, 0.65) !important;
+      }
+      .ledger-submeta.is-sup, .edge-rep {
+        background: #9E1B32 !important;
+        color: #F7F4EC !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .edge-ref { color: #132238 !important; font-weight: 700; }
+      .pillars-grid {
+        grid-template-columns: repeat(3, 1fr) !important;
+        gap: 12px !important;
+        padding: 4px 0 12px !important;
+        break-inside: avoid;
+      }
+      .pillar-card {
+        background: #F7F4EC !important;
+        border: 1px solid rgba(19, 34, 56, 0.22) !important;
+        border-top: 2px solid #C59536 !important;
+        padding: 11px 12px !important;
+      }
+      .exit-bar {
+        background: #F7F4EC !important;
+        border: 1px solid rgba(19, 34, 56, 0.22) !important;
+        border-top: 3px solid #C59536 !important;
+        padding: 12px 15px !important;
+        margin-bottom: 14px !important;
+        break-inside: avoid;
+      }
+      footer {
+        break-inside: avoid;
+      }
+      .footer-inner {
+        padding: 14px 20px 16px !important;
+      }
+    }
+
+    /* Companion Comic Plate (Hidden in Print) */
+    .graph-companion {
+      margin-top: 28px;
+      padding: 6px 0 26px;
+      text-align: center;
+    }
+
+    .graph-companion-plate {
+      max-width: 760px;
+      margin: 0 auto;
+      background: #FFFFFF;
+      border: 1px solid rgba(19, 34, 56, 0.16);
+      border-radius: 3px;
+      padding: 10px;
+      box-shadow: 0 8px 24px rgba(19, 34, 56, 0.08);
+    }
+
+    .graph-companion-plate a {
+      display: block;
+    }
+
+    .graph-companion-plate img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .graph-companion-caption {
+      margin-top: 12px;
+      font-family: var(--serif);
+      font-size: 0.96rem;
+      color: var(--ink-muted);
+    }
+
+    .graph-companion-caption a {
+      color: var(--navy);
+      font-weight: 600;
+      text-decoration: underline;
+      text-decoration-color: var(--gold);
+      text-underline-offset: 3px;
+      margin-left: 4px;
+    }
+
+    .graph-companion-caption a:hover {
+      color: var(--gules);
+      text-decoration-color: var(--gules);
+    }
+
+    @media screen and (max-width: 760px) {
+      .graph-companion { padding: 4px 0 20px; }
+      .graph-companion-plate { padding: 7px; }
+      .graph-companion-caption { font-size: 0.9rem; }
+    }
+
+    /* Canonical Institutional Site Footer (Pixel-Locked Across All Pages) */
+    .site-footer {
+      background: #132238;
+      color: #D7D0C2;
+      border-top: 3px solid #C59536;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.5;
+      margin-top: 0;
+    }
+
+    .site-footer-inner {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 32px 24px 28px;
+    }
+
+    .site-footer-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding-bottom: 18px;
+      border-bottom: 1px solid rgba(247, 244, 236, 0.16);
+    }
+
+    .site-footer-brand-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .site-footer-stand {
+      height: 52px;
+      width: auto;
+      flex: 0 0 auto;
+      display: block;
+    }
+
+    .site-footer-brand {
+      font-family: Georgia, "Palatino Linotype", "Book Antiqua", "Times New Roman", serif;
+      font-size: 15.4px;
+      letter-spacing: 0.12em;
+      color: #F7F4EC;
+    }
+
+    .site-footer-brand .diamond {
+      color: #9E1B32;
+      margin: 0 8px;
+    }
+
+    .site-footer-motto {
+      font-family: Georgia, "Palatino Linotype", "Book Antiqua", "Times New Roman", serif;
+      font-style: italic;
+      color: #E5C98B;
+      font-size: 15px;
+    }
+
+    .site-footer-bottom {
+      padding-top: 16px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px 24px;
+      flex-wrap: wrap;
+      font-size: 13.1px;
+      color: #B4BECE;
+    }
+
+    .site-footer-links {
+      display: flex;
+      gap: 10px 16px;
+      flex-wrap: wrap;
+    }
+
+    .site-footer-links a {
+      color: #E4D8C1;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .site-footer-links a:hover,
+    .site-footer-links a[aria-current="page"] {
+      color: #E5C98B;
+      text-decoration: underline;
+      text-decoration-color: #C59536;
+      text-underline-offset: 3px;
+    }
+
+    @media screen and (max-width: 760px) {
+      .site-footer-inner { padding: 26px 16px 24px; }
+      .site-footer-stand { height: 44px; }
+      .site-footer-brand { font-size: 14px; }
+      .site-footer-motto { font-size: 14px; }
+      .site-footer-links { gap: 8px 14px; }
+    }
+    .site-footer { margin-top: auto; }
+    @media print {
+      .graph-companion { display: none !important; }
+      .site-footer { background: #132238 !important; color: #F7F4EC !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; break-inside: avoid; }
+      .site-footer-inner { padding: 14px 20px 16px !important; }
+    }
+  </style>
+  <noscript><style>.ledger-section { display: block; padding: 2px 0 26px; }</style></noscript>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand-mini" href="/">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" aria-hidden="true">
+          <circle cx="500" cy="500" r="478" fill="#C59536"/>
+          <circle cx="500" cy="500" r="464" fill="#132238"/>
+          <circle cx="500" cy="500" r="420" fill="#F7F4EC"/>
+          <circle cx="500" cy="500" r="342" fill="none" stroke="#C59536" stroke-width="14"/>
+          <polygon points="119,474 145,500 119,526 93,500" fill="#9E1B32"/>
+          <polygon points="881,474 907,500 881,526 855,500" fill="#9E1B32"/>
+          <g transform="translate(-26, 12)">
+            <path fill="none" stroke="#132238" stroke-width="26" stroke-linecap="round" stroke-linejoin="round" d="M 340,492 C 332,442 296,422 268,432 C 238,443 234,484 252,516 C 268,544 300,556 334,562"/>
+            <path fill="#132238" d="M 378,618 C 340,596 318,560 318,522 C 318,494 342,474 374,462 C 394,442 436,432 480,432 C 524,432 560,444 578,464 C 608,482 634,492 664,488 C 688,485 712,480 732,484 C 748,487 756,496 753,507 C 749,522 730,536 704,547 C 672,561 638,568 614,586 C 596,600 580,614 558,622 C 528,632 496,635 466,635 C 430,635 400,630 378,618 Z"/>
+            <path fill="#132238" d="M 382,625 C 406,642 440,648 474,648 C 510,648 544,642 566,626 L 572,646 C 548,666 512,674 474,674 C 436,674 400,666 374,646 Z"/>
+            <path d="M 382,621 Q 474,646 565,622" fill="none" stroke="#F7F4EC" stroke-width="9" stroke-linecap="round"/>
+            <ellipse cx="474" cy="466" rx="64" ry="20" fill="none" stroke="#F7F4EC" stroke-width="9"/>
+            <path d="M 388,474 C 402,502 438,512 474,512 C 510,512 546,502 560,474" fill="none" stroke="#F7F4EC" stroke-width="8.5" stroke-linecap="round"/>
+            <path d="M 332,522 C 362,554 422,567 482,566 C 546,565 598,546 654,522" fill="none" stroke="#F7F4EC" stroke-width="9" stroke-linecap="round"/>
+            <path d="M 678,496 C 696,508 724,508 742,498" fill="none" stroke="#F7F4EC" stroke-width="8" stroke-linecap="round"/>
+            <g transform="translate(0, -4)">
+              <path fill="#C59536" d="M 708,342 C 708,342 752,394 752,432 C 752,462 732,482 708,492 C 684,482 664,462 664,432 C 664,394 708,342 708,342 Z"/>
+              <path fill="#9E1B32" d="M 708,392 C 708,392 730,422 730,446 C 730,464 719,478 708,492 C 697,478 686,464 686,446 C 686,422 708,392 708,392 Z"/>
+              <g stroke="#C59536" stroke-width="13" stroke-linecap="round">
+                <line x1="708" y1="316" x2="708" y2="288"/>
+                <line x1="664" y1="352" x2="646" y2="334"/>
+                <line x1="752" y1="352" x2="770" y2="334"/>
+                <line x1="646" y1="416" x2="620" y2="416"/>
+                <line x1="770" y1="416" x2="796" y2="416"/>
+              </g>
+            </g>
+          </g>
+        </svg>
+        <span class="brand-mini-name">Wary Engine</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="/install/">Install</a>
+        <a href="/how-it-works/">How It Works</a>
+        <a href="/security/">Security</a>
+        <a href="https://github.com/wary-engine/wary-engine">GitHub</a>
+        <a href="https://pypi.org/project/wary-engine/">PyPI</a>
+      </nav>
+    </div>
+  </header>
+  <div class="topbar-gules"></div>
+
+  <main>
+    <div class="obs-band">
+      <div class="wrap">
+        <section class="obs-header" aria-label="Temporal memory observatory header">
+        <div class="obs-header-copy">
+          <div class="eyebrow"><span class="diamond">&#9670;</span><span>Temporal Observatory &middot; Ordered by valid_at</span></div>
+          <h1 class="obs-title">Watch decisions evolve without erasing history.</h1>
+          <p class="obs-sub">
+            Eight captured decisions across Claude, Antigravity, and Gemini, ordered along <code>Z</code>. Scrub time or click any node to inspect its verbatim receipt.
+          </p>
+        </div>
+      </section>
+
+      <!-- Interactive 3D Temporal Observatory -->
+      <section class="obs-frame" aria-label="Interactive 3D temporal memory graph">
+
+        <div class="obs-controls">
+          <div class="time-group">
+            <div class="transport-btns">
+              <button type="button" class="ctrl-btn" id="btn-step-prev" aria-label="Previous date">&larr;</button>
+              <button type="button" class="ctrl-btn is-play" id="btn-play" aria-label="Play timeline progression">&#9654; Play</button>
+              <button type="button" class="ctrl-btn" id="btn-step-next" aria-label="Next date">&rarr;</button>
+            </div>
+            <div class="scrubber-wrap">
+              <label class="scrubber-label" for="time-slider">Through</label>
+              <input class="time-slider" id="time-slider" type="range" min="0" max="7" step="1" value="7" aria-label="Scrub graph state through event" aria-valuetext="2026-11-27T14:42Z (Nov 27: Gules flame core)">
+              <span class="date-pill" id="time-date-pill">2026-11-27 14:42Z</span>
+            </div>
+          </div>
+
+          <div class="view-group">
+            <div class="legend" aria-hidden="true">
+              <span class="leg"><span class="leg-dot sup"></span>Superseded</span>
+              <span class="leg"><span class="leg-line rep"></span>replaces</span>
+              <span class="leg"><span class="leg-line ref"></span>refines</span>
+            </div>
+            <div class="view-presets" role="group" aria-label="Camera angle presets">
+              <button type="button" class="ctrl-btn is-active" id="view-iso" aria-pressed="true">3D</button>
+              <button type="button" class="ctrl-btn" id="view-top" aria-pressed="false">Top-Down</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="obs-split">
+          <div class="stage-well">
+            <div class="stage-window">
+              <div class="stage-chrome-top">
+                <span class="stage-count"><span class="chrome-diamond" aria-hidden="true">&#9670;</span><span id="stage-count">8 / 8 RECORDS &middot; 1 SUPERSEDED</span></span>
+                <span id="stage-axis-readout">TIMELINE: 2026-09-17 &rarr; 2026-11-27</span>
+              </div>
+              <div class="stage-col" id="graph-stage">
+                <canvas id="graph-3d-canvas" aria-label="Interactive 3D temporal memory graph"></canvas>
+              </div>
+              <div class="stage-chrome-foot">
+                <span id="stage-hint-txt">Drag to orbit &middot; Click any node or label &middot; &larr;/&rarr; scrub dates &middot; Space play</span>
+                <span class="stage-mode-tag">Read-Only Subgraph</span>
+              </div>
+            </div>
+          </div>
+
+          <aside class="inspector" id="inspector-panel" aria-label="Selected record provenance inspector" aria-live="polite">
+            <div class="inspector-body">
+              <div class="ni-top">
+                <span class="ni-kind" id="ni-kind">DECISION</span>
+                <span class="ni-status" id="ni-status">CURRENT</span>
+              </div>
+              <h2 class="ni-title" id="ni-title">Use model bounding coordinates for deterministic extraction</h2>
+              <div class="ni-meta-line" id="ni-meta">2026-11-04 14:39Z &middot; claude-code (msg 16) &middot; <span class="ni-ep">ep:cd5307c8</span></div>
+              <div class="ni-quote-box">
+                <div class="ni-quote-lbl" id="ni-quote-lbl">Quote</div>
+                <p class="ni-quote-text" id="ni-quote">&ldquo;Instead of asking an LLM to extract verbatim quotes, can it give bounding instructions to a deterministic extraction step?&rdquo;</p>
+              </div>
+              <div class="ni-lineage">
+                <div class="ni-lineage-lbl" id="ni-lineage-lbl">Chain &middot; 3 Hops</div>
+                <div class="lineage-links" id="ni-lineage">
+                  <div class="chain-timeline">
+                    <div class="tl-step"><span class="tl-dot"></span><span class="tl-date">Sep 17</span><span class="tl-label">Verify quotes in code</span></div>
+                    <div class="tl-step"><span class="tl-dot"></span><span class="tl-date">Sep 17</span><span class="tl-label">Preserve user input</span></div>
+                    <div class="tl-step"><span class="tl-dot"></span><span class="tl-date">Oct 22</span><span class="tl-label">Never hide evidence</span></div>
+                    <div class="tl-step is-current"><span class="tl-dot"></span><span class="tl-date">Nov 04</span><span class="tl-label">Bounding spans in code</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="inspector-foot">
+              <button type="button" class="ctrl-btn" id="ni-prev">&larr; Prev</button>
+              <span class="step-counter" id="ni-counter">Record 4 of 8</span>
+              <button type="button" class="ctrl-btn" id="ni-next">Next &rarr;</button>
+            </div>
+          </aside>
+        </div>
+      </section>
+      </div>
+    </div>
+
+    <div class="reading-band">
+      <div class="wrap">
+        <!-- Print & No-JS Chronological Decision Ledger (hidden on interactive screen) -->
+      <section class="ledger-section" aria-label="Chronological decision ledger">
+        <div class="ledger-card">
+          <div class="ledger-heading">Chronological Ledger: All 8 Captured Records</div>
+          <div class="ledger-table-wrap">
+            <table class="ledger-table">
+              <thead>
+                <tr>
+                  <th>Valid At (UTC)</th>
+                  <th>Record &amp; Episode ID</th>
+                  <th>Verbatim Source Quote</th>
+                  <th>Graph Edge</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-node="k0">
+                  <td class="col-date">2026-09-17T13:24Z</td>
+                  <td class="col-title">Verify quotes in code<br><span class="ledger-submeta">CORRECTION &middot; claude-web msg 27 &middot; ep:daaa8a6d</span></td>
+                  <td class="col-quote">&ldquo;You&rsquo;re telling me An AI with access to code can&rsquo;t perform a substring search?&rdquo;</td>
+                  <td class="col-edge"><span class="edge-ref">about &rarr; Wary Engine</span></td>
+                </tr>
+                <tr data-node="k1">
+                  <td class="col-date">2026-09-17T13:26Z</td>
+                  <td class="col-title">Preserve user input verbatim<br><span class="ledger-submeta">PRINCIPLE &middot; claude-web msg 29 &middot; ep:7535264f</span></td>
+                  <td class="col-quote">&ldquo;There&rsquo;s a prime directive for you, fidelity, anti scheming, simplicity, call it what you will, my input must be preserved&rdquo;</td>
+                  <td class="col-edge"><span class="edge-ref">refines &rarr; 2026-09-17 13:24Z<br>about &rarr; Wary Engine</span></td>
+                </tr>
+                <tr data-node="k2">
+                  <td class="col-date">2026-10-22T20:42Z</td>
+                  <td class="col-title">Never hide broken evidence<br><span class="ledger-submeta">CORRECTION &middot; claude-code &middot; ep:60a3247d</span></td>
+                  <td class="col-quote">&ldquo;Me seeing that showed us a bug. Hiding it isn&rsquo;t a fix.  Why does evidence exist? is it doing its job? thats the question&rdquo;</td>
+                  <td class="col-edge"><span class="edge-ref">refines &rarr; 2026-09-17 13:26Z<br>about &rarr; Wary Engine</span></td>
+                </tr>
+                <tr data-node="k3">
+                  <td class="col-date">2026-11-04T14:39Z</td>
+                  <td class="col-title">Bounding spans for deterministic code<br><span class="ledger-submeta">DECISION &middot; claude-code msg 16 &middot; ep:cd5307c8</span></td>
+                  <td class="col-quote">&ldquo;Instead of asking an LLM to extract verbatim quotes, can it give bounding instructions to a deterministic extraction step?&rdquo;</td>
+                  <td class="col-edge"><span class="edge-ref">refines &rarr; 2026-10-22 20:42Z<br>refines &rarr; 2026-09-17 13:24Z<br>about &rarr; Wary Engine</span></td>
+                </tr>
+                <tr data-node="k4">
+                  <td class="col-date">2026-11-25T03:36Z</td>
+                  <td class="col-title">Initial collegiate oil lamp draft<br><span class="ledger-submeta is-sup">DRAFT &middot; antigravity &middot; SUPERSEDED 2026-11-26 &middot; ep:8409a549</span></td>
+                  <td class="col-quote">&ldquo;He can be mascot but proper logo should be the classic collegiate style oil lamp&rdquo;</td>
+                  <td class="col-edge"><span class="edge-rep">replaced by 2026-11-26</span><br><span class="edge-ref">about &rarr; Wary Engine</span></td>
+                </tr>
+                <tr data-node="k5">
+                  <td class="col-date">2026-11-26T16:02Z</td>
+                  <td class="col-title">Herodian oil lamp &amp; golden ratio<br><span class="ledger-submeta">DECISION &middot; antigravity msg 37 &middot; ep:b37e69b2</span></td>
+                  <td class="col-quote">&ldquo;I want it to be a herodian oil lamp, and the ratio of lamp to table to be the golden ratio&rdquo;</td>
+                  <td class="col-edge"><span class="edge-rep">replaces &rarr; 2026-11-25</span><br><span class="edge-ref">about &rarr; Wary Engine</span></td>
+                </tr>
+                <tr data-node="k6">
+                  <td class="col-date">2026-11-26T22:04Z</td>
+                  <td class="col-title">Add Heraldic Gules accent<br><span class="ledger-submeta">DECISION &middot; gemini-web msg 3 &middot; ep:e6667190</span></td>
+                  <td class="col-quote">&ldquo;Integrate gules as an accent color. And make the lamp more of a herodian lamp.&rdquo;</td>
+                  <td class="col-edge"><span class="edge-ref">refines &rarr; 2026-11-26 16:02Z<br>about &rarr; Wary Engine</span></td>
+                </tr>
+                <tr data-node="k7">
+                  <td class="col-date">2026-11-27T14:42Z</td>
+                  <td class="col-title">Always keep Gules flame core<br><span class="ledger-submeta">CORRECTION &middot; antigravity msg 75 &middot; ep:a9fd57c1</span></td>
+                  <td class="col-quote">&ldquo;Looks good, but i want the gules core of the flame always.&rdquo;</td>
+                  <td class="col-edge"><span class="edge-ref">refines &rarr; 2026-11-26 22:04Z<br>about &rarr; Wary Engine</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Three Concise Reading Pillars: What Is a Node & Why a Graph -->
+      <section class="pillars-grid" aria-label="What is a graph and what constitutes a node">
+        <article class="pillar-card">
+          <div class="pillar-kicker">01 &middot; What Is a Node?</div>
+          <h3>Projects, tools, decisions, and quotes</h3>
+          <p>A graph stores two kinds of nodes: the things you work on (projects, people, tools) and the records pulled from your chats (decisions, corrections, principles, proposals). Each record stays pinned to the exact transcript quote (<code>ep:*</code>) it came from.</p>
+        </article>
+        <article class="pillar-card">
+          <div class="pillar-kicker">02 &middot; What Are the Edges?</div>
+          <h3>Typed links that evolve over time</h3>
+          <p>Edges connect records to what they govern (<code>about</code>) and to each other as your thinking changes (<code>replaces</code>, <code>refines</code>, <code>suspends</code>). Scrub back to Nov 25 above to see the draft that governed before Nov 26 replaced it (<a href="/comics/#supersession">Strip 04</a>).</p>
+        </article>
+        <article class="pillar-card">
+          <div class="pillar-kicker">03 &middot; Why a Graph?</div>
+          <h3>Walk history instead of grepping text</h3>
+          <p>Flat search ranks an October rule and a November reversal side by side as competing chunks of text. A graph lets your AI follow the links along time to see what still stands, what was retired, and why.</p>
+        </article>
+      </section>
+
+      <aside class="graph-companion" aria-label="Without Wary / With Wary Strip 04: Explicit supersession">
+        <figure class="graph-companion-plate">
+          <a href="/comics/#supersession">
+            <img src="/assets/wary-strip-04-supersession.jpg?v=2" width="1200" height="675" loading="lazy" alt="Without Wary / With Wary Strip 04: Are we still doing that? Not since October.">
+          </a>
+        </figure>
+        <p class="graph-companion-caption">
+          When a decision changes, the old one stays on file, stamped superseded. <a href="/comics/#supersession">Read the comics &rarr;</a>
+        </p>
+      </aside>
+
+      <nav class="next-band" aria-label="Continue exploring">
+        <div class="next-eyebrow"><span class="diamond" aria-hidden="true">&#9670;</span>Continue Exploring</div>
+        <div class="next-grid">
+          <a class="next-card" href="/security/">
+            <div class="next-card-title"><span>Security &amp; Scrubbing</span><span class="next-arrow" aria-hidden="true">&rarr;</span></div>
+            <p class="next-card-desc">See how owner-defined local rules mask client names and project codes in code.</p>
+          </a>
+          <a class="next-card" href="/quick-reference/">
+            <div class="next-card-title"><span>One-Page Quick Reference</span><span class="next-arrow" aria-hidden="true">&rarr;</span></div>
+            <p class="next-card-desc">Printable sheet of daily slash commands, background hooks, and BYOM options.</p>
+          </a>
+          <a class="next-card" href="/privacy/">
+            <div class="next-card-title"><span>Privacy &amp; Zero Telemetry</span><span class="next-arrow" aria-hidden="true">&rarr;</span></div>
+            <p class="next-card-desc">Review what the package never sends and what this static site counts in aggregate.</p>
+          </a>
+        </div>
+      </nav>
+
+      <!-- Conversion Exit -->
+      <section class="exit-bar" aria-label="Install Wary Engine">
+        <div class="exit-copy">
+          <div class="exit-eyebrow">Your Graph Lives On Your Computer</div>
+          <h2 class="exit-title">Build your own private memory across AI tools.</h2>
+          <p class="exit-sub">Free and open source on Mac, Windows, and Linux. Zero cloud account.</p>
+        </div>
+        <div class="exit-actions">
+          <a class="btn-primary" href="/install/">Install Wary Engine</a>
+          <a class="btn-outline" href="https://github.com/wary-engine/wary-engine/releases">Download Release</a>
+        </div>
+      </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="site-footer-top">
+        <div class="site-footer-brand-wrap">
+          <img class="site-footer-stand" src="/assets/wary-lamp-stand-dark.svg" width="45" height="52" alt="Wary Engine Lamp-on-Stand">
+          <div class="site-footer-brand">WARY ENGINE<span class="diamond">&#9670;</span>One Private Memory Across Your AI Tools</div>
+        </div>
+        <div class="site-footer-motto">Be wary, wary careful. We&rsquo;re working with AI.</div>
+      </div>
+      <div class="site-footer-bottom">
+        <div>
+          Copyright 2026 Wary Engine. Released under the Apache License, Version 2.0.<br>
+          &ldquo;Wary Engine&rdquo; and the Herodian oil-lamp marks are trademarks of the copyright holder.
+        </div>
+        <div class="site-footer-links">
+          <a href="/">Home</a>
+          <a href="/install/">Install</a>
+          <a href="/how-it-works/">How It Works</a>
+          <a href="/graph/" aria-current="page">Graph</a>
+          <a href="/quick-reference/">Quick Reference</a>
+          <a href="/comics/">Comics</a>
+          <a href="/security/">Security</a>
+          <a href="/privacy/">Privacy</a>
+          <a href="https://github.com/wary-engine/wary-engine">GitHub</a>
+          <a href="https://pypi.org/project/wary-engine/">PyPI</a>
+          <a href="https://x.com/WaryEngine">X</a>
+          <a href="https://github.com/sponsors/m-mack">Sponsor</a>
+          <a href="mailto:hello@waryengine.com">hello@waryengine.com</a>
+          <a href="mailto:security@waryengine.com">security@waryengine.com</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+  (function () {
+    "use strict";
+
+    var motionQuery = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
+    function isReducedMotion() {
+      return !!(motionQuery && motionQuery.matches);
+    }
+
+    var canvas = document.getElementById("graph-3d-canvas");
+    var stage = document.getElementById("graph-stage");
+    var slider = document.getElementById("time-slider");
+    var datePill = document.getElementById("time-date-pill");
+    var stageCount = document.getElementById("stage-count");
+    var axisReadout = document.getElementById("stage-axis-readout");
+
+    var btnPrev = document.getElementById("btn-step-prev");
+    var btnNext = document.getElementById("btn-step-next");
+    var btnPlay = document.getElementById("btn-play");
+    var btnIso = document.getElementById("view-iso");
+    var btnTop = document.getElementById("view-top");
+
+    var niKind = document.getElementById("ni-kind");
+    var niStatus = document.getElementById("ni-status");
+    var niTitle = document.getElementById("ni-title");
+    var niMeta = document.getElementById("ni-meta");
+    var niQuoteLbl = document.getElementById("ni-quote-lbl");
+    var niQuote = document.getElementById("ni-quote");
+    var niLineageLbl = document.getElementById("ni-lineage-lbl");
+    var niLineage = document.getElementById("ni-lineage");
+    var niPrev = document.getElementById("ni-prev");
+    var niNext = document.getElementById("ni-next");
+    var niCounter = document.getElementById("ni-counter");
+
+    if (!canvas || !canvas.getContext) return;
+    var ctx = canvas.getContext("2d");
+
+    // 8 ingested Neo4j ep:* episodes forming two 4-node multi-hop chains + 1 canonical Wary Engine project hub
+    var HUB_NODE = {
+      id: "hub", step: -1, date: "2026-11-27", iso: "2026-09-17 \u2192 2026-11-27", kind: "PROJECT HUB",
+      short: "Wary Engine", shortMob: "Wary",
+      title: "Wary Engine (Canonical Project Entity)",
+      source: "local graph database", span: "entity:47ca4f75 \u00b7 hub",
+      quote: "Canonical project hub anchoring both multi-hop decision chains in this subgraph.",
+      isHub: true,
+      x: 0.00, y: 0.08, z: 0.00
+    };
+
+    var RECORDS = [
+      {
+        id: "k0", step: 0, date: "2026-09-17", iso: "2026-09-17T13:24Z", kind: "CORRECTION",
+        short: "Verify quotes in code", shortMob: "Verify",
+        title: "Verify exact source wording in code",
+        source: "claude-web (msg 27)", span: "ep:daaa8a6d \u00b7 exact",
+        quote: "\u201cYou\u2019re telling me An AI with access to code can\u2019t perform a substring search?\u201d",
+        chain: "evidence",
+        x: -1.48, y: 0.56, z: -1.48
+      },
+      {
+        id: "k1", step: 1, date: "2026-09-17", iso: "2026-09-17T13:26Z", kind: "PRINCIPLE",
+        short: "Preserve user input", shortMob: "Preserve",
+        title: "Preserve user input verbatim",
+        source: "claude-web (msg 29)", span: "ep:7535264f \u00b7 exact",
+        quote: "\u201cThere\u2019s a prime directive for you, fidelity, anti scheming, simplicity, call it what you will, my input must be preserved\u201d",
+        chain: "evidence",
+        x: -0.46, y: 1.08, z: -1.18
+      },
+      {
+        id: "k2", step: 2, date: "2026-10-22", iso: "2026-10-22T20:42Z", kind: "CORRECTION",
+        short: "Never hide evidence", shortMob: "Evidence",
+        title: "Keep broken evidence visible to expose bugs",
+        source: "claude-code", span: "ep:60a3247d \u00b7 exact",
+        quote: "\u201cMe seeing that showed us a bug. Hiding it isn\u2019t a fix.  Why does evidence exist? is it doing its job? thats the question\u201d",
+        chain: "evidence",
+        x: 0.62, y: 1.00, z: -0.68
+      },
+      {
+        id: "k3", step: 3, date: "2026-11-04", iso: "2026-11-04T14:39Z", kind: "DECISION",
+        short: "Bounding spans in code", shortMob: "Spans",
+        title: "Use model bounding coordinates for deterministic extraction",
+        source: "claude-code (msg 16)", span: "ep:cd5307c8 \u00b7 exact",
+        quote: "\u201cInstead of asking an LLM to extract verbatim quotes, can it give bounding instructions to a deterministic extraction step?\u201d",
+        chain: "evidence",
+        x: 1.56, y: 0.52, z: -0.14
+      },
+      {
+        id: "k4", step: 4, date: "2026-11-25", iso: "2026-11-25T03:36Z", kind: "DRAFT",
+        short: "Nov 25: Collegiate lamp", shortMob: "Collegiate",
+        title: "Initial collegiate oil lamp draft",
+        source: "antigravity", span: "ep:8409a549 \u00b7 exact",
+        quote: "\u201cHe can be mascot but proper logo should be the classic collegiate style oil lamp\u201d",
+        supersededAt: 5,
+        featuredPair: true,
+        chain: "brand",
+        x: -1.44, y: -0.26, z: 0.14
+      },
+      {
+        id: "k5", step: 5, date: "2026-11-26", iso: "2026-11-26T16:02Z", kind: "DECISION",
+        short: "Nov 26: Herodian lamp", shortMob: "Herodian",
+        title: "Herodian oil lamp & golden ratio",
+        source: "antigravity (msg 37)", span: "ep:b37e69b2 \u00b7 exact",
+        quote: "\u201cI want it to be a herodian oil lamp, and the ratio of lamp to table to be the golden ratio\u201d",
+        featuredPair: true,
+        chain: "brand",
+        x: -0.44, y: -0.64, z: 0.56
+      },
+      {
+        id: "k6", step: 6, date: "2026-11-26", iso: "2026-11-26T22:04Z", kind: "DECISION",
+        short: "Nov 26: Add Gules accent", shortMob: "Gules",
+        title: "Add Heraldic Gules & refine Herodian form",
+        source: "gemini-web (msg 3)", span: "ep:e6667190 \u00b7 exact",
+        quote: "\u201cIntegrate gules as an accent color. And make the lamp more of a herodian lamp.\u201d",
+        featuredPair: true,
+        chain: "brand",
+        x: 0.56, y: -0.58, z: 0.96
+      },
+      {
+        id: "k7", step: 7, date: "2026-11-27", iso: "2026-11-27T14:42Z", kind: "CORRECTION",
+        short: "Nov 27: Gules flame core", shortMob: "Flame core",
+        title: "Always keep the Gules flame core",
+        source: "antigravity (msg 75)", span: "ep:a9fd57c1 \u00b7 exact",
+        quote: "\u201cLooks good, but i want the gules core of the flame always.\u201d",
+        featuredPair: true,
+        chain: "brand",
+        x: 1.48, y: -0.18, z: 1.30
+      }
+    ];
+
+    var ALL_NODES = [HUB_NODE].concat(RECORDS);
+
+    // Two 4-node (3-hop) multi-hop chains anchored to Wary Engine hub:
+    // Chain 1 (Evidence): k0 <- k1 <- k2 <- k3 (plus DAG convergence k3 -> k0)
+    // Chain 2 (Brand):    k4 <-[replaces]- k5 <-[refines]- k6 <-[refines]- k7
+    var EDGES = [
+      { from: "k1", to: "k0", type: "refines",  label: "refines",  atStep: 1 },
+      { from: "k2", to: "k1", type: "refines",  label: "refines",  atStep: 2 },
+      { from: "k3", to: "k2", type: "refines",  label: "refines",  atStep: 3 },
+      { from: "k3", to: "k0", type: "refines",  label: "refines",  atStep: 3, isChord: true },
+      { from: "k5", to: "k4", type: "replaces", label: "replaces", atStep: 5 },
+      { from: "k6", to: "k5", type: "refines",  label: "refines",  atStep: 6 },
+      { from: "k7", to: "k6", type: "refines",  label: "refines",  atStep: 7 },
+      { from: "k0", to: "hub", type: "about",   label: "about",    atStep: 0 },
+      { from: "k1", to: "hub", type: "about",   label: "about",    atStep: 1 },
+      { from: "k2", to: "hub", type: "about",   label: "about",    atStep: 2 },
+      { from: "k3", to: "hub", type: "about",   label: "about",    atStep: 3 },
+      { from: "k4", to: "hub", type: "about",   label: "about",    atStep: 4 },
+      { from: "k5", to: "hub", type: "about",   label: "about",    atStep: 5 },
+      { from: "k6", to: "hub", type: "about",   label: "about",    atStep: 6 },
+      { from: "k7", to: "hub", type: "about",   label: "about",    atStep: 7 }
+    ];
+
+    var W = 0, H = 0, dpr = 1;
+    var yaw = -0.32, pitch = 0.21;
+    var targetYaw = -0.32, targetPitch = 0.21;
+    var cutoffStep = 7;
+    var selectedId = "k3";
+    var hoveredId = null;
+    var projected = [];
+    var labelHits = [];
+    var playTimer = null;
+    var animFrame = null;
+
+    function isSuperseded(rec, step) {
+      return typeof rec.supersededAt === "number" && step >= rec.supersededAt;
+    }
+
+    function getById(id) {
+      for (var i = 0; i < ALL_NODES.length; i++) if (ALL_NODES[i].id === id) return ALL_NODES[i];
+      return RECORDS[0];
+    }
+
+    // Collect full multi-hop connected lineage (replaces/refines only, excluding hub)
+    function getMultiHopChainIds(startId, step) {
+      var visited = {};
+      if (!startId || startId === "hub") return visited;
+      var queue = [startId];
+      visited[startId] = true;
+      while (queue.length) {
+        var curr = queue.shift();
+        for (var i = 0; i < EDGES.length; i++) {
+          var e = EDGES[i];
+          if (e.atStep > step || e.type === "about") continue;
+          if (e.from === curr && !visited[e.to] && getById(e.to).step <= step) {
+            visited[e.to] = true;
+            queue.push(e.to);
+          } else if (e.to === curr && !visited[e.from] && getById(e.from).step <= step) {
+            visited[e.from] = true;
+            queue.push(e.from);
+          }
+        }
+      }
+      return visited;
+    }
+
+    function updateStatusCounts() {
+      var visible = 0, supCount = 0;
+      for (var i = 0; i < RECORDS.length; i++) {
+        if (RECORDS[i].step <= cutoffStep) {
+          visible++;
+          if (isSuperseded(RECORDS[i], cutoffStep)) supCount++;
+        }
+      }
+      var activeRec = RECORDS[cutoffStep];
+      datePill.textContent = activeRec.iso.replace("T", " ");
+      slider.setAttribute("aria-valuetext", activeRec.iso + " (" + activeRec.short + ")");
+      stageCount.textContent = visible + " / " + RECORDS.length + " RECORDS \u00b7 " + supCount + " SUPERSEDED";
+      axisReadout.textContent = "TIMELINE: 2026-09-17 \u2192 " + activeRec.date;
+      btnPrev.disabled = cutoffStep <= 0;
+      btnNext.disabled = cutoffStep >= RECORDS.length - 1;
+    }
+
+    function updateInspector(id) {
+      var rec = getById(id);
+      if (rec.step > cutoffStep) rec = RECORDS[cutoffStep];
+      selectedId = rec.id;
+      var sup = isSuperseded(rec, cutoffStep);
+
+      niKind.textContent = rec.kind;
+      niStatus.textContent = rec.isHub ? "PROJECT HUB" : (sup ? "SUPERSEDED" : "CURRENT");
+      niStatus.className = "ni-status" + (sup ? " is-superseded" : "");
+      niTitle.textContent = rec.title;
+      var epId = rec.span.split(" ")[0];
+      niMeta.innerHTML = rec.iso.replace("T", " ") + " &middot; " + rec.source + ' &middot; <span class="ni-ep">' + epId + "</span>";
+      if (niQuoteLbl) niQuoteLbl.textContent = rec.isHub ? "Project Entity" : "Quote";
+      niQuote.textContent = rec.quote;
+
+      var visCount = cutoffStep + 1;
+      niCounter.textContent = rec.isHub ? ("Hub \u00b7 " + visCount + " linked") : ("Record " + (rec.step + 1) + " of " + visCount);
+      niPrev.disabled = rec.isHub ? false : (rec.step <= 0);
+      niNext.disabled = rec.isHub ? false : (rec.step >= cutoffStep);
+
+      var chainMap = getMultiHopChainIds(rec.id, cutoffStep);
+      var chainRecs = RECORDS.filter(function (r) { return r.step <= cutoffStep && chainMap[r.id]; });
+
+      var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+      function shortDate(dateStr) {
+        var parts = dateStr.split("-");
+        if (parts.length < 3) return dateStr;
+        var mIdx = parseInt(parts[1], 10) - 1;
+        return (MONTHS[mIdx] || parts[1]) + " " + parts[2];
+      }
+
+      if (rec.isHub) {
+        if (niLineageLbl) niLineageLbl.textContent = "Linked Records (" + visCount + ")";
+        var hubBtns = RECORDS.filter(function (r) { return r.step <= cutoffStep; }).map(function (r) {
+          var cls = "chain-crumb" + (isSuperseded(r, cutoffStep) ? " is-sup" : "");
+          return '<button type="button" class="' + cls + '" data-hop="' + r.id + '">' + r.short + "</button>";
+        }).join("");
+        niLineage.innerHTML = hubBtns;
+      } else if (chainRecs.length > 1) {
+        var hopCount = chainRecs.length - 1;
+        if (niLineageLbl) niLineageLbl.textContent = "Chain \u00b7 " + hopCount + (hopCount === 1 ? " Hop" : " Hops");
+        var repNext = {};
+        var repPrev = {};
+        for (var ci = 0; ci < chainRecs.length - 1; ci++) {
+          var older = chainRecs[ci], newer = chainRecs[ci + 1];
+          for (var ei = 0; ei < EDGES.length; ei++) {
+            if (EDGES[ei].from === newer.id && EDGES[ei].to === older.id && EDGES[ei].type === "replaces") {
+              repNext[older.id] = true;
+              repPrev[newer.id] = true;
+              break;
+            }
+          }
+        }
+        var rowsHtml = chainRecs.map(function (cr) {
+          var cls = "tl-step"
+            + (cr.id === rec.id ? " is-current" : "")
+            + (isSuperseded(cr, cutoffStep) ? " is-sup" : "")
+            + (repNext[cr.id] ? " is-rep-out" : "")
+            + (repPrev[cr.id] ? " is-rep-in" : "");
+          var cleanLbl = cr.short.replace(/^[A-Z][a-z]{2}\s+\d{1,2}:\s*/, "");
+          var tagHtml = repPrev[cr.id] ? '<span class="tl-tag">replaces</span>' : "";
+          return '<button type="button" class="' + cls + '" data-hop="' + cr.id + '">'
+            + '<span class="tl-dot" aria-hidden="true"></span>'
+            + '<span class="tl-date">' + shortDate(cr.date) + "</span>"
+            + '<span class="tl-label">' + cleanLbl + "</span>"
+            + tagHtml
+            + "</button>";
+        }).join("");
+        niLineage.innerHTML = '<div class="chain-timeline">' + rowsHtml + "</div>";
+      } else {
+        if (niLineageLbl) niLineageLbl.textContent = "Chain";
+        niLineage.innerHTML = '<span style="font-family:var(--mono);font-size:0.70rem;color:rgba(19,34,56,0.62);">No linked hops yet at this date.</span>';
+      }
+
+      Array.prototype.slice.call(niLineage.querySelectorAll("[data-hop]")).forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var nextId = btn.getAttribute("data-hop");
+          var restoreFocus = (document.activeElement === btn);
+          stopPlay();
+          updateInspector(nextId);
+          draw3D();
+          if (restoreFocus) {
+            var nextFocus = niLineage.querySelector(".tl-step.is-current, .chain-crumb.is-current") || niLineage.querySelector("[data-hop]") || niPrev;
+            if (nextFocus && typeof nextFocus.focus === "function") nextFocus.focus();
+          }
+        });
+      });
+    }
+
+    function setPresetButton(activeBtn) {
+      [btnIso, btnTop].forEach(function (b) {
+        var isOn = (b === activeBtn);
+        b.classList.toggle("is-active", isOn);
+        b.setAttribute("aria-pressed", isOn ? "true" : "false");
+      });
+    }
+
+    function project(x, y, z) {
+      var cosY = Math.cos(yaw), sinY = Math.sin(yaw);
+      var cosP = Math.cos(pitch), sinP = Math.sin(pitch);
+
+      var rx = x * cosY - z * sinY;
+      var rz = x * sinY + z * cosY;
+      var ry = y * cosP - rz * sinP;
+      var fz = y * sinP + rz * cosP;
+
+      var topFactor = Math.max(0, Math.min(1, (pitch - 0.55) / 0.55));
+      var narrowFactor = Math.max(0, Math.min(1, (520 - W) / 180));
+      var camDist = 4.9 + topFactor * 0.95 + narrowFactor * (0.55 * (1 - topFactor * 0.85));
+      var scale = (Math.min(W, H) * (1.24 - topFactor * 0.14 - narrowFactor * (0.04 * (1 - topFactor)))) / (camDist - fz);
+      return {
+        sx: W * (0.49 - narrowFactor * 0.03) + rx * scale,
+        sy: H * (0.50 - topFactor * 0.04) - ry * scale,
+        depth: fz,
+        scale: scale
+      };
+    }
+
+    function draw3D() {
+      ctx.clearRect(0, 0, W, H);
+
+      // 1. Subtle Background XYZ Temporal Grid (Gold alpha)
+      ctx.save();
+      var gridY = -1.26;
+      ctx.strokeStyle = "rgba(197, 149, 54, 0.16)";
+      ctx.lineWidth = 1;
+      for (var gx = -1.7; gx <= 1.71; gx += 0.85) {
+        var a = project(gx, gridY, -1.65);
+        var b = project(gx, gridY, 1.65);
+        ctx.beginPath(); ctx.moveTo(a.sx, a.sy); ctx.lineTo(b.sx, b.sy); ctx.stroke();
+      }
+      for (var gz = -1.6; gz <= 1.61; gz += 0.8) {
+        var c = project(-1.7, gridY, gz);
+        var d = project(1.7, gridY, gz);
+        ctx.beginPath(); ctx.moveTo(c.sx, c.sy); ctx.lineTo(d.sx, d.sy); ctx.stroke();
+      }
+
+      var tOld = project(-2.02, gridY, -1.60);
+      var tNew = project(-2.02, gridY, 1.50);
+      ctx.strokeStyle = "rgba(197, 149, 54, 0.55)";
+      ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(tOld.sx, tOld.sy); ctx.lineTo(tNew.sx, tNew.sy); ctx.stroke();
+
+      var isNarrow = W < 620;
+      var axisLabelBoxes = [];
+      ctx.font = "600 9.5px 'JetBrains Mono', 'Cascadia Mono', Consolas, monospace";
+      ctx.fillStyle = "rgba(247, 244, 236, 0.72)";
+      ctx.textAlign = "left";
+      var oldLbl = isNarrow ? "SEP 2026" : "SEP 2026 (OLDER)";
+      var newLbl = isNarrow ? "NOV 2026" : "NOV 2026 (NEWER)";
+      var oldX = Math.max(10, tOld.sx - 10);
+      var oldY = Math.max(18, tOld.sy - 8);
+      var newX = Math.max(10, tNew.sx - 10);
+      var newY = Math.min(H - 12, tNew.sy + 14);
+      ctx.fillText(oldLbl, oldX, oldY);
+      ctx.fillText(newLbl, newX, newY);
+      axisLabelBoxes.push({ x: oldX - 2, y: oldY - 11, w: ctx.measureText(oldLbl).width + 4, h: 14 });
+      axisLabelBoxes.push({ x: newX - 2, y: newY - 11, w: ctx.measureText(newLbl).width + 4, h: 14 });
+      ctx.restore();
+
+      // Project hub + visible records up to cutoffStep
+      var map = {};
+      projected = [];
+      for (var i = 0; i < ALL_NODES.length; i++) {
+        var r = ALL_NODES[i];
+        if (r.step > cutoffStep) continue;
+        var p = project(r.x, r.y, r.z);
+        var item = { rec: r, p: p, sup: isSuperseded(r, cutoffStep) };
+        map[r.id] = item;
+        projected.push(item);
+      }
+
+      // 2. Vertical drop hairlines to temporal floor
+      ctx.save();
+      for (var j = 0; j < projected.length; j++) {
+        var it = projected[j];
+        var fl = project(it.rec.x, gridY, it.rec.z);
+        var activeNode = it.rec.id === selectedId || it.rec.id === hoveredId;
+        ctx.strokeStyle = activeNode ? "rgba(197, 149, 54, 0.52)" : "rgba(247, 244, 236, 0.11)";
+        ctx.setLineDash([2, 4]);
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(it.p.sx, it.p.sy);
+        ctx.lineTo(fl.sx, fl.sy);
+        ctx.stroke();
+      }
+      ctx.setLineDash([]);
+      ctx.restore();
+
+      // 3. Explicit Supersession, Refinement & Hub Edges (multi-hop chain illumination + directional chevrons)
+      var activeChain = getMultiHopChainIds(hoveredId || selectedId, cutoffStep);
+      var edgeLabelBoxes = [];
+      for (var e = 0; e < EDGES.length; e++) {
+        var ed = EDGES[e];
+        if (ed.atStep > cutoffStep) continue;
+        var src = map[ed.from];
+        var dst = map[ed.to];
+        if (!src || !dst) continue;
+
+        var isFocusEdge = (ed.from === selectedId || ed.to === selectedId || ed.from === hoveredId || ed.to === hoveredId);
+        var isRep = ed.type === "replaces";
+        var isAbout = ed.type === "about";
+        var inActiveChain = !isAbout && !!(activeChain[ed.from] && activeChain[ed.to]);
+        var mx = (src.p.sx + dst.p.sx) * 0.5;
+        var curveLift = isRep ? 34 : (isAbout ? 14 : (ed.isChord ? 42 : 24));
+        var my = (src.p.sy + dst.p.sy) * 0.5 - curveLift;
+
+        ctx.save();
+        if (isRep) {
+          // Subtle Ivory under-stroke so Heraldic Gules #9E1B32 reads razor sharp on Oxford Navy #132238
+          ctx.strokeStyle = "rgba(247, 244, 236, 0.28)";
+          ctx.lineWidth = (isFocusEdge || inActiveChain) ? 6 : 4.5;
+          ctx.beginPath();
+          ctx.moveTo(src.p.sx, src.p.sy);
+          ctx.quadraticCurveTo(mx, my, dst.p.sx, dst.p.sy);
+          ctx.stroke();
+        }
+
+        if (isAbout) {
+          ctx.setLineDash([4, 4]);
+          ctx.strokeStyle = isFocusEdge ? "rgba(197, 149, 54, 0.72)" : "rgba(197, 149, 54, 0.20)";
+          ctx.lineWidth = isFocusEdge ? 1.5 : 0.95;
+        } else {
+          ctx.strokeStyle = isRep
+            ? "#9E1B32"
+            : (inActiveChain ? "#C59536" : "rgba(197, 149, 54, 0.58)");
+          ctx.lineWidth = isRep
+            ? ((isFocusEdge || inActiveChain) ? 3.4 : 2.6)
+            : (isFocusEdge ? 2.8 : (inActiveChain ? 2.2 : 1.5));
+        }
+        ctx.beginPath();
+        ctx.moveTo(src.p.sx, src.p.sy);
+        ctx.quadraticCurveTo(mx, my, dst.p.sx, dst.p.sy);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Draw crisp directional arrowhead at midpoint of multi-hop chain edges (from newer -> older target)
+        if (!isAbout) {
+          var tMid = 0.52;
+          var mt = 1 - tMid;
+          var ax = mt * mt * src.p.sx + 2 * mt * tMid * mx + tMid * tMid * dst.p.sx;
+          var ay = mt * mt * src.p.sy + 2 * mt * tMid * my + tMid * tMid * dst.p.sy;
+          var txDir = 2 * mt * (mx - src.p.sx) + 2 * tMid * (dst.p.sx - mx);
+          var tyDir = 2 * mt * (my - src.p.sy) + 2 * tMid * (dst.p.sy - my);
+          var ang = Math.atan2(tyDir, txDir);
+          var headLen = isRep ? 7.5 : 6;
+          ctx.fillStyle = isRep ? "#9E1B32" : (inActiveChain ? "#C59536" : "rgba(197, 149, 54, 0.72)");
+          ctx.beginPath();
+          ctx.moveTo(ax + Math.cos(ang) * headLen, ay + Math.sin(ang) * headLen);
+          ctx.lineTo(ax + Math.cos(ang + 2.45) * headLen, ay + Math.sin(ang + 2.45) * headLen);
+          ctx.lineTo(ax + Math.cos(ang - 2.45) * headLen, ay + Math.sin(ang - 2.45) * headLen);
+          ctx.closePath();
+          if (isRep) {
+            ctx.strokeStyle = "rgba(247, 244, 236, 0.72)";
+            ctx.lineWidth = 1.4;
+            ctx.stroke();
+          }
+          ctx.fill();
+        }
+
+        // Label centerpiece replaces edge and direct focused refines edges (skip long chord tag to keep canvas crisp)
+        var showTag = isRep || (!isAbout && !ed.isChord && isFocusEdge);
+        if (showTag) {
+          ctx.font = "700 9.5px 'JetBrains Mono', 'Cascadia Mono', Consolas, monospace";
+          var tag = isRep ? "REPLACES" : "REFINES";
+          var tagW = ctx.measureText(tag).width + 10;
+          var tagH = 16;
+          var tx = mx - tagW * 0.5;
+          var ty = my - 4;
+          ctx.fillStyle = isRep ? "#9E1B32" : "#132238";
+          ctx.strokeStyle = isRep ? "rgba(247, 244, 236, 0.48)" : "#C59536";
+          ctx.lineWidth = 1;
+          ctx.fillRect(tx, ty, tagW, tagH);
+          ctx.strokeRect(tx, ty, tagW, tagH);
+          ctx.fillStyle = isRep ? "#F7F4EC" : "#C59536";
+          ctx.textAlign = "center";
+          ctx.fillText(tag, mx, my + 7.5);
+          edgeLabelBoxes.push({ x: tx - 3, y: ty - 3, w: tagW + 6, h: tagH + 6 });
+        }
+        ctx.restore();
+      }
+
+      // 4. Depth-sort nodes back-to-front
+      projected.sort(function (a, b) { return a.p.depth - b.p.depth; });
+
+      for (var k = 0; k < projected.length; k++) {
+        var node = projected[k];
+        var sel = node.rec.id === selectedId;
+        var hov = node.rec.id === hoveredId;
+        var isFeat = !!node.rec.featuredPair;
+        var isHub = !!node.rec.isHub;
+        var rSize = Math.max(6.5, Math.min(12.5, node.p.scale * 0.085)) + (sel ? 3 : (hov ? 1.8 : (isHub ? 2.6 : (isFeat ? 1.2 : 0))));
+
+        ctx.save();
+        if (sel || hov || isHub) {
+          var glow = ctx.createRadialGradient(node.p.sx, node.p.sy, 2, node.p.sx, node.p.sy, rSize + 24);
+          glow.addColorStop(0, sel ? "rgba(197, 149, 54, 0.52)" : "rgba(197, 149, 54, 0.28)");
+          glow.addColorStop(1, "rgba(197, 149, 54, 0)");
+          ctx.fillStyle = glow;
+          ctx.beginPath();
+          ctx.arc(node.p.sx, node.p.sy, rSize + 24, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        if (node.sup) {
+          ctx.fillStyle = "rgba(158, 27, 50, 0.30)";
+          ctx.beginPath();
+          ctx.arc(node.p.sx, node.p.sy, rSize, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = sel ? "#F7F4EC" : "rgba(247, 244, 236, 0.74)";
+          ctx.setLineDash([3, 3]);
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.arc(node.p.sx, node.p.sy, rSize + 2, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.setLineDash([]);
+        } else {
+          ctx.fillStyle = isHub ? "#132238" : "#F7F4EC";
+          ctx.beginPath();
+          ctx.arc(node.p.sx, node.p.sy, rSize, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = "#C59536";
+          ctx.lineWidth = sel ? 3 : (isHub ? 2.6 : 1.9);
+          ctx.beginPath();
+          ctx.arc(node.p.sx, node.p.sy, rSize + 3, 0, Math.PI * 2);
+          ctx.stroke();
+
+          if (isHub) {
+            ctx.fillStyle = "#C59536";
+            ctx.beginPath();
+            ctx.arc(node.p.sx, node.p.sy, 4.2, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          if (sel) {
+            ctx.fillStyle = "#9E1B32";
+            ctx.beginPath();
+            ctx.arc(node.p.sx, node.p.sy, 3.6, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+        ctx.restore();
+      }
+
+      // 5. Render clickable pill labels on top (avoiding nodes, axis labels, and edge tags)
+      var placedBoxes = axisLabelBoxes.concat(edgeLabelBoxes);
+      labelHits = [];
+
+      for (var nObs = 0; nObs < projected.length; nObs++) {
+        var o = projected[nObs];
+        var oR = Math.max(7, Math.min(13, o.p.scale * 0.088)) + (isNarrow ? 3.5 : 5);
+        placedBoxes.push({ x: o.p.sx - oR, y: o.p.sy - oR, w: oR * 2, h: oR * 2 });
+      }
+
+      for (var m = 0; m < projected.length; m++) {
+        var nd = projected[m];
+        var isS = nd.rec.id === selectedId;
+        var isH = nd.rec.id === hoveredId;
+        var rS = Math.max(6.5, Math.min(12.5, nd.p.scale * 0.085)) + (isS ? 3 : 0);
+
+        ctx.save();
+        var fontSize = isNarrow ? 9 : 10.5;
+        ctx.font = (isS ? "700" : "500") + " " + fontSize + "px 'JetBrains Mono', 'Cascadia Mono', Consolas, monospace";
+        var txt = isNarrow ? (nd.rec.shortMob || nd.rec.short) : nd.rec.short;
+        var tw = ctx.measureText(txt).width;
+        var bw = tw + (isNarrow ? 9 : 13);
+        var bh = isNarrow ? 16 : 20;
+
+        var candidates = [
+          { x: nd.p.sx + rS + 7,      y: nd.p.sy - bh * 0.5 },
+          { x: nd.p.sx - rS - 7 - bw, y: nd.p.sy - bh * 0.5 },
+          { x: nd.p.sx - bw * 0.5,    y: nd.p.sy - rS - bh - 6 },
+          { x: nd.p.sx - bw * 0.5,    y: nd.p.sy + rS + 6 },
+          { x: nd.p.sx + rS + 6,      y: nd.p.sy - bh - 10 },
+          { x: nd.p.sx + rS + 6,      y: nd.p.sy + 10 },
+          { x: nd.p.sx - rS - 6 - bw, y: nd.p.sy - bh - 10 },
+          { x: nd.p.sx - rS - 6 - bw, y: nd.p.sy + 10 },
+          { x: nd.p.sx - bw * 0.5,    y: nd.p.sy - rS - bh - 24 },
+          { x: nd.p.sx - bw * 0.5,    y: nd.p.sy + rS + 24 },
+          { x: nd.p.sx + rS + 6,      y: nd.p.sy - bh - 28 },
+          { x: nd.p.sx + rS + 6,      y: nd.p.sy + 28 },
+          { x: nd.p.sx - rS - 6 - bw, y: nd.p.sy - bh - 28 },
+          { x: nd.p.sx - rS - 6 - bw, y: nd.p.sy + 28 },
+          { x: nd.p.sx - bw * 0.5,    y: nd.p.sy - rS - bh - 44 },
+          { x: nd.p.sx - bw * 0.5,    y: nd.p.sy + rS + 44 }
+        ];
+
+        function overlapsAny(cx, cy) {
+          for (var b = 0; b < placedBoxes.length; b++) {
+            var pb = placedBoxes[b];
+            if (cx < pb.x + pb.w + 2 && cx + bw + 2 > pb.x && cy < pb.y + pb.h + 2 && cy + bh + 2 > pb.y) {
+              return true;
+            }
+          }
+          return false;
+        }
+
+        var lx = Math.max(8, Math.min(W - bw - 8, candidates[0].x));
+        var ly = Math.max(12, Math.min(H - bh - 12, candidates[0].y));
+        for (var ci = 0; ci < candidates.length; ci++) {
+          var cx = Math.max(8, Math.min(W - bw - 8, candidates[ci].x));
+          var cy = Math.max(12, Math.min(H - bh - 12, candidates[ci].y));
+          if (!overlapsAny(cx, cy)) {
+            lx = cx;
+            ly = cy;
+            break;
+          }
+        }
+        placedBoxes.push({ x: lx, y: ly, w: bw, h: bh });
+        labelHits.push({ id: nd.rec.id, x: lx, y: ly, w: bw, h: bh });
+
+        ctx.fillStyle = nd.sup
+          ? (isS ? "#9E1B32" : "rgba(158, 27, 50, 0.52)")
+          : (isS ? "rgba(19, 34, 56, 0.98)" : "rgba(19, 34, 56, 0.88)");
+        ctx.strokeStyle = isS
+          ? "#C59536"
+          : (nd.sup ? "#9E1B32" : (nd.rec.isHub ? "rgba(197, 149, 54, 0.72)" : (isH ? "#C59536" : "rgba(247, 244, 236, 0.24)")));
+        ctx.lineWidth = (isS || nd.rec.isHub) ? 1.5 : 1;
+        ctx.fillRect(lx, ly, bw, bh);
+        ctx.strokeRect(lx, ly, bw, bh);
+
+        ctx.fillStyle = isS
+          ? "#F7F4EC"
+          : (nd.rec.isHub ? "#C59536" : (nd.sup ? "rgba(247, 244, 236, 0.88)" : "rgba(247, 244, 236, 0.94)"));
+        ctx.textAlign = "left";
+        ctx.fillText(txt, lx + (isNarrow ? 4.5 : 6.5), ly + (isNarrow ? 11.5 : 13.5));
+        ctx.restore();
+      }
+    }
+
+    function animateCamera() {
+      var dy = targetYaw - yaw;
+      var dp = targetPitch - pitch;
+      if (isReducedMotion() || (Math.abs(dy) < 0.002 && Math.abs(dp) < 0.002)) {
+        yaw = targetYaw;
+        pitch = targetPitch;
+        draw3D();
+        animFrame = null;
+        return;
+      }
+      yaw += dy * 0.14;
+      pitch += dp * 0.14;
+      draw3D();
+      animFrame = window.requestAnimationFrame(animateCamera);
+    }
+
+    function moveCamera(ny, np) {
+      targetYaw = ny;
+      targetPitch = Math.max(-0.55, Math.min(1.18, np));
+      if (!animFrame) animateCamera();
+    }
+
+    function setCutoff(step, focusLatest) {
+      cutoffStep = Math.max(0, Math.min(RECORDS.length - 1, step));
+      slider.value = String(cutoffStep);
+      updateStatusCounts();
+      if (focusLatest) {
+        updateInspector(RECORDS[cutoffStep].id);
+      } else {
+        updateInspector(selectedId);
+      }
+      draw3D();
+    }
+
+    function stopPlay() {
+      if (playTimer) {
+        window.clearInterval(playTimer);
+        playTimer = null;
+      }
+      btnPlay.classList.remove("is-playing");
+      btnPlay.innerHTML = "&#9654; Play";
+      btnPlay.setAttribute("aria-label", "Play timeline progression");
+    }
+
+    function togglePlay() {
+      if (playTimer) {
+        stopPlay();
+        return;
+      }
+      if (cutoffStep >= RECORDS.length - 1) {
+        setCutoff(0, true);
+      }
+      btnPlay.classList.add("is-playing");
+      btnPlay.innerHTML = "&#10074;&#10074; Pause";
+      btnPlay.setAttribute("aria-label", "Pause timeline progression");
+      playTimer = window.setInterval(function () {
+        if (cutoffStep >= RECORDS.length - 1) {
+          stopPlay();
+          return;
+        }
+        setCutoff(cutoffStep + 1, true);
+      }, 1150);
+    }
+
+    // Hit-test BOTH node circles (26px) AND rendered clickable label pills
+    function findHit(clientX, clientY) {
+      var rect = canvas.getBoundingClientRect();
+      var mx = clientX - rect.left;
+      var my = clientY - rect.top;
+
+      // Check label pills top-down (latest drawn on top)
+      for (var lb = labelHits.length - 1; lb >= 0; lb--) {
+        var box = labelHits[lb];
+        if (mx >= box.x - 2 && mx <= box.x + box.w + 2 && my >= box.y - 2 && my <= box.y + box.h + 2) {
+          return box.id;
+        }
+      }
+
+      var best = null, bestDist = 26;
+      for (var i = 0; i < projected.length; i++) {
+        var it = projected[i];
+        var d = Math.hypot(mx - it.p.sx, my - it.p.sy);
+        if (d < bestDist) { bestDist = d; best = it.rec.id; }
+      }
+      return best;
+    }
+
+    var dragging = false, moved = false, startX = 0, startY = 0, lastX = 0, lastY = 0;
+
+    canvas.addEventListener("pointerdown", function (e) {
+      dragging = true;
+      moved = false;
+      startX = lastX = e.clientX;
+      startY = lastY = e.clientY;
+      canvas.classList.add("is-dragging");
+      if (canvas.setPointerCapture) canvas.setPointerCapture(e.pointerId);
+    });
+
+    canvas.addEventListener("pointermove", function (e) {
+      if (!dragging) {
+        var hit = findHit(e.clientX, e.clientY);
+        if (hit !== hoveredId) {
+          hoveredId = hit;
+          canvas.classList.toggle("is-hovering", !!hit);
+          draw3D();
+        }
+        return;
+      }
+      if (!moved) {
+        if (Math.hypot(e.clientX - startX, e.clientY - startY) <= 4) return;
+        moved = true;
+      }
+      var dx = e.clientX - lastX;
+      var dy = e.clientY - lastY;
+      lastX = e.clientX;
+      lastY = e.clientY;
+      yaw += dx * 0.0085;
+      pitch = Math.max(-0.55, Math.min(1.18, pitch + dy * 0.0065));
+      targetYaw = yaw;
+      targetPitch = pitch;
+      setPresetButton(null);
+      draw3D();
+    });
+
+    canvas.addEventListener("pointerup", function (e) {
+      if (!dragging) return;
+      dragging = false;
+      canvas.classList.remove("is-dragging");
+      if (!moved) {
+        var hit = findHit(e.clientX, e.clientY);
+        if (hit) {
+          stopPlay();
+          updateInspector(hit);
+          draw3D();
+        }
+      }
+    });
+
+    canvas.addEventListener("pointercancel", function () {
+      dragging = false;
+      canvas.classList.remove("is-dragging");
+    });
+
+    canvas.addEventListener("pointerleave", function () {
+      if (!dragging && hoveredId) {
+        hoveredId = null;
+        canvas.classList.remove("is-hovering");
+        draw3D();
+      }
+    });
+
+    slider.addEventListener("input", function () {
+      stopPlay();
+      setCutoff(parseInt(slider.value, 10) || 0, true);
+    });
+
+    btnPrev.addEventListener("click", function () { stopPlay(); setCutoff(cutoffStep - 1, true); });
+    btnNext.addEventListener("click", function () { stopPlay(); setCutoff(cutoffStep + 1, true); });
+    btnPlay.addEventListener("click", togglePlay);
+
+    niPrev.addEventListener("click", function () {
+      stopPlay();
+      var cur = getById(selectedId).step;
+      if (cur < 0) { updateInspector(RECORDS[cutoffStep].id); draw3D(); return; }
+      if (cur > 0) { updateInspector(RECORDS[cur - 1].id); draw3D(); }
+    });
+
+    niNext.addEventListener("click", function () {
+      stopPlay();
+      var cur = getById(selectedId).step;
+      if (cur < 0) { updateInspector(RECORDS[0].id); draw3D(); return; }
+      if (cur < cutoffStep) { updateInspector(RECORDS[cur + 1].id); draw3D(); }
+    });
+
+    btnIso.addEventListener("click", function () {
+      setPresetButton(btnIso);
+      moveCamera(-0.32, 0.21);
+    });
+
+    btnTop.addEventListener("click", function () {
+      setPresetButton(btnTop);
+      moveCamera(-0.12, 1.08);
+    });
+
+    // Scoped keyboard shortcuts: never hijack focused links, buttons, summaries, or form inputs
+    document.addEventListener("keydown", function (e) {
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      var el = e.target;
+      if (el && el.closest && el.closest("a, button, summary, input, textarea, select, [role='button'], [contenteditable]")) {
+        return;
+      }
+
+      if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        stopPlay();
+        setCutoff(cutoffStep - 1, true);
+      } else if (e.key === "ArrowRight") {
+        e.preventDefault();
+        stopPlay();
+        setCutoff(cutoffStep + 1, true);
+      } else if (e.key === " ") {
+        var stRect = stage.getBoundingClientRect();
+        if (stRect.bottom < 80 || stRect.top > window.innerHeight - 80) return;
+        e.preventDefault();
+        togglePlay();
+      } else if (e.key === "[") {
+        stopPlay();
+        var p = getById(selectedId).step;
+        if (p < 0) { updateInspector(RECORDS[cutoffStep].id); draw3D(); }
+        else if (p > 0) { updateInspector(RECORDS[p - 1].id); draw3D(); }
+      } else if (e.key === "]") {
+        stopPlay();
+        var n = getById(selectedId).step;
+        if (n < 0) { updateInspector(RECORDS[0].id); draw3D(); }
+        else if (n < cutoffStep) { updateInspector(RECORDS[n + 1].id); draw3D(); }
+      }
+    });
+
+    function resize() {
+      var rect = stage.getBoundingClientRect();
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = Math.max(280, rect.width);
+      H = Math.max(280, rect.height);
+      canvas.width = Math.round(W * dpr);
+      canvas.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var hintEl = document.getElementById("stage-hint-txt");
+      if (hintEl) {
+        hintEl.textContent = W < 520
+          ? "Drag to orbit \u00b7 Tap a node or label"
+          : "Drag to orbit \u00b7 Click any node or label \u00b7 \u2190/\u2192 scrub dates \u00b7 Space play";
+      }
+      draw3D();
+    }
+
+    var hashId = (location.hash || "").replace(/^#/, "").toLowerCase();
+    var initialId = "k3";
+    for (var hi = 0; hi < ALL_NODES.length; hi++) {
+      if (ALL_NODES[hi].id === hashId) { initialId = hashId; break; }
+    }
+
+    resize();
+    window.addEventListener("resize", resize);
+    updateStatusCounts();
+    updateInspector(initialId);
+    draw3D();
+
+    function trackBeacon(name) {
+      try {
+        if (location.protocol !== "https:" || typeof navigator.sendBeacon !== "function") return;
+        navigator.sendBeacon("/_e", JSON.stringify({ e: name, p: location.pathname || "/graph/" }));
+      } catch (e) {}
+    }
+
+    document.addEventListener("click", function (ev) {
+      var a = ev.target && ev.target.closest ? ev.target.closest("a[href]") : null;
+      if (!a) return;
+      var h = a.getAttribute("href") || "";
+      if (h.indexOf("github.com/sponsors/") !== -1) trackBeacon("click_sponsor");
+      else if (h.indexOf("github.com/wary-engine") !== -1) trackBeacon("click_github");
+      else if (h.indexOf("pypi.org/project/wary-engine") !== -1) trackBeacon("click_pypi");
+      else if (h.indexOf("x.com/WaryEngine") !== -1) trackBeacon("click_x");
+      else if (h === "install.md" || h === "/install.md" || h === "/setup.md") trackBeacon("click_install_md");
+      else if (h === "/install/" || h === "/#install") trackBeacon("click_install");
+    });
+
+    window.addEventListener("beforeprint", function () {
+      stopPlay();
+      trackBeacon("print_guide");
+    });
+  })();
+  </script>
+</body>
+</html>
