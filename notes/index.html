@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wary Engine | Notes</title>
+  <meta name="description" content="Hosted essays and empirical benchmark writeups on local-first, zero-trust memory for AI agents.">
+  <meta property="og:title" content="Wary Engine | Notes">
+  <meta property="og:description" content="Hosted essays and empirical benchmark writeups on local-first, zero-trust memory for AI agents.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://waryengine.com/notes/">
+  <meta property="og:image" content="https://waryengine.com/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Wary Engine: One Private Memory Across Your AI Tools.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@WaryEngine">
+  <meta name="twitter:title" content="Wary Engine | Notes">
+  <meta name="twitter:description" content="Hosted essays and empirical benchmark writeups on local-first, zero-trust memory for AI agents.">
+  <meta name="twitter:image" content="https://waryengine.com/og-card.png">
+  <meta name="theme-color" content="#132238">
+  <link rel="canonical" href="https://waryengine.com/notes/">
+  <link rel="alternate" type="text/markdown" title="Markdown install guide" href="https://waryengine.com/install.md">
+  <link rel="alternate" type="text/markdown" title="Local desktop agent setup steps" href="https://waryengine.com/setup.md">
+  <link rel="alternate" type="text/plain" title="LLMs summary" href="https://waryengine.com/llms.txt">
+  <link rel="alternate" type="application/atom+xml" title="Wary Engine Releases" href="https://github.com/wary-engine/wary-engine/releases.atom">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": "Wary Engine Notes",
+    "description": "Hosted essays and empirical benchmark writeups on local-first, zero-trust memory for AI agents.",
+    "url": "https://waryengine.com/notes/",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Wary Engine",
+      "url": "https://waryengine.com/",
+      "logo": "https://waryengine.com/assets/wary-lamp-stand-light.svg"
+    },
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Wary Engine",
+      "url": "https://waryengine.com/"
+    },
+    "mainEntity": {
+      "@type": "ItemList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "url": "https://waryengine.com/notes/zero-trust-memory/",
+          "name": "Zero-Trust Memory for AI Agents"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "url": "https://waryengine.com/notes/indexing-is-not-dead/",
+          "name": "Indexing Is Not Dead"
+        }
+      ]
+    }
+  }
+  </script>
+  <style>
+    :root {
+      --navy: #132238;
+      --ivory: #F7F4EC;
+      --paper: #FBF9F4;
+      --gold: #C59536;
+      --gules: #9E1B32;
+      --text: #253244;
+      --muted: #5A6778;
+      --rule: #DCD4C4;
+      --serif: Georgia, "Palatino Linotype", "Book Antiqua", "Times New Roman", serif;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --mono: "Cascadia Mono", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      width: 100%;
+      overflow-x: clip;
+      background: var(--ivory);
+      color: var(--navy);
+      font-family: var(--sans);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      min-height: 100vh;
+      width: 100%;
+      overflow-x: clip;
+      display: flex;
+      flex-direction: column;
+      background: var(--ivory);
+      color: var(--text);
+    }
+
+    a { color: var(--gules); text-underline-offset: 3px; }
+    a:hover { color: var(--navy); }
+    :focus-visible { outline: 2px solid #C59536; outline-offset: 2px; }
+
+    /* Canonical Wary Engine Institutional Topbar */
+    .topbar {
+      background: #132238;
+      color: #F7F4EC;
+      border-bottom: 3px solid #C59536;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.4;
+    }
+    .topbar-gules {
+      height: 2px;
+      background: #9E1B32;
+    }
+    .topbar-inner {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand-mini {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      color: #F7F4EC;
+    }
+    .brand-mini:hover { color: #E5C98B; }
+    .brand-mini svg { width: 34px; height: 34px; flex: 0 0 auto; display: block; }
+    .brand-mini-name {
+      font-family: Georgia, "Palatino Linotype", "Book Antiqua", "Times New Roman", serif;
+      font-size: 15.7px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      line-height: 1.2;
+      color: #F7F4EC;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      font-size: 14.4px;
+    }
+    .nav-links a {
+      color: #E7DFCE;
+      text-decoration: none;
+      padding: 2px 0;
+      border-bottom: 2px solid transparent;
+      white-space: nowrap;
+    }
+    .nav-links a:hover,
+    .nav-links a[aria-current="page"] {
+      color: #E5C98B;
+      border-bottom-color: #C59536;
+    }
+
+    main {
+      width: 100%;
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 42px 24px 72px;
+      flex: 1 0 auto;
+    }
+
+    .hub-header {
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--rule);
+      margin-bottom: 28px;
+    }
+    h1 {
+      font-family: var(--serif);
+      font-size: clamp(2.0rem, 4vw, 2.75rem);
+      line-height: 1.12;
+      color: var(--navy);
+      letter-spacing: -0.015em;
+      margin-bottom: 10px;
+    }
+    .dek {
+      font-family: var(--serif);
+      font-size: 1.12rem;
+      font-style: italic;
+      line-height: 1.5;
+      color: var(--muted);
+      max-width: 64ch;
+    }
+
+    .notes-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .note-card {
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      border-top: 3px solid var(--navy);
+      border-radius: 4px;
+      padding: 22px 24px 20px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 4px 16px rgba(19, 34, 56, 0.05);
+      transition: border-color 140ms ease, box-shadow 140ms ease, transform 140ms ease;
+    }
+    .note-card:hover {
+      border-top-color: var(--gules);
+      box-shadow: 0 8px 22px rgba(19, 34, 56, 0.09);
+      transform: translateY(-1px);
+    }
+    .note-card h2 {
+      font-family: var(--serif);
+      font-size: 1.38rem;
+      line-height: 1.22;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+    .note-date {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+    .note-card h2 a {
+      color: var(--navy);
+      text-decoration: none;
+    }
+    .note-card h2 a:hover {
+      color: var(--gules);
+      text-decoration: underline;
+      text-decoration-color: var(--gold);
+      text-underline-offset: 4px;
+    }
+    .note-desc {
+      font-size: 0.97rem;
+      line-height: 1.6;
+      color: var(--text);
+      margin-bottom: 18px;
+      flex: 1 0 auto;
+      text-wrap: pretty;
+    }
+    .note-links {
+      padding-top: 13px;
+      border-top: 1px solid var(--rule);
+      font-family: var(--mono);
+      font-size: 12px;
+    }
+    .note-read-link {
+      font-weight: 700;
+      color: var(--gules);
+      text-decoration: none;
+    }
+    .note-read-link:hover {
+      color: var(--navy);
+      text-decoration: underline;
+      text-decoration-color: var(--gold);
+    }
+
+    /* Canonical Institutional Site Footer (Pixel-Locked Across All Pages) */
+    .site-footer {
+      background: #132238;
+      color: #D7D0C2;
+      border-top: 3px solid #C59536;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.5;
+      margin-top: auto;
+    }
+    .site-footer-inner {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 32px 24px 28px;
+    }
+    .site-footer-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding-bottom: 18px;
+      border-bottom: 1px solid rgba(247, 244, 236, 0.16);
+    }
+    .site-footer-brand-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .site-footer-stand {
+      height: 52px;
+      width: auto;
+      flex: 0 0 auto;
+      display: block;
+    }
+    .site-footer-brand {
+      font-family: Georgia, "Palatino Linotype", "Book Antiqua", "Times New Roman", serif;
+      font-size: 15.4px;
+      letter-spacing: 0.12em;
+      color: #F7F4EC;
+    }
+    .site-footer-brand .diamond {
+      color: #9E1B32;
+      margin: 0 8px;
+    }
+    .site-footer-motto {
+      font-family: Georgia, "Palatino Linotype", "Book Antiqua", "Times New Roman", serif;
+      font-style: italic;
+      color: #E5C98B;
+      font-size: 15px;
+    }
+    .site-footer-bottom {
+      padding-top: 16px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px 24px;
+      flex-wrap: wrap;
+      font-size: 13.1px;
+      color: #B4BECE;
+    }
+    .site-footer-bottom > div:first-child {
+      flex: 1 1 280px;
+      max-width: 430px;
+    }
+    .site-footer-links {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+    }
+    .site-footer-row {
+      display: flex;
+      gap: 8px 16px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+    .site-footer-links a {
+      color: #E4D8C1;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .site-footer-links a:hover,
+    .site-footer-links a[aria-current="page"] {
+      color: #E5C98B;
+      text-decoration: underline;
+      text-decoration-color: #C59536;
+      text-underline-offset: 3px;
+    }
+
+    @media screen and (max-width: 760px) {
+      .topbar-inner { padding: 12px 16px; gap: 10px 16px; }
+      .nav-links { gap: 8px 14px; font-size: 13px; }
+      main { padding: 28px 16px 52px; }
+      .notes-grid { grid-template-columns: 1fr; }
+      .note-card { padding: 18px 18px 16px; }
+      .site-footer-inner { padding: 26px 16px 24px; }
+      .site-footer-stand { height: 44px; }
+      .site-footer-brand { font-size: 14px; }
+      .site-footer-motto { font-size: 14px; }
+      .site-footer-links { align-items: flex-start; gap: 8px; }
+      .site-footer-row { justify-content: flex-start; gap: 8px 14px; }
+    }
+
+    @media print {
+      .topbar, .topbar-gules, .site-footer { display: none !important; }
+      body, html { background: #FFFFFF; color: #111111; }
+      main { padding: 0; max-width: 100%; }
+      .notes-grid { grid-template-columns: 1fr; gap: 16px; }
+      .note-card { break-inside: avoid; box-shadow: none; background: #FFFFFF; border-color: #CCCCCC; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand-mini" href="/">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" aria-hidden="true">
+          <circle cx="500" cy="500" r="478" fill="#C59536"/>
+          <circle cx="500" cy="500" r="464" fill="#132238"/>
+          <circle cx="500" cy="500" r="420" fill="#F7F4EC"/>
+          <circle cx="500" cy="500" r="342" fill="none" stroke="#C59536" stroke-width="14"/>
+          <polygon points="119,474 145,500 119,526 93,500" fill="#9E1B32"/>
+          <polygon points="881,474 907,500 881,526 855,500" fill="#9E1B32"/>
+          <g transform="translate(-26, 12)">
+            <path fill="none" stroke="#132238" stroke-width="26" stroke-linecap="round" stroke-linejoin="round" d="M 340,492 C 332,442 296,422 268,432 C 238,443 234,484 252,516 C 268,544 300,556 334,562"/>
+            <path fill="#132238" d="M 378,618 C 340,596 318,560 318,522 C 318,494 342,474 374,462 C 394,442 436,432 480,432 C 524,432 560,444 578,464 C 608,482 634,492 664,488 C 688,485 712,480 732,484 C 748,487 756,496 753,507 C 749,522 730,536 704,547 C 672,561 638,568 614,586 C 596,600 580,614 558,622 C 528,632 496,635 466,635 C 430,635 400,630 378,618 Z"/>
+            <path fill="#132238" d="M 382,625 C 406,642 440,648 474,648 C 510,648 544,642 566,626 L 572,646 C 548,666 512,674 474,674 C 436,674 400,666 374,646 Z"/>
+            <path d="M 382,621 Q 474,646 565,622" fill="none" stroke="#F7F4EC" stroke-width="9" stroke-linecap="round"/>
+            <ellipse cx="474" cy="466" rx="64" ry="20" fill="none" stroke="#F7F4EC" stroke-width="9"/>
+            <path d="M 388,474 C 402,502 438,512 474,512 C 510,512 546,502 560,474" fill="none" stroke="#F7F4EC" stroke-width="8.5" stroke-linecap="round"/>
+            <path d="M 332,522 C 362,554 422,567 482,566 C 546,565 598,546 654,522" fill="none" stroke="#F7F4EC" stroke-width="9" stroke-linecap="round"/>
+            <path d="M 678,496 C 696,508 724,508 742,498" fill="none" stroke="#F7F4EC" stroke-width="8" stroke-linecap="round"/>
+            <g transform="translate(0, -4)">
+              <path fill="#C59536" d="M 708,342 C 708,342 752,394 752,432 C 752,462 732,482 708,492 C 684,482 664,462 664,432 C 664,394 708,342 708,342 Z"/>
+              <path fill="#9E1B32" d="M 708,392 C 708,392 730,422 730,446 C 730,464 719,478 708,492 C 697,478 686,464 686,446 C 686,422 708,392 708,392 Z"/>
+              <g stroke="#C59536" stroke-width="13" stroke-linecap="round">
+                <line x1="708" y1="316" x2="708" y2="288"/>
+                <line x1="664" y1="352" x2="646" y2="334"/>
+                <line x1="752" y1="352" x2="770" y2="334"/>
+                <line x1="646" y1="416" x2="620" y2="416"/>
+                <line x1="770" y1="416" x2="796" y2="416"/>
+              </g>
+            </g>
+          </g>
+        </svg>
+        <span class="brand-mini-name">Wary Engine</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="/install/">Install</a>
+        <a href="/how-it-works/">How It Works</a>
+        <a href="/benchmarks/">Benchmarks</a>
+        <a href="/notes/" aria-current="page">Notes</a>
+        <a href="/security/">Security</a>
+        <a href="https://github.com/wary-engine/wary-engine">GitHub</a>
+      </nav>
+    </div>
+  </header>
+  <div class="topbar-gules"></div>
+
+  <main>
+    <header class="hub-header">
+      <h1>Notes</h1>
+      <p class="dek">Long-form essays and measured V1 benchmark writeups on local-first, zero-trust memory for AI agents.</p>
+    </header>
+
+    <section aria-label="Published notes">
+      <div class="notes-grid">
+        <article class="note-card">
+          <h2><a href="/notes/zero-trust-memory/">Zero-Trust Memory for AI Agents</a></h2>
+          <div class="note-date"><time datetime="2026-12-28">December 28, 2026</time> &middot; Wary Engine v1.0.0</div>
+          <p class="note-desc">Models turn over every few weeks, while your decisions, corrections, and standing rules compound over years. How Wary Engine separates deterministic quote slicing from model judgment, tracks explicit rule changes, and keeps one private memory across your AI tools on hardware you own.</p>
+          <div class="note-links">
+            <a class="note-read-link" href="/notes/zero-trust-memory/">Read note &rarr;</a>
+          </div>
+        </article>
+
+        <article class="note-card">
+          <h2><a href="/notes/indexing-is-not-dead/">Indexing Is Not Dead</a></h2>
+          <div class="note-date"><time datetime="2026-12-28">December 28, 2026</time> &middot; Wary Engine v1.0.0</div>
+          <p class="note-desc">Keep the immutable raw log underneath, pay the indexing cost once in downtime, and pair quiet Turn-1 push with read-only MCP pull for daily workflows. Full StateMemBench (n = 322) across low-effort models and the diminishing-returns escalation curve.</p>
+          <div class="note-links">
+            <a class="note-read-link" href="/notes/indexing-is-not-dead/">Read note &rarr;</a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="site-footer-top">
+        <div class="site-footer-brand-wrap">
+          <img class="site-footer-stand" src="/assets/wary-lamp-stand-dark.svg" width="45" height="52" alt="Wary Engine Lamp-on-Stand">
+          <div class="site-footer-brand">WARY ENGINE<span class="diamond">&#9670;</span>One Private Memory Across Your AI Tools</div>
+        </div>
+        <div class="site-footer-motto">Be wary, wary careful. We&rsquo;re working with AI.</div>
+      </div>
+      <div class="site-footer-bottom">
+        <div>
+          &copy; 2026 Wary Engine &middot; Apache-2.0
+        </div>
+        <div class="site-footer-links">
+          <div class="site-footer-row">
+            <a href="/install/">Install</a>
+            <a href="/how-it-works/">How It Works</a>
+            <a href="/graph/">Graph</a>
+            <a href="/benchmarks/">Benchmarks</a>
+            <a href="/notes/" aria-current="page">Notes</a>
+            <a href="/security/">Security</a>
+          </div>
+          <div class="site-footer-row">
+            <a href="https://github.com/wary-engine/wary-engine">GitHub</a>
+            <a href="https://pypi.org/project/wary-engine/">PyPI</a>
+            <a href="https://x.com/WaryEngine">X</a>
+            <a href="https://github.com/sponsors/m-mack">Sponsor</a>
+            <a href="mailto:hello@waryengine.com">hello@waryengine.com</a>
+            <a href="mailto:security@waryengine.com">security@waryengine.com</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      function trackBeacon(name) {
+        try {
+          if (location.protocol !== "https:" || typeof navigator.sendBeacon !== "function") return;
+          navigator.sendBeacon("/_e", JSON.stringify({ e: name, p: location.pathname || "/notes/" }));
+        } catch (e) {}
+      }
+      document.addEventListener("click", function (ev) {
+        var a = ev.target && ev.target.closest ? ev.target.closest("a[href]") : null;
+        if (!a) return;
+        var h = a.getAttribute("href") || "";
+        if (h.indexOf("github.com/sponsors/") !== -1) trackBeacon("click_sponsor");
+        else if (h.indexOf("github.com/wary-engine") !== -1) trackBeacon("click_github");
+        else if (h.indexOf("pypi.org/project/wary-engine") !== -1) trackBeacon("click_pypi");
+        else if (h.indexOf("x.com/WaryEngine") !== -1) trackBeacon("click_x");
+        else if (h === "/install/" || h === "/#install") trackBeacon("click_install");
+      });
+    })();
+  </script>
+
+</body>
+</html>

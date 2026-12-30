@@ -1,0 +1,53 @@
+# Wary Engine
+
+> One Private Memory Across Your AI Tools. Local-first, zero-trust, Apache-2.0 downloadable Python software (3.11+) shared across your local AI tools on Mac, Windows, and Linux, backed by exact quotes from your own transcripts. No cloud account, no subscription, no SaaS proxy, zero telemetry.
+
+## Installing Wary Engine
+- **Install guide:** [https://waryengine.com/install/](https://waryengine.com/install/) (agent router: [https://waryengine.com/install.md](https://waryengine.com/install.md)).
+- **Local setup and upgrade runbook:** Desktop and CLI AI agents with local terminal access (or manual installers) use [https://waryengine.com/setup.md](https://waryengine.com/setup.md).
+- **Supported tools:** Automatic turn-time hooks + read-only MCP in Claude Code (including Claude Desktop's Code tab), Codex, Google Antigravity, and Gemini CLI; on-demand read-only MCP + skills in Claude Desktop chat, Cursor, Windsurf, and VS Code Copilot.
+
+## Why It Exists
+Models and coding harnesses turn over every few months; your decisions, corrections, and working standards compound over years. Vendor chat memory rents your own context back to you inside one company's silo, while flat markdown notes and RAG over LLM-summarized transcripts blur rejected proposals, assistant ideas, and settled rulings together.
+
+Wary Engine is built on ownership over access: the graph, original transcripts, screening rules, and model receipts stay on your own machine, outside any single AI vendor.
+
+## What Wary Engine Is Not
+- **Not a hosted memory SaaS:** No sign-up, no monthly seat tax, no cloud database, no telemetry, and no Wary cloud access to your local history (hosted models and remote AI clients only receive context sent for your request).
+- **Not paraphrased RAG summaries:** Extraction models return numbered span coordinates; deterministic code validates bounds and slices exact substrings from SHA-256 pinned transcripts (`SpanRefused` on invalid bounds).
+- **Not silent recency overwrite:** Repeating a standard adds weight without dropping earlier criteria; changing course writes an explicit `replaces`, `refines`, or `suspends` link while keeping history auditable.
+- **Not locked to one model vendor:** Works fully offline on a local GPU at $0 API spend, with CPU ONNX embeddings plus a signed-in coding-agent seat, or with any OpenAI-compatible HTTPS endpoint under hard call and spend caps.
+- **Not evaluated only on public benchmarks:** Tested on both public StateMemBench (n=322) and months of real multi-tool work transcripts.
+
+## Core V1 Architecture (Live)
+- **Byte-Pinned Admission & 4-Stage Local Scrub:** Transcripts are admitted explicitly by SHA-256 hash. Confidential names and regex patterns in `data/screen.txt` run through a fail-closed 4-stage Scrub pipeline before projection into Neo4j.
+- **Verbatim Evidence Spans (`wary/extract/evidence_spans.py`):** Derived statements, actor roles (`user` vs. assistant), stances (`stated`, `proposed`, `adopted`, `rejected`, `deferred`, `open`), and exact transcript quotes stay visibly separate.
+- **Read-Only Loopback MCP (`wary serve`):** Serves over local Neo4j Community on loopback only (`127.0.0.1` / `localhost`) with read-only tools and zero write or delete tools exposed to chats.
+- **Quiet Turn-Time Hook (`wary connect`):** Injects relevant prior rulings before an agent replies (in hook-supported clients), stays silent when the relevance check abstains, and fails open if offline.
+- **Deep Multi-Hop Traversal (`/wary-traverse`):** Traces decision lineage, open commitments (`/wary-loose-ends`), thread recovery (`/wary-reorient`), and exact original messages over read-only MCP.
+- **Local-First Runtime (Desktop + Opt-In Remote):** Runs strictly on `127.0.0.1` on Mac, Windows, and Linux, with a built-in browser exporter (`tools/chat-export/`) for past web chats. Reach Wary from a phone by connecting back to your local desktop AI app rather than exposing port `18090`.
+
+## Measured V1 Benchmarks
+- **Full public `StateMemBench` (`n=322` probes, 234 scenarios, 5,092 sessions; interactive charts at `/benchmarks/`):** Walking Wary's temporal graph improves accuracy and cuts tool calls across all five tested low-effort models (`gpt-6-luna` `71.1% -> 79.8%` in `2.6x` fewer calls; local open 30B `Muse Glimmer 1.5` `78.9% -> 88.8%` in `2.2x` fewer calls; `Claude Haiku 5.5` `69.3% -> 76.7%` in `1.6x` fewer calls; `Gemini 4 Helium Low` `95.3% -> 95.7%` in `2.4x` fewer calls and half the median latency; `Claude Sonnet 5.6 Low` `95.3% -> 96.0%`), with `27/27` separate quiet controls silent and `322/322` cumulative coverage across higher-tier escalation ladders.
+- **Additional unit suites & internal replays (`docs/BENCHMARKS.md` on GitHub):** Deterministic code contracts (span verification, polarity tests, local Scrub gate, quiet abstention, same-session echo suppression) and the internal 40-turn live V1 hook replay are documented with run receipts in the repository's `docs/BENCHMARKS.md`.
+
+## What Enters Context (Captured 2026-09-17)
+```xml
+<wary-memory status="memory">
+[K1] CORRECTION - derived statement: Verify exact source wording in code instead of letting a model paraphrase a quote.
+  actor: owner (user), stance: stated
+  source: claude-web (2026-09-17), message 27
+  evidence: verbatim: "You're telling me An AI with access to code can't perform a substring search?"
+</wary-memory>
+```
+
+## Inspection Artifacts & Guides
+- [Homepage](https://waryengine.com/)
+- [How It Works & Quick Reference](https://waryengine.com/how-it-works/)
+- [3D Temporal Memory Graph](https://waryengine.com/graph/)
+- [Benchmarks & Measured Recall](https://waryengine.com/benchmarks/)
+- [Engineering Notes & Essays](https://waryengine.com/notes/) ([Zero-Trust Memory for AI Agents](https://waryengine.com/notes/zero-trust-memory/) · [Indexing Is Not Dead](https://waryengine.com/notes/indexing-is-not-dead/))
+- [Security, Scrubbing & Privacy](https://waryengine.com/security/)
+- [GitHub Repository](https://github.com/wary-engine/wary-engine) · [PyPI Package](https://pypi.org/project/wary-engine/) · [Contact](mailto:hello@waryengine.com) · [Security](mailto:security@waryengine.com)
+
+Be wary, wary careful. We're working with AI.

@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "include": ["/*"],
+  "exclude": [
+    "/assets/*",
+    "/favicon.ico",
+    "/favicon.svg",
+    "/favicon-16x16.png",
+    "/favicon-32x32.png",
+    "/apple-touch-icon.png",
+    "/og-card.png",
+    "/robots.txt",
+    "/sitemap.xml",
+    "/overview",
+    "/overview/*",
+    "/comics",
+    "/comics/*",
+    "/quick-reference",
+    "/quick-reference/*",
+    "/privacy",
+    "/privacy/*",
+    "/principles.md"
+  ]
+}

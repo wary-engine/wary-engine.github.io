@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zero-Trust Memory for AI Agents | Wary Engine</title>
+  <meta name="description" content="Models keep turning over, while your decisions, corrections, and lessons learned compound over years. Keeping that memory trustworthy means putting code where code belongs and judgment where judgment belongs, on hardware you own.">
+  <meta property="og:title" content="Zero-Trust Memory for AI Agents">
+  <meta property="og:description" content="Models keep turning over, while your decisions, corrections, and lessons learned compound over years. Putting code where code belongs and judgment where judgment belongs, on hardware you own.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://waryengine.com/notes/zero-trust-memory/">
+  <meta property="og:image" content="https://waryengine.com/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Zero-Trust Memory for AI Agents.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@WaryEngine">
+  <meta name="twitter:title" content="Zero-Trust Memory for AI Agents">
+  <meta name="twitter:description" content="Models keep turning over, while your decisions, corrections, and lessons learned compound over years. Putting code where code belongs and judgment where judgment belongs, on hardware you own.">
+  <meta name="twitter:image" content="https://waryengine.com/og-card.png">
+  <meta name="theme-color" content="#132238">
+  <link rel="canonical" href="https://waryengine.com/notes/zero-trust-memory/">
+  <link rel="alternate" type="text/markdown" title="Markdown install guide" href="https://waryengine.com/install.md">
+  <link rel="alternate" type="text/markdown" title="Local desktop agent setup steps" href="https://waryengine.com/setup.md">
+  <link rel="alternate" type="text/plain" title="LLMs summary" href="https://waryengine.com/llms.txt">
+  <link rel="alternate" type="application/atom+xml" title="Wary Engine Releases" href="https://github.com/wary-engine/wary-engine/releases.atom">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Zero-Trust Memory for AI Agents",
+    "description": "Models keep turning over, while your decisions, corrections, and lessons learned compound over years. Keeping that memory trustworthy means putting code where code belongs and judgment where judgment belongs, on hardware you own.",
+    "url": "https://waryengine.com/notes/zero-trust-memory/",
+    "datePublished": "2026-12-28",
+    "dateModified": "2026-12-30",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Wary Engine",
+      "url": "https://waryengine.com/",
+      "logo": "https://waryengine.com/assets/wary-lamp-stand-light.svg"
+    },
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Wary Engine",
+      "url": "https://waryengine.com/"
+    }
+  }
+  </script>
+  <style>
+    :root {
+      --navy: #132238;
+      --navy-mid: #1F3452;
+      --ivory: #F7F4EC;
+      --paper: #FBF9F4;
+      --gold: #C59536;
+      --gules: #9E1B32;
+      --text: #253244;
+      --muted: #5A6778;
+      --rule: #DCD4C4;
+      --band: #EFE9DC;
+      --cerulean: #22778E;
+      --serif: Georgia, "Palatino Linotype", "Book Antiqua", "Times New Roman", serif;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --mono: "Cascadia Mono", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      width: 100%;
+      overflow-x: clip;
+      background: var(--ivory);
+      color: var(--navy);
+      font-family: var(--sans);
+      line-height: 1.68;
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+
+    body {
+      min-height: 100vh;
+      width: 100%;
+      overflow-x: clip;
+      display: flex;
+      flex-direction: column;
+      background: var(--ivory);
+      color: var(--text);
+    }
+
+    a { color: var(--gules); text-underline-offset: 3px; }
+    a:hover { color: var(--navy); }
+    :focus-visible { outline: 2px solid #C59536; outline-offset: 2px; }
+
+    /* Canonical Wary Engine Institutional Topbar */
+    .topbar {
+      background: #132238;
+      color: #F7F4EC;
+      border-bottom: 3px solid #C59536;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.4;
+    }
+    .topbar-gules {
+      height: 2px;
+      background: #9E1B32;
+    }
+    .topbar-inner {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand-mini {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      color: #F7F4EC;
+    }
+    .brand-mini:hover { color: #E5C98B; }
+    .brand-mini svg { width: 34px; height: 34px; flex: 0 0 auto; display: block; }
+    .brand-mini-name {
+      font-family: Georgia, "Palatino Linotype", "Book Antiqua", "Times New Roman", serif;
+      font-size: 15.7px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      line-height: 1.2;
+      color: #F7F4EC;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      font-size: 14.4px;
+    }
+    .nav-links a {
+      color: #E7DFCE;
+      text-decoration: none;
+      padding: 2px 0;
+      border-bottom: 2px solid transparent;
+      white-space: nowrap;
+    }
+    .nav-links a:hover,
+    .nav-links a[aria-current="page"] {
+      color: #E5C98B;
+      border-bottom-color: #C59536;
+    }
+
+    main {
+      width: 100%;
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 46px 24px 76px;
+      flex: 1 0 auto;
+    }
+
+    .prose-col { max-width: 700px; margin: 0 auto; }
+    .wide-plate { max-width: 960px; margin: 28px auto 32px; }
+
+    .article-header {
+      max-width: 700px;
+      margin: 0 auto;
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--rule);
+    }
+    .article-toc {
+      max-width: 700px;
+      margin: 0 auto 28px;
+      padding: 10px 0 11px;
+      border-bottom: 1px solid var(--rule);
+      display: grid;
+      grid-template-columns: auto 1fr;
+      align-items: baseline;
+      gap: 6px 14px;
+    }
+    .article-toc-label {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .article-toc-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      min-width: 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 5px 18px;
+    }
+    .article-toc-list li {
+      display: inline-flex;
+      align-items: baseline;
+      max-width: 100%;
+      font-size: 0.8125rem;
+      line-height: 1.48;
+      margin: 0;
+    }
+    .article-toc-list a {
+      color: var(--navy);
+      text-decoration: none;
+    }
+    .article-toc-list a:hover {
+      color: var(--gules);
+      text-decoration: underline;
+      text-decoration-color: var(--gold);
+      text-underline-offset: 3px;
+    }
+    .article-toc-num {
+      font-family: var(--mono);
+      font-size: 0.73rem;
+      font-weight: 700;
+      color: var(--gules);
+      margin-right: 4px;
+    }
+    .breadcrumb {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .breadcrumb a {
+      color: var(--gules);
+      text-decoration: none;
+    }
+    .breadcrumb a:hover {
+      color: var(--navy);
+      text-decoration: underline;
+      text-decoration-color: var(--gold);
+      text-underline-offset: 3px;
+    }
+    .breadcrumb span[aria-hidden="true"] {
+      color: var(--rule);
+      font-weight: 400;
+    }
+    h1 {
+      font-family: var(--serif);
+      font-size: clamp(2.05rem, 4.2vw, 2.85rem);
+      line-height: 1.12;
+      color: var(--navy);
+      letter-spacing: -0.015em;
+      margin-bottom: 14px;
+    }
+    .dek {
+      font-family: var(--serif);
+      font-size: 1.14rem;
+      font-style: italic;
+      line-height: 1.52;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    h2 {
+      font-family: var(--serif);
+      font-size: 1.52rem;
+      line-height: 1.24;
+      color: var(--navy);
+      margin: 46px 0 16px;
+      padding-top: 22px;
+      border-top: 1px solid var(--rule);
+      scroll-margin-top: 24px;
+    }
+    h3 {
+      font-family: var(--serif);
+      font-size: 1.15rem;
+      line-height: 1.3;
+      color: var(--navy);
+      margin: 26px 0 10px;
+    }
+
+    p { font-size: 1.04rem; margin-bottom: 16px; text-wrap: pretty; }
+    ul { margin: 0 0 18px 22px; }
+    ul li { font-size: 1.01rem; margin-bottom: 9px; }
+    strong { color: var(--navy); }
+
+    p.lead-beat {
+      font-family: var(--serif);
+      font-size: 1.24rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin: 22px 0;
+      padding-left: 16px;
+      border-left: 3px solid var(--gules);
+    }
+
+    code {
+      font-family: var(--mono);
+      font-size: 0.87em;
+      background: var(--band);
+      color: var(--navy);
+      padding: 1.5px 5px;
+      border-radius: 3px;
+    }
+
+    /* Editorial comic strip plates (screen-only; hidden in @media print per brand rules) */
+    .strip-plate {
+      max-width: 820px;
+      margin: 28px auto 32px;
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      border-top: 3px solid var(--navy);
+      border-radius: 4px;
+      padding: 10px;
+      box-shadow: 0 4px 16px rgba(19, 34, 56, 0.06);
+    }
+    .strip-plate img { display: block; width: 100%; height: auto; border-radius: 2px; }
+
+    /* Breakout benchmark chart plate */
+    .chart-plate {
+      background: transparent;
+      border: none;
+      border-radius: 0;
+      padding: 4px 0 0;
+      box-shadow: none;
+    }
+    .chart-plate img { display: block; width: 100%; max-width: 820px; height: auto; margin: 0 auto; border-radius: 2px; }
+    .chart-plate figcaption {
+      max-width: 820px;
+      margin: 12px auto 0;
+      padding-top: 10px;
+      border-top: 1px solid var(--rule);
+      font-size: 0.89rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .chart-plate figcaption strong { color: var(--gules); }
+
+    /* Section 2 inspected record exhibit plate */
+    .exhibit-plate {
+      max-width: 780px;
+      margin: 26px auto 30px;
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      border-top: 3px solid var(--navy);
+      border-radius: 4px;
+      overflow: hidden;
+      box-shadow: 0 4px 16px rgba(19, 34, 56, 0.06);
+    }
+    .exhibit-head {
+      background: var(--navy);
+      color: var(--ivory);
+      padding: 11px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      border-bottom: 2px solid var(--gold);
+    }
+    .exhibit-title {
+      font-family: var(--serif);
+      font-size: 0.98rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+    .exhibit-badge {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: #F3D99B;
+    }
+    .exhibit-body { padding: 14px 18px 12px; }
+    .exhibit-row {
+      display: grid;
+      grid-template-columns: 162px 1fr;
+      gap: 14px;
+      padding: 9px 0;
+      border-bottom: 1px solid var(--rule);
+      align-items: baseline;
+    }
+    .exhibit-row:last-child { border-bottom: none; padding-bottom: 4px; }
+    .exhibit-label {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .exhibit-label.role-user { color: var(--navy); }
+    .exhibit-val { font-size: 0.93rem; line-height: 1.52; color: var(--text); }
+    .exhibit-val strong { color: var(--navy); }
+    .exhibit-quote {
+      display: block;
+      font-family: var(--serif);
+      font-style: italic;
+      color: var(--navy);
+      padding-left: 11px;
+      border-left: 2px solid var(--gold);
+      margin-bottom: 3px;
+    }
+    .exhibit-note { font-size: 0.82rem; color: var(--muted); }
+
+    .continue-section {
+      margin-top: 28px;
+      padding-top: 18px;
+      border-top: 1px solid var(--rule);
+    }
+    .continue-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .continue-head h3 {
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 0;
+    }
+    .continue-all {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      text-decoration: none;
+    }
+    .continue-all:hover { text-decoration: underline; }
+    .continue-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .continue-card {
+      display: block;
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      border-top: 2.5px solid var(--navy);
+      border-radius: 4px;
+      padding: 14px 16px;
+      text-decoration: none;
+      color: var(--text);
+      transition: border-color 0.14s ease, transform 0.14s ease;
+    }
+    .continue-card:hover {
+      border-color: var(--gold);
+      border-top-color: var(--gules);
+      transform: translateY(-1px);
+    }
+    .continue-kicker {
+      display: block;
+      font-family: var(--mono);
+      font-size: 0.71rem;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--gules);
+      margin-bottom: 4px;
+    }
+    .continue-title {
+      display: block;
+      font-family: var(--serif);
+      font-size: 1.03rem;
+      font-weight: 600;
+      color: var(--navy);
+      line-height: 1.28;
+      margin-bottom: 5px;
+    }
+    .continue-desc {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.46;
+    }
+
+    .pub-meta {
+      margin-top: 28px;
+      padding-top: 14px;
+      border-top: 1px solid var(--rule);
+      font-size: 0.8rem;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+    .pub-meta p {
+      font-size: 0.8rem;
+      margin-bottom: 4px;
+      color: var(--muted);
+    }
+    .pub-meta p:last-child { margin-bottom: 0; }
+    .pub-meta strong { color: var(--text); font-weight: 600; }
+    .pub-meta-line {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+    }
+
+    /* Canonical Institutional Site Footer (Pixel-Locked Across All Pages) */
+    .site-footer {
+      background: #132238;
+      color: #D7D0C2;
+      border-top: 3px solid #C59536;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.5;
+      margin-top: auto;
+    }
+    .site-footer-inner {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 32px 24px 28px;
+    }
+    .site-footer-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding-bottom: 18px;
+      border-bottom: 1px solid rgba(247, 244, 236, 0.16);
+    }
+    .site-footer-brand-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .site-footer-stand {
+      height: 52px;
+      width: auto;
+      flex: 0 0 auto;
+      display: block;
+    }
+    .site-footer-brand {
+      font-family: Georgia, "Palatino Linotype", "Book Antiqua", "Times New Roman", serif;
+      font-size: 15.4px;
+      letter-spacing: 0.12em;
+      color: #F7F4EC;
+    }
+    .site-footer-brand .diamond {
+      color: #9E1B32;
+      margin: 0 8px;
+    }
+    .site-footer-motto {
+      font-family: Georgia, "Palatino Linotype", "Book Antiqua", "Times New Roman", serif;
+      font-style: italic;
+      color: #E5C98B;
+      font-size: 15px;
+    }
+    .site-footer-bottom {
+      padding-top: 16px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px 24px;
+      flex-wrap: wrap;
+      font-size: 13.1px;
+      color: #B4BECE;
+    }
+    .site-footer-bottom > div:first-child {
+      flex: 1 1 280px;
+      max-width: 430px;
+    }
+    .site-footer-links {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+    }
+    .site-footer-row {
+      display: flex;
+      gap: 8px 16px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+    .site-footer-links a {
+      color: #E4D8C1;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .site-footer-links a:hover,
+    .site-footer-links a[aria-current="page"] {
+      color: #E5C98B;
+      text-decoration: underline;
+      text-decoration-color: #C59536;
+      text-underline-offset: 3px;
+    }
+
+    @media screen and (max-width: 760px) {
+      .topbar-inner { padding: 12px 16px; gap: 10px 16px; }
+      .nav-links { gap: 8px 14px; font-size: 13px; }
+      main { padding: 30px 16px 56px; }
+      .article-toc { grid-template-columns: 1fr; gap: 6px; margin-bottom: 22px; }
+      .article-toc-list { flex-direction: column; gap: 6px; }
+      .article-toc-list li { font-size: 0.86rem; }
+      .exhibit-row { grid-template-columns: 1fr; gap: 4px; }
+      .continue-grid { grid-template-columns: 1fr; }
+      .site-footer-inner { padding: 26px 16px 24px; }
+      .site-footer-stand { height: 44px; }
+      .site-footer-brand { font-size: 14px; }
+      .site-footer-motto { font-size: 14px; }
+      .site-footer-links { align-items: flex-start; gap: 8px; }
+      .site-footer-row { justify-content: flex-start; gap: 8px 14px; }
+    }
+
+    @media print {
+      .topbar, .topbar-gules, .site-footer, .strip-plate { display: none !important; }
+      body, html { background: #FFFFFF; color: #111111; }
+      main { padding: 0; max-width: 100%; }
+      .prose-col, .wide-plate, .exhibit-plate, .article-header, .article-toc { max-width: 100%; }
+      .article-toc { border-bottom-color: #CCCCCC; }
+      .article-toc-list a { color: #111111; }
+      .exhibit-plate, .chart-plate { break-inside: avoid; box-shadow: none; }
+      .exhibit-head { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+  <link rel="stylesheet" href="/assets/wary-charts.css?v=2">
+  <script defer src="/assets/wary-charts.js?v=2"></script>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand-mini" href="/">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" aria-hidden="true">
+          <circle cx="500" cy="500" r="478" fill="#C59536"/>
+          <circle cx="500" cy="500" r="464" fill="#132238"/>
+          <circle cx="500" cy="500" r="420" fill="#F7F4EC"/>
+          <circle cx="500" cy="500" r="342" fill="none" stroke="#C59536" stroke-width="14"/>
+          <polygon points="119,474 145,500 119,526 93,500" fill="#9E1B32"/>
+          <polygon points="881,474 907,500 881,526 855,500" fill="#9E1B32"/>
+          <g transform="translate(-26, 12)">
+            <path fill="none" stroke="#132238" stroke-width="26" stroke-linecap="round" stroke-linejoin="round" d="M 340,492 C 332,442 296,422 268,432 C 238,443 234,484 252,516 C 268,544 300,556 334,562"/>
+            <path fill="#132238" d="M 378,618 C 340,596 318,560 318,522 C 318,494 342,474 374,462 C 394,442 436,432 480,432 C 524,432 560,444 578,464 C 608,482 634,492 664,488 C 688,485 712,480 732,484 C 748,487 756,496 753,507 C 749,522 730,536 704,547 C 672,561 638,568 614,586 C 596,600 580,614 558,622 C 528,632 496,635 466,635 C 430,635 400,630 378,618 Z"/>
+            <path fill="#132238" d="M 382,625 C 406,642 440,648 474,648 C 510,648 544,642 566,626 L 572,646 C 548,666 512,674 474,674 C 436,674 400,666 374,646 Z"/>
+            <path d="M 382,621 Q 474,646 565,622" fill="none" stroke="#F7F4EC" stroke-width="9" stroke-linecap="round"/>
+            <ellipse cx="474" cy="466" rx="64" ry="20" fill="none" stroke="#F7F4EC" stroke-width="9"/>
+            <path d="M 388,474 C 402,502 438,512 474,512 C 510,512 546,502 560,474" fill="none" stroke="#F7F4EC" stroke-width="8.5" stroke-linecap="round"/>
+            <path d="M 332,522 C 362,554 422,567 482,566 C 546,565 598,546 654,522" fill="none" stroke="#F7F4EC" stroke-width="9" stroke-linecap="round"/>
+            <path d="M 678,496 C 696,508 724,508 742,498" fill="none" stroke="#F7F4EC" stroke-width="8" stroke-linecap="round"/>
+            <g transform="translate(0, -4)">
+              <path fill="#C59536" d="M 708,342 C 708,342 752,394 752,432 C 752,462 732,482 708,492 C 684,482 664,462 664,432 C 664,394 708,342 708,342 Z"/>
+              <path fill="#9E1B32" d="M 708,392 C 708,392 730,422 730,446 C 730,464 719,478 708,492 C 697,478 686,464 686,446 C 686,422 708,392 708,392 Z"/>
+              <g stroke="#C59536" stroke-width="13" stroke-linecap="round">
+                <line x1="708" y1="316" x2="708" y2="288"/>
+                <line x1="664" y1="352" x2="646" y2="334"/>
+                <line x1="752" y1="352" x2="770" y2="334"/>
+                <line x1="646" y1="416" x2="620" y2="416"/>
+                <line x1="770" y1="416" x2="796" y2="416"/>
+              </g>
+            </g>
+          </g>
+        </svg>
+        <span class="brand-mini-name">Wary Engine</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="/install/">Install</a>
+        <a href="/how-it-works/">How It Works</a>
+        <a href="/benchmarks/">Benchmarks</a>
+        <a href="/notes/" aria-current="page">Notes</a>
+        <a href="/security/">Security</a>
+        <a href="https://github.com/wary-engine/wary-engine">GitHub</a>
+      </nav>
+    </div>
+  </header>
+  <div class="topbar-gules"></div>
+
+  <main>
+    <article>
+      <header class="article-header">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="/">Wary Engine</a>
+          <span aria-hidden="true">/</span>
+          <a href="/notes/">Notes</a>
+        </nav>
+        <h1>Zero-Trust Memory for AI Agents</h1>
+        <p class="dek">Models keep turning over, while your decisions, corrections, and lessons learned compound over years. Keeping that memory trustworthy means putting code where code belongs and judgment where judgment belongs, on hardware you own.</p>
+        <div class="meta-row">
+          <span><time datetime="2026-12-28">December 28, 2026</time></span>
+          <span>&middot;</span>
+          <span>Wary Engine v1.0.0</span>
+        </div>
+      </header>
+
+      <nav class="article-toc" aria-label="Table of contents">
+        <span class="article-toc-label">Contents</span>
+        <ol class="article-toc-list">
+          <li><a href="#why-default-memory-falls-short"><span class="article-toc-num">1.</span>Why Default AI Memory and Big Context Windows Fall Short</a></li>
+          <li><a href="#hard-boundaries-in-code"><span class="article-toc-num">2.</span>Hard Boundaries Belong in Code</a></li>
+          <li><a href="#when-you-change-your-mind"><span class="article-toc-num">3.</span>When You Change Your Mind</a></li>
+          <li><a href="#remembering"><span class="article-toc-num">4.</span>Remembering</a></li>
+          <li><a href="#ownership-over-access"><span class="article-toc-num">5.</span>Ownership Over Access</a></li>
+        </ol>
+      </nav>
+
+      <div class="prose-col">
+        <p>The best AI would have a neural implant feeding it context from your brain, because the task at hand is informed by infinite priors. Why are you writing this email? To progress a project. Why does that project exist? To achieve a larger end. Why is it on your plate at all? Because of work and personal dynamics, and because of what you value and how you are wired. It extends literally to the id.</p>
+
+        <p>Naturally, when you engage with a chatbot, you prompt engineer under whatever framework (or lack thereof): audience, objective, constraints, format, context. Surface-level details.</p>
+
+        <p>People already lean on AI for shopping, planning a garden, household budgets, picking contractors, and shipping code. Every one of those rests on prior decisions, lessons learned the hard way, and standing rules built up over months and years. Once an AI can keep that ledger reliably, making a major decision without a scribe starts to look like malpractice.</p>
+
+        <p>Until hardware catches up, persistent memory is the closest software approximation, and handing your working history to software creates a trust problem. A bad summary, stale rule, or misattributed quote can warp downstream judgment without throwing an error.</p>
+
+        <h2 id="why-default-memory-falls-short">1. Why Default AI Memory and Big Context Windows Fall Short</h2>
+
+        <p>Most AI platforms already ship a memory feature turned on by default. In practice, they store short summaries: mostly PII (name, age, title, company), major discussion topics, and some supporting detail. That makes sense for a general feature because those facts are significant and change slowly. Ask it to carry months of work, and it breaks in three ways.</p>
+
+        <p>First, vendor-bundled memory fuses your history to one provider's model and app, so the moment you move to another model or tool, you start back at zero. Even if you expect to stay put, the landscape rarely sits still: <a href="https://vercel.com/blog/ai-gateway-production-index-november-2026" target="_blank" rel="noopener noreferrer">Vercel's November 2026 AI Gateway Production Index</a> puts the half-life of an AI model at about six weeks. Your garden notes, shopping standards, and business rulings compound over years; the app you typed them into may not stay your default that long.</p>
+      </div>
+
+      <!-- Visual 1: Switching-models strip ("Already packed.") right after the 6-week half-life point (screen-only; hidden in @media print) -->
+      <figure class="strip-plate">
+        <img src="/assets/wary-strip-10-switching-models.jpg" width="1200" height="675" loading="lazy" alt="Without Wary vs With Wary: I'm switching models. Already packed.">
+      </figure>
+
+      <div class="prose-col">
+        <p>Second, default memory stores opaque model-written summaries rather than attributed records. Summarization blurs who said what and where you landed. An assistant's passing suggestion, an option you rejected, and a standing rule you settled end up carrying the same weight inside a compressed bullet.</p>
+
+        <p>Third, built-in memory relies on recency and silent overwrites. When you reverse a rule, older instructions either linger beside the new one or vanish without a trail. You cannot inspect what governed on a past date, and you cannot verify whether the system remembered your words or invented its own phrasing.</p>
+
+        <h3>Why Big Context Windows and Compaction Are Not Enough</h3>
+
+        <p>Context is everything, right? Well, within one live, uncompacted thread, yes, today's AI are sharp. When your conversation drags on, compaction has become quite efficient at capturing a shift in topics, and salvaging the thread. But shift topics too many times, or make a callback to an earlier salient moment, and you may find that your conversation partner no longer gets the inside joke.</p>
+
+        <p>Bigger context windows push that moment back; they do not remove it, and they do nothing once you close the tab, start a new chat, or move to another tool. So let the app compact the live thread (or <a href="https://yegge.ai/essays/model-welfare/" target="_blank" rel="noopener noreferrer">don't</a>). <a href="/">Wary Engine</a> stays out of the way while a conversation is still fresh, then brings to bear everything that still holds true once the thread compacts or you pick the work up somewhere new.</p>
+
+        <h2 id="hard-boundaries-in-code">2. Hard Boundaries Belong in Code</h2>
+
+        <p>AI is notorious for paraphrasing quotes. When a model summarizes past chats on its own, small drifts creep in: wording gets smoothed out, and an assistant's suggestion can slip into memory alongside things you decided.</p>
+      </div>
+
+      <!-- Visual 2: Attribution strip ("No. I suggested it.") -->
+      <figure class="strip-plate">
+        <img src="/assets/wary-strip-06-who-said-that.jpg" width="1200" height="675" loading="lazy" alt="Without Wary vs With Wary: Did we agree to that? No. I suggested it.">
+      </figure>
+
+      <div class="prose-col">
+        <p>Code is predictable. Models are good at spotting what mattered in a conversation, not at retyping quotes cleanly, so Wary never asks a model to copy evidence text. It numbers every message and sentence in your saved chat. The model only points to the sentence numbers; code verifies the bounds and slices your exact words straight from the original transcript, refusing bad ranges instead of accepting a paraphrase. (For the full mechanics, see <a href="/how-it-works/">How It Works</a>.)</p>
+      </div>
+
+      <!-- Visual 2B: Live inspected record -->
+      <figure class="exhibit-plate">
+        <div class="exhibit-head">
+          <span class="exhibit-title">Inspected Record · Exact-Quote Rule</span>
+          <span class="exhibit-badge">CORRECTION · VERIFIED QUOTES · READ-ONLY</span>
+        </div>
+        <div class="exhibit-body">
+          <div class="exhibit-row">
+            <div class="exhibit-label">Standing Rule</div>
+            <div class="exhibit-val">
+              <strong>Nothing labeled as your words may be paraphrased; a paraphrase must be labeled as the assistant's. Verify exact source wording in code instead of guessing.</strong><br>
+              <span class="exhibit-note">Stored as a standing user correction (<code>kind: CORRECTION</code>, <code>stance: stated</code>) rather than flattened into an unattributed summary.</span>
+            </div>
+          </div>
+          <div class="exhibit-row">
+            <div class="exhibit-label role-user">User Quote · Msg 27</div>
+            <div class="exhibit-val">
+              <span class="exhibit-quote">"You're telling me An AI with access to code can't perform a substring search?"</span>
+              <span class="exhibit-note">Sliced straight from the numbered transcript by code (<code>role: user</code>, <code>verbatim: true</code>).</span>
+            </div>
+          </div>
+          <div class="exhibit-row">
+            <div class="exhibit-label role-user">User Quote · Msg 197</div>
+            <div class="exhibit-val">
+              <span class="exhibit-quote">"This belongs in rules right, is it? Nothing labeled mine is ever paraphrased; a paraphrase is labeled Claude's."</span>
+              <span class="exhibit-note">Exact ruling pinned to its own message span (<code>role: user</code>, <code>verbatim: true</code>).</span>
+            </div>
+          </div>
+          <div class="exhibit-row">
+            <div class="exhibit-label">Provenance</div>
+            <div class="exhibit-val">Exported web chat (messages 27 &amp; 197) · Source transcript SHA-256 hash-pinned · Served read-only across your local AI tools.</div>
+          </div>
+        </div>
+      </figure>
+
+      <div class="prose-col">
+        <p>Privacy and write protection stay in code as well. A pre-processing step scrubs configured private names, clients, and personal details, based on rules you define, before Wary's extraction model processes a chat. And when an AI connects to your memory through Wary's local server, access is read-only so a confused model mid-task cannot rewrite what you settled through MCP. (See the one-page <a href="/security/">Security Guide</a> for the exact threat model.)</p>
+
+        <p class="lead-beat">That is zero-trust applied to the model itself: useful for judgment, never trusted with the record.</p>
+
+        <h2 id="when-you-change-your-mind">3. When You Change Your Mind</h2>
+
+        <p>Decisions do not stay static, and they rarely stay inside one chat. A household budget rule changes, a garden plan gets revised, or a new project starts without you repeating every older rule that still holds. Ignore the newer turn, and your memory can never change its mind. Overwrite by recency, and you wipe out history and drop every requirement you did not bother to repeat.</p>
+      </div>
+
+      <!-- Visual 3: Supersession strip ("Not since October.") -->
+      <figure class="strip-plate">
+        <img src="/assets/wary-strip-04-supersession.jpg" width="1200" height="675" loading="lazy" alt="Without Wary vs With Wary: Are we still doing that? Not since October.">
+      </figure>
+
+      <div class="prose-col">
+        <p>That is why Wary stores your history as a <strong>graph</strong> rather than a flat list of notes: a connected web of people, topics, decisions, and dates (think <a href="https://en.wikipedia.org/wiki/Six_degrees_of_separation" target="_blank" rel="noopener noreferrer">"six degrees of separation"</a> across months of chats, linking a rule settled in one conversation to the project it affects three weeks later). When a newer decision touches an older one, Wary records the relationship explicitly instead of overwriting it: <strong>replaces</strong> (retire the old call while keeping the trail), <strong>refines</strong> (keep both current, recording the narrow change so nothing else gets dropped), or <strong>suspends</strong> (pause a rule without erasing it).</p>
+      </div>
+
+      <!-- Visual 3B: Proof chart: changing rules across 234 scenarios (StateMemBench n = 322) -->
+      <figure class="wide-plate chart-plate" data-wary-chart="smb-rungs">
+        <img src="/assets/statemembench-rungs.svg?v=2" width="840" height="500" alt="Full StateMemBench (n=322 questions across 234 scenarios and 5,092 sessions): paired accuracy vs. tool calls comparing raw-log foraging to walking Wary Engine's graph across five low-effort models (Claude Haiku 5.5, gpt-6-luna, open model Muse Glimmer 1.5, Gemini 4 Helium, and Claude Sonnet 5.6), with all five beating raw-log search on accuracy in fewer tool calls (up to +9.9 pts and 2.6x fewer calls) while 27 of 27 separate quiet controls stayed silent.">
+        <figcaption><strong>The graph holds up across every tier.</strong> Even a local open 30B model clears both cloud budget tiers once the ledger tracks supersession, while 27 of 27 unrelated quiet turns stay silent. Full escalation curves and write-time details live in <a href="/notes/indexing-is-not-dead/">Indexing Is Not Dead</a> and <a href="/benchmarks/">Benchmarks</a>.</figcaption>
+      </figure>
+
+      <div class="prose-col">
+        <h2 id="remembering">4. Remembering</h2>
+
+        <p>Storing a clean ledger is only half the problem; the memory still has to reach your AI when it matters. Wary has two ways in: <strong>traversal</strong> and <strong>injection</strong>. With traversal, the AI actively walks your graph through read-only tools when it knows it needs to look something up. With injection, a lightweight check runs before the AI sees your message and includes relevant rules or context automatically.</p>
+
+        <p>Automatic injection creates an obvious hazard: noise. On any given turn, injected memory earns its keep by doing one of three jobs:</p>
+
+        <ul>
+          <li><strong>Answer it.</strong> What you asked already has a direct answer or prior ruling in the graph.</li>
+          <li><strong>Ground it.</strong> It supplies the subject: what this work is, where it stands, and what was decided.</li>
+          <li><strong>Govern it.</strong> It supplies how you want this kind of thing done, from your corrections and standing preferences.</li>
+        </ul>
+
+        <p>When nothing in your history improves the turn, <strong>saying nothing is a good answer.</strong> A scribe who interrupts every casual remark gets fired fast.</p>
+      </div>
+
+      <!-- Visual 4: Quiet abstention strip ("Bonjour.") -->
+      <figure class="strip-plate">
+        <img src="/assets/wary-strip-05-stay-quiet.jpg" width="1200" height="675" loading="lazy" alt="Without Wary vs With Wary: How do you say good morning in French? Bonjour.">
+      </figure>
+
+      <div class="prose-col">
+        <p>Every time Wary injects memory into a turn, it writes an inspectable receipt showing the exact records handed over, the original chats they came from, and why nearby candidates were left out.</p>
+
+        <h2 id="ownership-over-access">5. Ownership Over Access</h2>
+
+        <p>Handing months of budgets, family decisions, rough ideas, and work history to a memory system is nothing like your search engine history. It is closer to a Victorian butler who knows the household's habits and private business, the kind of trust usually reserved for family. Trust like that is hard to earn and easy to lose, and it belongs on hardware you own rather than behind a third-party account or audit surface.</p>
+
+        <p>Ownership over access solves privacy and cost together. With the Wary Engine, you can bring your own model: run local models on your own GPU at $0 API spend, pair fast CPU retrieval on a regular laptop with an existing signed-in subscription at $0 extra API cost, or connect a hosted API behind hard call and dollar caps. (See <a href="/how-it-works/#byom">How It Works</a> for all three setups.)</p>
+
+        <p>The average person won't be getting neural implants anytime soon (&#x1F91E;), and the models we type into are going to keep turning over faster than the work we care about. Your decisions, corrections, and lessons learned the hard way are the durable asset. They should compound across years and tools on hardware you own, backed by your own exact words instead of a vendor's compressed guess.</p>
+
+        <p>Wary Engine V1 is free, open source (Apache-2.0), and live today for Mac, Windows, and Linux (install the Python package with <code>pip install "wary-engine[local]"</code>, or follow the <a href="/install/">install guide</a> for the complete local setup). Try it on one of your own finished conversations, inspect the receipt, and see the difference.</p>
+
+        <nav class="continue-section" aria-label="Continue reading">
+          <div class="continue-head">
+            <h3>Continue Reading</h3>
+            <a class="continue-all" href="/notes/">All Notes &rarr;</a>
+          </div>
+          <div class="continue-grid">
+            <a class="continue-card" href="/notes/indexing-is-not-dead/">
+              <span class="continue-kicker">Read Next</span>
+              <span class="continue-title">Indexing Is Not Dead</span>
+              <span class="continue-desc">Full StateMemBench (n = 322) benchmarks comparing raw-log foraging against Wary's temporal graph.</span>
+            </a>
+            <a class="continue-card" href="/install/">
+              <span class="continue-kicker">Try It Locally</span>
+              <span class="continue-title">Install Wary Engine</span>
+              <span class="continue-desc">Local GPU, existing CLI seat, or hosted API setup for Mac, Windows, and Linux.</span>
+            </a>
+          </div>
+        </nav>
+
+        <footer class="pub-meta" aria-label="Publishing details and revision history">
+          <p class="pub-meta-line"><strong>Published:</strong> <time datetime="2026-12-28">December 28, 2026</time> &middot; <strong>Publisher:</strong> Wary Engine &middot; <strong>Release:</strong> Wary Engine v1.0.0</p>
+          <p>No stealth edits: substantive corrections or updates after publication are logged here with dates.</p>
+          <p class="pub-meta-line">Revisions: 2026-12-28: Initial publication. &middot; 2026-12-29: Added section table of contents. &middot; 2026-12-30: Removed product summary from the opening and moved the model-switching strip into Section 1.</p>
+        </footer>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="site-footer-top">
+        <div class="site-footer-brand-wrap">
+          <img class="site-footer-stand" src="/assets/wary-lamp-stand-dark.svg" width="45" height="52" alt="Wary Engine Lamp-on-Stand">
+          <div class="site-footer-brand">WARY ENGINE<span class="diamond">&#9670;</span>One Private Memory Across Your AI Tools</div>
+        </div>
+        <div class="site-footer-motto">Be wary, wary careful. We&rsquo;re working with AI.</div>
+      </div>
+      <div class="site-footer-bottom">
+        <div>
+          &copy; 2026 Wary Engine &middot; Apache-2.0
+        </div>
+        <div class="site-footer-links">
+          <div class="site-footer-row">
+            <a href="/install/">Install</a>
+            <a href="/how-it-works/">How It Works</a>
+            <a href="/graph/">Graph</a>
+            <a href="/benchmarks/">Benchmarks</a>
+            <a href="/notes/" aria-current="page">Notes</a>
+            <a href="/security/">Security</a>
+          </div>
+          <div class="site-footer-row">
+            <a href="https://github.com/wary-engine/wary-engine">GitHub</a>
+            <a href="https://pypi.org/project/wary-engine/">PyPI</a>
+            <a href="https://x.com/WaryEngine">X</a>
+            <a href="https://github.com/sponsors/m-mack">Sponsor</a>
+            <a href="mailto:hello@waryengine.com">hello@waryengine.com</a>
+            <a href="mailto:security@waryengine.com">security@waryengine.com</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      function trackBeacon(name) {
+        try {
+          if (location.protocol !== "https:" || typeof navigator.sendBeacon !== "function") return;
+          navigator.sendBeacon("/_e", JSON.stringify({ e: name, p: location.pathname || "/notes/zero-trust-memory/" }));
+        } catch (e) {}
+      }
+      document.addEventListener("click", function (ev) {
+        var a = ev.target && ev.target.closest ? ev.target.closest("a[href]") : null;
+        if (!a) return;
+        var h = a.getAttribute("href") || "";
+        if (h.indexOf("github.com/sponsors/") !== -1) trackBeacon("click_sponsor");
+        else if (h.indexOf("github.com/wary-engine") !== -1) trackBeacon("click_github");
+        else if (h.indexOf("pypi.org/project/wary-engine") !== -1) trackBeacon("click_pypi");
+        else if (h.indexOf("x.com/WaryEngine") !== -1) trackBeacon("click_x");
+        else if (h === "/install/" || h === "/#install") trackBeacon("click_install");
+      });
+    })();
+  </script>
+
+</body>
+</html>

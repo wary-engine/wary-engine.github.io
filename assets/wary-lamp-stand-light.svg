@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 880" width="760" height="880" role="img" aria-label="Wary Engine — Herodian Oil Lamp on Carpenter Stand (Light Ground)">
+  <g id="carpenter-stand" transform="translate(16, 0)">
+    <path fill="#132238" d="
+      M 104,376
+      L 620,376
+      L 660,424
+      L 660,476
+      Q 660,486 650,486
+      L 74,486
+      Q 64,486 64,476
+      L 64,424
+      Z
+    "/>
+    <line x1="68" y1="424" x2="656" y2="424" stroke="#F7F4EC" stroke-width="9" stroke-linecap="round"/>
+    <path d="M 100,400 L 208,400" stroke="#F7F4EC" stroke-width="7" stroke-linecap="round"/>
+    <path d="M 526,401 L 616,399" stroke="#F7F4EC" stroke-width="7" stroke-linecap="round"/>
+    <path d="M 88,452 Q 160,449 234,454" fill="none" stroke="#F7F4EC" stroke-width="7" stroke-linecap="round"/>
+    <path d="M 426,459 Q 518,454 634,456" fill="none" stroke="#F7F4EC" stroke-width="7" stroke-linecap="round"/>
+    <polygon points="146,496 206,496 156,820 96,820" fill="#132238"/>
+    <path d="M 172,534 L 144,704" stroke="#F7F4EC" stroke-width="6.5" stroke-linecap="round"/>
+    <path d="M 140,736 L 128,798" stroke="#F7F4EC" stroke-width="6" stroke-linecap="round"/>
+    <polygon points="518,496 578,496 628,820 568,820" fill="#132238"/>
+    <path d="M 550,534 L 578,698" stroke="#F7F4EC" stroke-width="6.5" stroke-linecap="round"/>
+    <path d="M 584,734 L 594,798" stroke="#F7F4EC" stroke-width="6" stroke-linecap="round"/>
+    <polygon points="168,676 556,676 562,718 162,718" fill="#132238"/>
+    <path d="M 228,697 Q 344,694 456,698" fill="none" stroke="#F7F4EC" stroke-width="6.5" stroke-linecap="round"/>
+    <rect x="44" y="814" width="636" height="22" rx="11" ry="11" fill="#132238"/>
+  </g>
+  <g id="herodian-lamp">
+    <path fill="none" stroke="#132238" stroke-width="28" stroke-linecap="round" stroke-linejoin="round" d="
+      M 218,244
+      C 208,188 168,166 138,178
+      C 104,191 100,236 120,271
+      C 138,302 174,316 212,322
+    "/>
+    <path fill="#132238" d="
+      M 262,380
+      C 220,356 196,318 196,278
+      C 196,248 222,226 256,212
+      C 278,190 324,180 370,180
+      C 418,180 456,192 476,214
+      C 510,234 538,244 570,240
+      C 596,236 622,232 644,236
+      C 660,239 668,249 665,261
+      C 661,277 640,292 612,304
+      C 578,319 540,327 514,347
+      C 494,362 478,376 454,385
+      C 422,396 386,399 354,399
+      C 316,399 286,393 262,380
+      Z
+    "/>
+    <path d="M 244,376 C 282,400 326,406 362,406 C 402,406 446,399 478,374" fill="none" stroke="#F7F4EC" stroke-width="11" stroke-linecap="round"/>
+    <ellipse cx="366" cy="216" rx="70" ry="22" fill="none" stroke="#F7F4EC" stroke-width="9.5"/>
+    <path d="M 272,224 C 288,255 326,266 366,266 C 406,266 444,255 460,224" fill="none" stroke="#F7F4EC" stroke-width="9" stroke-linecap="round"/>
+    <path d="M 212,277 C 244,312 310,326 374,325 C 444,324 500,304 560,277" fill="none" stroke="#F7F4EC" stroke-width="9.5" stroke-linecap="round"/>
+    <path d="M 584,250 C 604,263 634,263 654,252" fill="none" stroke="#F7F4EC" stroke-width="8.5" stroke-linecap="round"/>
+  </g>
+  <g id="flame" transform="translate(0, -4)">
+    <path fill="#C59536" d="
+      M 616,96
+      C 616,96 662,150 662,190
+      C 662,222 640,242 616,252
+      C 592,242 570,222 570,190
+      C 570,150 616,96 616,96
+      Z
+    "/>
+    <path fill="#9E1B32" d="
+      M 616,148
+      C 616,148 640,180 640,206
+      C 640,224 628,238 616,252
+      C 604,238 592,224 592,206
+      C 592,180 616,148 616,148
+      Z
+    "/>
+    <g stroke="#C59536" stroke-width="14" stroke-linecap="round">
+      <line x1="616" y1="68" x2="616" y2="38"/>
+      <line x1="568" y1="106" x2="548" y2="86"/>
+      <line x1="664" y1="106" x2="684" y2="86"/>
+      <line x1="548" y1="174" x2="520" y2="174"/>
+      <line x1="684" y1="174" x2="712" y2="174"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,6 @@
+Contact: mailto:security@waryengine.com
+Contact: https://github.com/wary-engine/wary-engine/security/advisories/new
+Expires: 2027-12-18T00:00:00.000Z
+Preferred-Languages: en
+Canonical: https://waryengine.com/.well-known/security.txt
+Policy: https://waryengine.com/security/

@@ -1,0 +1,9 @@
+/overview / 301
+/overview/* / 301
+/comics /#closing-strip 301
+/comics/* /#closing-strip 301
+/quick-reference /how-it-works/#quick-reference 301
+/quick-reference/* /how-it-works/#quick-reference 301
+/privacy /security/#privacy 301
+/privacy/* /security/#privacy 301
+/principles.md /notes/zero-trust-memory/ 301

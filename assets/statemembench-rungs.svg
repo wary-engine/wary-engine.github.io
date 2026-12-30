@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="500" viewBox="0 0 840 500" role="img" aria-label="Walking Wary&#x27;s graph lifts all 5 models (up to +9.9 pts, 2.6x fewer calls)">
+  <rect x="0" y="0" width="840" height="500" fill="#F7F4EC"/>
+  <text x="32" y="46" font-family='Georgia, "Palatino Linotype", "Book Antiqua", "Times New Roman", serif' font-size="21.5" font-weight="400" fill="#132238">Walking Wary&#x27;s graph lifts all 5 models (up to +9.9 pts, 2.6x fewer calls)</text>
+  <text x="32" y="69" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif' font-size="12.5" fill="#4E5D70">322 probes · 234 scenarios · 5,092 sessions · Raw-log loop -&gt; Wary graph walk</text>
+  <defs>
+    <marker id="smb-arr-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 1 1.5 L 8.8 5 L 1 8.5 z" fill="#132238" fill-opacity="0.72"/></marker>
+    <marker id="smb-arr-parrot" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 1 1.5 L 8.8 5 L 1 8.5 z" fill="#22778E" fill-opacity="0.48"/></marker>
+  </defs>
+  <circle cx="38" cy="96" r="4.8" fill="#F7F4EC" stroke="#22778E" stroke-width="1.8" stroke-opacity="0.82"/>
+  <text x="50" y="100" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif' font-size="12" font-weight="600" fill="#22778E">Raw-log loop (SQLite+FTS5)</text>
+  <circle cx="230" cy="96" r="4.8" fill="#132238" stroke="#C59536" stroke-width="1.4"/>
+  <text x="242" y="100" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif' font-size="12" font-weight="600" fill="#132238">Wary graph walk (Hook + MCP)</text>
+  <text x="434" y="100" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif' font-size="12" fill="#E4DDD0">|</text>
+  <circle cx="454" cy="96" r="4.2" fill="#5A697B"/>
+  <text x="465" y="100" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif' font-size="12" fill="#4E5D70">Cloud</text>
+  <rect x="514" y="91.5" width="8.5" height="8.5" rx="1.5" fill="#5A697B"/>
+  <text x="529" y="100" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif' font-size="12" fill="#4E5D70">Open model</text>
+  <text x="74" y="126" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif' font-size="12" font-weight="600" fill="#4E5D70">Current-rule accuracy (%)</text>
+  <text x="804" y="126" text-anchor="end" font-family='Georgia, "Palatino Linotype", "Book Antiqua", "Times New Roman", serif' font-size="12" font-style="italic" fill="#5A697B">Top-left: higher accuracy, fewer calls</text>
+  <line x1="74" x2="804" y1="350.3" y2="350.3" stroke="#EAE3D6" stroke-width="0.75" stroke-opacity="0.48"/>
+  <text x="64" y="354.3" text-anchor="end" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif' font-size="11.5" fill="#4E5D70">70%</text>
+  <line x1="74" x2="804" y1="317.6" y2="317.6" stroke="#EAE3D6" stroke-width="0.75" stroke-opacity="0.48"/>
+  <text x="64" y="321.6" text-anchor="end" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif' font-size="11.5" fill="#4E5D70">75%</text>
+  <line x1="74" x2="804" y1="284.8" y2="284.8" stroke="#EAE3D6" stroke-width="0.75" stroke-opacity="0.48"/>
+  <text x="64" y="288.8" text-anchor="end" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif' font-size="11.5" fill="#4E5D70">80%</text>
+  <line x1="74" x2="804" y1="252.1" y2="252.1" stroke="#EAE3D6" stroke-width="0.75" stroke-opacity="0.48"/>
+  <text x="64" y="256.1" text-anchor="end" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif' font-size="11.5" fill="#4E5D70">85%</text>
+  <line x1="74" x2="804" y1="219.3" y2="219.3" stroke="#EAE3D6" stroke-width="0.75" stroke-opacity="0.48"/>
+  <text x="64" y="223.3" text-anchor="end" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif' font-size="11.5" fill="#4E5D70">90%</text>
+  <line x1="74" x2="804" y1="186.6" y2="186.6" stroke="#EAE3D6" stroke-width="0.75" stroke-opacity="0.48"/>
+  <text x="64" y="190.6" text-anchor="end" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif' font-size="11.5" fill="#4E5D70">95%</text>
+  <line x1="74" x2="804" y1="153.8" y2="153.8" stroke="#C59536" stroke-width="0.75" stroke-dasharray="4 4" stroke-opacity="0.45"/>
+  <text x="64" y="157.8" text-anchor="end" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif' font-size="11.5" fill="#4E5D70">100%</text>
+  <line x1="74" x2="804" y1="396" y2="396" stroke="#C8C0B0" stroke-width="0.95"/>
+  <line x1="74" x2="74" y1="144" y2="396" stroke="#E4DDD0" stroke-width="0.85"/>
+  <path d="M 69.0 387.0 L 79.0 383.0 M 69.0 383.0 L 79.0 379.0" fill="none" stroke="#C8C0B0" stroke-width="1.3" stroke-linecap="round"/>
+  <text x="64" y="400" text-anchor="end" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif' font-size="11.5" fill="#5A697B">0%</text>
+  <line x1="74.0" x2="74.0" y1="396" y2="401" stroke="#C8C0B0" stroke-width="0.85"/>
+  <text x="74.0" y="416" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif' font-size="11.5" fill="#4E5D70">0</text>
+  <line x1="162.5" x2="162.5" y1="396" y2="401" stroke="#C8C0B0" stroke-width="0.85"/>
+  <text x="162.5" y="416" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif' font-size="11.5" fill="#4E5D70">2</text>
+  <line x1="251.0" x2="251.0" y1="396" y2="401" stroke="#C8C0B0" stroke-width="0.85"/>
+  <text x="251.0" y="416" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif' font-size="11.5" fill="#4E5D70">4</text>
+  <line x1="339.5" x2="339.5" y1="396" y2="401" stroke="#C8C0B0" stroke-width="0.85"/>
+  <text x="339.5" y="416" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif' font-size="11.5" fill="#4E5D70">6</text>
+  <line x1="427.9" x2="427.9" y1="396" y2="401" stroke="#C8C0B0" stroke-width="0.85"/>
+  <text x="427.9" y="416" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif' font-size="11.5" fill="#4E5D70">8</text>
+  <line x1="516.4" x2="516.4" y1="396" y2="401" stroke="#C8C0B0" stroke-width="0.85"/>
+  <text x="516.4" y="416" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif' font-size="11.5" fill="#4E5D70">10</text>
+  <line x1="604.9" x2="604.9" y1="396" y2="401" stroke="#C8C0B0" stroke-width="0.85"/>
+  <text x="604.9" y="416" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif' font-size="11.5" fill="#4E5D70">12</text>
+  <line x1="693.4" x2="693.4" y1="396" y2="401" stroke="#C8C0B0" stroke-width="0.85"/>
+  <text x="693.4" y="416" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif' font-size="11.5" fill="#4E5D70">14</text>
+  <line x1="781.9" x2="781.9" y1="396" y2="401" stroke="#C8C0B0" stroke-width="0.85"/>
+  <text x="781.9" y="416" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif' font-size="11.5" fill="#4E5D70">16</text>
+  <text x="439.0" y="438" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif' font-size="12" fill="#4E5D70">Mean tool calls per question (lower is fewer steps)</text>
+  <line x1="459.7" y1="352.3" x2="329.2" y2="310.0" stroke="#132238" stroke-width="2.2" stroke-opacity="0.72" stroke-linecap="round" marker-end="url(#smb-arr-navy)"/>
+  <circle cx="467.8" cy="354.9" r="5.0" fill="#F7F4EC" stroke="#22778E" stroke-width="1.8" stroke-opacity="0.84"/>
+  <circle cx="318.2" cy="306.5" r="9.8" fill="none" stroke="#C59536" stroke-width="1.8"/>
+  <circle cx="318.2" cy="306.5" r="5.8" fill="#132238" stroke="#F7F4EC" stroke-width="1.5"/>
+  <text x="302.2" y="311.5" text-anchor="end" font-family='Georgia, "Palatino Linotype", "Book Antiqua", "Times New Roman", serif' font-size="13.5" font-weight="700" fill="#132238" stroke="#F7F4EC" stroke-width="4.5" paint-order="stroke">Claude Haiku 5.5 (Low)</text>
+  <line x1="701.4" y1="341.9" x2="329.6" y2="287.8" stroke="#132238" stroke-width="2.2" stroke-opacity="0.72" stroke-linecap="round" marker-end="url(#smb-arr-navy)"/>
+  <circle cx="709.8" cy="343.1" r="5.0" fill="#F7F4EC" stroke="#22778E" stroke-width="1.8" stroke-opacity="0.84"/>
+  <circle cx="318.2" cy="286.2" r="9.8" fill="none" stroke="#C59536" stroke-width="1.8"/>
+  <circle cx="318.2" cy="286.2" r="5.8" fill="#132238" stroke="#F7F4EC" stroke-width="1.5"/>
+  <text x="302.2" y="287.2" text-anchor="end" font-family='Georgia, "Palatino Linotype", "Book Antiqua", "Times New Roman", serif' font-size="13.5" font-weight="700" fill="#132238" stroke="#F7F4EC" stroke-width="4.5" paint-order="stroke">gpt-6-luna (Low)</text>
+  <line x1="556.8" y1="290.1" x2="307.3" y2="229.9" stroke="#132238" stroke-width="2.2" stroke-opacity="0.72" stroke-linecap="round" marker-end="url(#smb-arr-navy)"/>
+  <rect x="560.3" y="287.2" width="9.6" height="9.6" rx="1.6" fill="#F7F4EC" stroke="#22778E" stroke-width="1.8" stroke-opacity="0.84"/>
+  <rect x="286.6" y="217.7" width="19" height="19" rx="3.2" fill="none" stroke="#C59536" stroke-width="1.8"/>
+  <rect x="290.6" y="221.7" width="11" height="11" rx="2" fill="#132238" stroke="#F7F4EC" stroke-width="1.5"/>
+  <text x="311.1" y="219.2" text-anchor="start" font-family='Georgia, "Palatino Linotype", "Book Antiqua", "Times New Roman", serif' font-size="13.5" font-weight="700" fill="#132238" stroke="#F7F4EC" stroke-width="4.5" paint-order="stroke">Muse Glimmer 1.5</text>
+  <line x1="376.5" y1="184.5" x2="216.0" y2="182.2" stroke="#132238" stroke-width="2.2" stroke-opacity="0.72" stroke-linecap="round" marker-end="url(#smb-arr-navy)"/>
+  <circle cx="385.0" cy="184.6" r="5.0" fill="#F7F4EC" stroke="#22778E" stroke-width="1.8" stroke-opacity="0.84"/>
+  <circle cx="204.5" cy="182.0" r="9.8" fill="none" stroke="#C59536" stroke-width="1.8"/>
+  <circle cx="204.5" cy="182.0" r="5.8" fill="#132238" stroke="#F7F4EC" stroke-width="1.5"/>
+  <text x="204.5" y="166.0" text-anchor="middle" font-family='Georgia, "Palatino Linotype", "Book Antiqua", "Times New Roman", serif' font-size="13.5" font-weight="700" fill="#132238" stroke="#F7F4EC" stroke-width="4.5" paint-order="stroke">Gemini 4 Helium (Low)</text>
+  <circle cx="364.2" cy="184.6" r="5.0" fill="#F7F4EC" stroke="#22778E" stroke-width="1.8" stroke-opacity="0.84"/>
+  <circle cx="362.0" cy="180.0" r="9.8" fill="none" stroke="#C59536" stroke-width="1.8"/>
+  <circle cx="362.0" cy="180.0" r="5.8" fill="#132238" stroke="#F7F4EC" stroke-width="1.5"/>
+  <text x="356.0" y="164.0" text-anchor="start" font-family='Georgia, "Palatino Linotype", "Book Antiqua", "Times New Roman", serif' font-size="13.5" font-weight="700" fill="#132238" stroke="#F7F4EC" stroke-width="4.5" paint-order="stroke">Claude Sonnet 5.6 (Low)</text>
+  <line x1="32" y1="462" x2="808" y2="462" stroke="#E4DDD0" stroke-width="0.8" stroke-opacity="0.75"/>
+  <text x="32" y="483" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif' font-size="11" fill="#5A697B">Every probe solved by at least one low-effort model · 27/27 quiet controls silent</text>
+  <text x="808" y="483" text-anchor="end" font-family='Georgia, "Palatino Linotype", "Book Antiqua", "Times New Roman", serif' font-size="11.5" letter-spacing="0.06em" fill="#5A697B">Wary Engine · waryengine.com</text>
+</svg>
